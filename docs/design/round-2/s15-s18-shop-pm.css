@@ -3,7 +3,8 @@
  * 依据：docs/design/round-2/spec-s15-s18.md；Discourse 类名按 v2026.10.0 源码核对。
  * 规则：只引用 tokens.css 里的 --cf-*；无渐变、无粗色条、无阴影（focus 环除外）；不用结构选择器。
  * 断点不能用 CSS 变量：68rem = 商务侧栏右栏阈值；57.8125rem = Discourse 核心 925 宽时间轴阈值（媒体查询里 rem 按浏览器默认字号算）。
- * 作用域：html.mc-commerce-pm（插件 JS 设）。侧栏布局另加 html:has(#cyberforums-mc-commerce-aside) 兜底。
+ * 作用域：html.mc-commerce-pm（插件 JS 设）。S16 侧栏网格只用 html:has(#cyberforums-mc-commerce-aside)：侧栏真挂上才生效，
+ * 接口 404 不挂侧栏时不留 20rem 空右栏（对齐 cf/fe-batch1 601a349，负责人 10-30 定）。
  */
 
 /* ---------- S15 三级灰字（放进 cf-discourse-color-bridge.scss 的 :root，替换原 var(--primary-medium) 那一行） ---------- */
@@ -97,7 +98,6 @@
 
 /* ≥68rem：右栏，侧栏在上，核心时间轴（含楼层位置）在侧栏下方继续 sticky */
 @media (width >= 68rem) {
-  html.mc-commerce-pm .container.posts,
   html:has(#cyberforums-mc-commerce-aside) .container.posts {
     grid-template-areas: "posts side" "posts timeline";
     grid-template-columns: minmax(0, 1fr) var(--cf-size-commerce-side);
@@ -105,7 +105,6 @@
     column-gap: var(--cf-space-6);
   }
 
-  html.mc-commerce-pm .topic-navigation,
   html:has(#cyberforums-mc-commerce-aside) .topic-navigation {
     margin-left: 0;
   }
@@ -113,7 +112,6 @@
 
 /* 57.8125rem–68rem：摘要条横跨正文列上方，时间轴照旧在右 */
 @media (57.8125rem <= width < 68rem) {
-  html.mc-commerce-pm .container.posts,
   html:has(#cyberforums-mc-commerce-aside) .container.posts {
     grid-template-areas: "side timeline" "posts timeline";
     grid-template-rows: auto 1fr;
@@ -122,7 +120,6 @@
 
 /* <57.8125rem（含手机）：摘要条在正文上方一行，正文紧随其后 */
 @media (width < 57.8125rem) {
-  html.mc-commerce-pm .container.posts,
   html:has(#cyberforums-mc-commerce-aside) .container.posts {
     grid-template-areas: "side" "posts";
   }

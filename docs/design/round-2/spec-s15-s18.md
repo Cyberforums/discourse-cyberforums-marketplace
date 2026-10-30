@@ -5,7 +5,7 @@ Discourse 类名：按 **GitHub tag `v2026.10.0`（`05445c3`，`lib/version.rb` 
 参考实现：[`s15-s18-shop-pm.css`](s15-s18-shop-pm.css)（只引用 `--cf-*` token，前端照搬进插件 SCSS）。预览：[`s16-shop-pm.html`](s16-shop-pm.html)，截图 `screenshots/S16-*.png`。
 tokens：**本轮不改 `tokens.json`**，已有 token 够用；`tokens.css` 和插件 `cf-tokens.css` 不变。
 
-作用域沿用 S14：`html.mc-commerce-pm`（插件 JS 按正文里有 `[data-mc-event]` / `[data-mc-card]` 设）；侧栏布局另加 `html:has(#cyberforums-mc-commerce-aside)` 兜底（长 PM 被 cloak 时正文卡片不在 DOM，flag 会丢）。
+作用域沿用 S14：`html.mc-commerce-pm`（插件 JS 按正文里有 `[data-mc-event]` / `[data-mc-card]` 设）；S16 侧栏网格**只**用 `html:has(#cyberforums-mc-commerce-aside)`（见 S16「网格生效条件」）。
 
 ---
 
@@ -54,12 +54,14 @@ tokens：**本轮不改 `tokens.json`**，已有 token 够用；`tokens.css` 和
 
 ### 布局
 
-| 视口 | `.container.posts` 网格（只在 shop_pm 作用域改） | 侧栏形态 |
+| 视口 | `.container.posts` 网格（只在侧栏真挂上时改） | 侧栏形态 |
 |---|---|---|
 | **≥68rem** | `grid-template-areas: "posts side" "posts timeline"`；列 `minmax(0, 1fr) var(--cf-size-commerce-side)`（20rem）；行 `auto 1fr`；`column-gap: var(--cf-space-6)` | **右栏**完整侧栏；核心时间轴（楼层位置 `1 / N`）在侧栏**下方**，保持核心 sticky |
 | 57.8125rem–68rem（核心 925 宽时间轴阈值） | `"side timeline" "posts timeline"` | 正文列上方一条**摘要条**，默认收起；时间轴照旧在右 |
 | <57.8125rem（含手机） | `"side" "posts"` | 正文上方一条摘要条，默认收起；**首屏先给正文**（条高 = `--cf-hit-touch`） |
 
+- **网格生效条件（负责人 10-30 定，对齐 `cf/fe-batch1` `601a349`）**：网格规则只写 `html:has(#cyberforums-mc-commerce-aside) .container.posts`，**不用** `html.mc-commerce-pm .container.posts`。原因：接口 404 时不挂侧栏，若按 `html.mc-commerce-pm` 改网格会留一条 20rem 空右栏（VM 实测）；502 失败态侧栏只在 shop_pm 串里挂，挂上后照样占右栏。`:has` 也顺带覆盖长 PM 被 cloak、正文卡片不在 DOM 导致 flag 丢失的情况。
+- **shop_pm 判定**：`html.mc-commerce-pm`，或正文里有系统卡（`[data-mc-event]` / `[data-mc-card]`）。前端拿不到 `shop-` 前缀，先按此判定（写进前端 README）。
 - 断点不能写成 CSS 变量：`68rem` 是本组件阈值；`57.8125rem` = 核心 `925px`（媒体查询里 rem 按浏览器默认 16px 算，不受站点字号影响）。
 - 侧栏本身不 sticky（第一版）；右栏下方的时间轴继续 sticky。
 - **挂载点要改**（JS）：`mountPanel` 把 `aside.cf-side` 插成 `.container.posts` 的**第一个子元素**（才能当网格项），找不到 `.container.posts` 时才退回原来的 `.topic-above-posts` / `#topic-title` 后。
@@ -104,7 +106,7 @@ tokens：**本轮不改 `tokens.json`**，已有 token 够用；`tokens.css` 和
 - 节标题仍是 **`h2`**（S14）；摘要条 toggle 是 `button`，**不做成标题**，不新增标题层级。现 `renderError()` 里还是 `h3`，要改成 `h2`。
 - toggle：`aria-expanded` + `aria-controls="cf-side-body"`；焦点环 `--cf-shadow-focus`；点区 ≥ `--cf-hit-touch`。
 - 重试后焦点留在重试按钮或回到 toggle，不跳到页首。
-- 现状风险：接口非 404 失败时（上游不通），JS 会在**任意 PM** 挂失败态侧栏。建议只在已确认是 shop_pm（`html.mc-commerce-pm` 或接口明确返回商务串）时挂失败态，否则不挂。由 cf-frontend / cf-woo 定。
+- 现状风险：接口非 404 失败时（上游不通），JS 会在**任意 PM** 挂失败态侧栏。已定（0.4.4）：失败态只在 shop_pm 串挂（判定见上），普通 PM 不挂。
 
 ---
 

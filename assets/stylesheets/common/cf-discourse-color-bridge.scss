@@ -7,9 +7,14 @@
  * - 状态色用 light-dark() 分亮暗（色值取自 cf-tokens）。
  *   说明：插件 CSS 只编译一次，SCSS dark-light-choose() 会把暗档烤死成亮色；
  *   light-dark() 跟 Discourse color_definitions 的 color-scheme 走，才是运行时分档。
+ * - S13b：tokens 写死 color-scheme:light，会盖住 Dark#13；此处改跟 --scheme-type。
+ * - 链接色勿绑 --tertiary（亮底 AA 约 3.89）；保留 token 亮/暗链色。
  */
 
 :root {
+  /* 覆盖 cf-tokens 的 color-scheme:light，跟随 Discourse color_definitions */
+  color-scheme: var(--scheme-type, light);
+
   --cf-color-bg-canvas: var(--secondary);
   --cf-color-bg-surface: var(--secondary);
   --cf-color-bg-subtle: var(--primary-very-low);
@@ -22,7 +27,7 @@
   --cf-color-text-tertiary: var(--primary-medium);
   --cf-color-text-disabled: var(--primary-low-mid);
   --cf-color-text-on-brand: var(--secondary);
-  --cf-color-text-link: var(--tertiary);
+  --cf-color-text-link: light-dark(#2b58c4, #93b0f5);
 
   --cf-color-border-default: var(--primary-low);
   --cf-color-border-strong: var(--primary-medium);

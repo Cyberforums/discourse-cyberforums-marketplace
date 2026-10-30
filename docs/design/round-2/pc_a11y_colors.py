@@ -40,7 +40,7 @@ NEW = {
 FIELD_LINE_P = 50          # 输入框边框：color-mix(in srgb, var(--pc-ink) 50%, var(--pc-field))
 BTN_DARK_P, BTN_DARK_HOVER_P = 78, 66   # 暗色发表按钮底：color-mix(in srgb, var(--pc-mark) 78%, #000)；悬停 66%
 LIGHT_BTN_HOVER_P = 88     # 亮色悬停沿用现值 color-mix(mark 88%, #000)
-STATUS_DARK = dict(err="#fb923c", warn="#fbbf24")   # 暗色下 .pc-status[data-kind=err] / .pc-count-warn（现值 #9a3412 / #92400e 只有 2.2–2.5；负责人 10-30 已定，纳入 --check）
+STATUS_DARK = dict(err="#fb923c", warn="#fbbf24", over="#fbbf24")   # 暗色下 .pc-status[data-kind=err] / .pc-count-warn（现值 #9a3412 / #92400e 只有 2.2–2.5；负责人 10-30 已定，纳入 --check）
 
 def bgs(t):
     return {
@@ -86,8 +86,8 @@ def rows():
             good = new["白字"] >= 4.5; ok &= good
             out.append((th, name, oc, nc, "≥4.5", old, new, good))
         if th == "dark":
-            for k, cur in (("err", "#9a3412"), ("warn", "#92400e")):
-                name = "`.pc-status[data-kind=err]`" if k == "err" else "`.pc-count-warn`"
+            for k, cur in (("err", "#9a3412"), ("warn", "#92400e"), ("over", "#9a3412")):
+                name = {"err": "`.pc-status[data-kind=err]`", "warn": "`.pc-count-warn`", "over": "`.pc-count-over`"}[k]
                 old = {b: ratio(cur, c) for b, c in B.items()}; new = {b: ratio(STATUS_DARK[k], c) for b, c in B.items()}
                 good = min(new.values()) >= 4.5; ok &= good
                 out.append((th, name + "（负责人 10-30 已定）", cur, STATUS_DARK[k], "≥4.5", old, new, good))

@@ -1,0 +1,5416 @@
+{
+ "cfa_buyer-desktop-light-none": {
+  "htmlClass": [
+   "desktop-view",
+   "not-mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "light",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".cf-event",
+    "total": 3,
+    "visible": 3
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "text-size-normal no-touch discourse-no-t",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "text-size-normal no-touch discourse-no-t",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#f8f8f8",
+    "bgFrom": "cf-side",
+    "ratio": 5.43
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#f8f8f8",
+    "bgFrom": "cf-side",
+    "ratio": 5.43
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e9e9e9",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.75
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:当前订单 [aside]",
+   "H2:事件 [aside]",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "none",
+   "expanded": "false",
+   "label": "订单当前态",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": false,
+   "barVisible": false,
+   "bodyVisible": true,
+   "barRetryVisible": false,
+   "summary": "还没有关联订单",
+   "summaryRole": null,
+   "rect": {
+    "x": 1080,
+    "y": 194,
+    "w": 320,
+    "h": 313
+   },
+   "barH": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "gridAreas": "\"posts side\" \"posts timeline\"",
+  "gridCols": "720.562px 320px",
+  "postsRect": {
+   "x": 344,
+   "y": 194,
+   "w": 721,
+   "h": 1379
+  },
+  "timelineRect": {
+   "x": 1080,
+   "y": 523,
+   "w": 320,
+   "h": 393
+  },
+  "apiStatus": 200,
+  "shot": "desktop-light-buyer-none.png"
+ },
+ "cfa_buyer-desktop-light-error": {
+  "htmlClass": [
+   "desktop-view",
+   "not-mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "light",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".cf-event",
+    "total": 3,
+    "visible": 3
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "text-size-normal no-touch discourse-no-t",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "text-size-normal no-touch discourse-no-t",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e9e9e9",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.75
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:当前订单 [aside]",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "error",
+   "expanded": "false",
+   "label": "订单信息",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": true,
+   "barVisible": false,
+   "bodyVisible": true,
+   "barRetryVisible": false,
+   "summary": "读取失败",
+   "summaryRole": "status",
+   "rect": {
+    "x": 1080,
+    "y": 194,
+    "w": 320,
+    "h": 102
+   },
+   "barH": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "gridAreas": "\"posts side\" \"posts timeline\"",
+  "gridCols": "720.562px 320px",
+  "postsRect": {
+   "x": 344,
+   "y": 194,
+   "w": 721,
+   "h": 1379
+  },
+  "timelineRect": {
+   "x": 1080,
+   "y": 312,
+   "w": 320,
+   "h": 393
+  },
+  "apiStatus": 502,
+  "shot": "desktop-light-buyer-error.png",
+  "afterRetryFocus": "BUTTON.cf-textbtn cf-textbtn--link [in aside]"
+ },
+ "cfa_buyer-desktop-light-real": {
+  "htmlClass": [
+   "desktop-view",
+   "not-mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "light",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".cf-event",
+    "total": 3,
+    "visible": 3
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "text-size-normal no-touch discourse-no-t",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "text-size-normal no-touch discourse-no-t",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e9e9e9",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.75
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": null,
+  "gridAreas": "\"posts timeline\"",
+  "gridCols": "852.281px 204.281px",
+  "postsRect": {
+   "x": 344,
+   "y": 194,
+   "w": 852,
+   "h": 1379
+  },
+  "timelineRect": {
+   "x": 1212,
+   "y": 194,
+   "w": 188,
+   "h": 393
+  },
+  "apiStatus": 404,
+  "shot": "desktop-light-buyer-real.png"
+ },
+ "cfa_buyer-desktop-light-plainpm": {
+  "htmlClass": [
+   "desktop-view",
+   "not-mobile-device"
+  ],
+  "schemeType": "light",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 5,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".cf-event",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": false
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": false
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": null,
+  "gridAreas": "\"posts timeline\"",
+  "gridCols": "852.281px 204.281px",
+  "postsRect": {
+   "x": 344,
+   "y": 194,
+   "w": 852,
+   "h": 1500
+  },
+  "timelineRect": {
+   "x": 1212,
+   "y": 194,
+   "w": 188,
+   "h": 393
+  },
+  "apiStatus": 502,
+  "shot": "desktop-light-buyer-plainpm.png"
+ },
+ "cfa_buyer-desktop-dark-none": {
+  "htmlClass": [
+   "desktop-view",
+   "not-mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "dark",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".cf-event",
+    "total": 3,
+    "visible": 3
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "text-size-normal no-touch discourse-no-t",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "text-size-normal no-touch discourse-no-t",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#282828",
+    "bgFrom": "cf-side",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#282828",
+    "bgFrom": "cf-side",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#313131",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.52
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:当前订单 [aside]",
+   "H2:事件 [aside]",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "none",
+   "expanded": "false",
+   "label": "订单当前态",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": false,
+   "barVisible": false,
+   "bodyVisible": true,
+   "barRetryVisible": false,
+   "summary": "还没有关联订单",
+   "summaryRole": null,
+   "rect": {
+    "x": 1080,
+    "y": 194,
+    "w": 320,
+    "h": 313
+   },
+   "barH": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "gridAreas": "\"posts side\" \"posts timeline\"",
+  "gridCols": "720.562px 320px",
+  "postsRect": {
+   "x": 344,
+   "y": 194,
+   "w": 721,
+   "h": 1379
+  },
+  "timelineRect": {
+   "x": 1080,
+   "y": 523,
+   "w": 320,
+   "h": 393
+  },
+  "apiStatus": 200,
+  "shot": "desktop-dark-buyer-none.png"
+ },
+ "cfa_buyer-desktop-dark-error": {
+  "htmlClass": [
+   "desktop-view",
+   "not-mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "dark",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".cf-event",
+    "total": 3,
+    "visible": 3
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "text-size-normal no-touch discourse-no-t",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "text-size-normal no-touch discourse-no-t",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#313131",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.52
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:当前订单 [aside]",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "error",
+   "expanded": "false",
+   "label": "订单信息",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": true,
+   "barVisible": false,
+   "bodyVisible": true,
+   "barRetryVisible": false,
+   "summary": "读取失败",
+   "summaryRole": "status",
+   "rect": {
+    "x": 1080,
+    "y": 194,
+    "w": 320,
+    "h": 102
+   },
+   "barH": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "gridAreas": "\"posts side\" \"posts timeline\"",
+  "gridCols": "720.562px 320px",
+  "postsRect": {
+   "x": 344,
+   "y": 194,
+   "w": 721,
+   "h": 1379
+  },
+  "timelineRect": {
+   "x": 1080,
+   "y": 312,
+   "w": 320,
+   "h": 393
+  },
+  "apiStatus": 502,
+  "shot": "desktop-dark-buyer-error.png",
+  "afterRetryFocus": "BUTTON.cf-textbtn cf-textbtn--link [in aside]"
+ },
+ "cfa_buyer-mobile-light-none": {
+  "htmlClass": [
+   "mobile-view",
+   "mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "light",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".cf-event",
+    "total": 1,
+    "visible": 1
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "text-size-normal touch discourse-touch i",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "text-size-normal touch discourse-touch i",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e9e9e9",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.75
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "none",
+   "expanded": "false",
+   "label": "订单当前态",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": false,
+   "barVisible": true,
+   "bodyVisible": false,
+   "barRetryVisible": false,
+   "summary": "还没有关联订单",
+   "summaryRole": null,
+   "rect": {
+    "x": 11,
+    "y": 272,
+    "w": 369,
+    "h": 46
+   },
+   "barH": {
+    "x": 12,
+    "y": 273,
+    "w": 367,
+    "h": 44
+   }
+  },
+  "gridAreas": "\"side\" \"posts\"",
+  "gridCols": "368.562px",
+  "postsRect": {
+   "x": 11,
+   "y": 330,
+   "w": 369,
+   "h": 1525
+  },
+  "timelineRect": {
+   "x": 11,
+   "y": 620,
+   "w": 369,
+   "h": 44
+  },
+  "apiStatus": 200,
+  "shot": "mobile-light-buyer-none.png",
+  "afterClick": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "none",
+   "expanded": "true",
+   "label": "订单当前态",
+   "toggleAriaExpanded": "true",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": false,
+   "barVisible": true,
+   "bodyVisible": true,
+   "barRetryVisible": false,
+   "summary": "还没有关联订单",
+   "summaryRole": null,
+   "rect": {
+    "x": 11,
+    "y": 272,
+    "w": 369,
+    "h": 358
+   },
+   "barH": {
+    "x": 12,
+    "y": 273,
+    "w": 367,
+    "h": 45
+   }
+  },
+  "shotOpen": "mobile-light-buyer-none-open.png",
+  "afterClick2": "false"
+ },
+ "cfa_buyer-mobile-light-error": {
+  "htmlClass": [
+   "mobile-view",
+   "mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "light",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".cf-event",
+    "total": 1,
+    "visible": 1
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "text-size-normal touch discourse-touch i",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "text-size-normal touch discourse-touch i",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e9e9e9",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.75
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "error",
+   "expanded": "false",
+   "label": "订单信息",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": true,
+   "barVisible": true,
+   "bodyVisible": false,
+   "barRetryVisible": true,
+   "summary": "读取失败",
+   "summaryRole": "status",
+   "rect": {
+    "x": 11,
+    "y": 272,
+    "w": 369,
+    "h": 46
+   },
+   "barH": {
+    "x": 12,
+    "y": 273,
+    "w": 367,
+    "h": 44
+   }
+  },
+  "gridAreas": "\"side\" \"posts\"",
+  "gridCols": "368.562px",
+  "postsRect": {
+   "x": 11,
+   "y": 330,
+   "w": 369,
+   "h": 1525
+  },
+  "timelineRect": {
+   "x": 11,
+   "y": 620,
+   "w": 369,
+   "h": 44
+  },
+  "apiStatus": 502,
+  "shot": "mobile-light-buyer-error.png",
+  "afterRetryFocus": "BUTTON.cf-textbtn cf-textbtn--link cf-side__retry [in aside]"
+ },
+ "cfa_buyer-mobile-dark-none": {
+  "htmlClass": [
+   "mobile-view",
+   "mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "dark",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".cf-event",
+    "total": 1,
+    "visible": 1
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "text-size-normal touch discourse-touch i",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "text-size-normal touch discourse-touch i",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#313131",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.52
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "none",
+   "expanded": "false",
+   "label": "订单当前态",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": false,
+   "barVisible": true,
+   "bodyVisible": false,
+   "barRetryVisible": false,
+   "summary": "还没有关联订单",
+   "summaryRole": null,
+   "rect": {
+    "x": 11,
+    "y": 272,
+    "w": 369,
+    "h": 46
+   },
+   "barH": {
+    "x": 12,
+    "y": 273,
+    "w": 367,
+    "h": 44
+   }
+  },
+  "gridAreas": "\"side\" \"posts\"",
+  "gridCols": "368.562px",
+  "postsRect": {
+   "x": 11,
+   "y": 330,
+   "w": 369,
+   "h": 1525
+  },
+  "timelineRect": {
+   "x": 11,
+   "y": 620,
+   "w": 369,
+   "h": 44
+  },
+  "apiStatus": 200,
+  "shot": "mobile-dark-buyer-none.png"
+ },
+ "cfa_buyer-mobile-dark-error": {
+  "htmlClass": [
+   "mobile-view",
+   "mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "dark",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".cf-event",
+    "total": 1,
+    "visible": 1
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "text-size-normal touch discourse-touch i",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "text-size-normal touch discourse-touch i",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#313131",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.52
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "error",
+   "expanded": "false",
+   "label": "订单信息",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": true,
+   "barVisible": true,
+   "bodyVisible": false,
+   "barRetryVisible": true,
+   "summary": "读取失败",
+   "summaryRole": "status",
+   "rect": {
+    "x": 11,
+    "y": 272,
+    "w": 369,
+    "h": 46
+   },
+   "barH": {
+    "x": 12,
+    "y": 273,
+    "w": 367,
+    "h": 44
+   }
+  },
+  "gridAreas": "\"side\" \"posts\"",
+  "gridCols": "368.562px",
+  "postsRect": {
+   "x": 11,
+   "y": 330,
+   "w": 369,
+   "h": 1525
+  },
+  "timelineRect": {
+   "x": 11,
+   "y": 620,
+   "w": 369,
+   "h": 44
+  },
+  "apiStatus": 502,
+  "shot": "mobile-dark-buyer-error.png",
+  "afterRetryFocus": "BUTTON.cf-textbtn cf-textbtn--link cf-side__retry [in aside]"
+ },
+ "cfa_merchant-desktop-light-none": {
+  "htmlClass": [
+   "desktop-view",
+   "not-mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "light",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".cf-event",
+    "total": 3,
+    "visible": 3
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e0f5ff",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e0f5ff",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#f8f8f8",
+    "bgFrom": "cf-side",
+    "ratio": 5.43
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#f8f8f8",
+    "bgFrom": "cf-side",
+    "ratio": 5.43
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e9e9e9",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.75
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:客户 [aside]",
+   "H2:当前状态 [aside]",
+   "H2:事件 [aside]",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "none",
+   "expanded": "false",
+   "label": "客户与订单",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": false,
+   "barVisible": false,
+   "bodyVisible": true,
+   "barRetryVisible": false,
+   "summary": "还没有关联订单",
+   "summaryRole": null,
+   "rect": {
+    "x": 1080,
+    "y": 194,
+    "w": 320,
+    "h": 415
+   },
+   "barH": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "gridAreas": "\"posts side\" \"posts timeline\"",
+  "gridCols": "720.562px 320px",
+  "postsRect": {
+   "x": 344,
+   "y": 194,
+   "w": 721,
+   "h": 1387
+  },
+  "timelineRect": {
+   "x": 1080,
+   "y": 625,
+   "w": 320,
+   "h": 393
+  },
+  "apiStatus": 200,
+  "shot": "desktop-light-merchant-none.png"
+ },
+ "cfa_merchant-desktop-light-error": {
+  "htmlClass": [
+   "desktop-view",
+   "not-mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "light",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".cf-event",
+    "total": 3,
+    "visible": 3
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e0f5ff",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e0f5ff",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e9e9e9",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.75
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:当前订单 [aside]",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "error",
+   "expanded": "false",
+   "label": "订单信息",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": true,
+   "barVisible": false,
+   "bodyVisible": true,
+   "barRetryVisible": false,
+   "summary": "读取失败",
+   "summaryRole": "status",
+   "rect": {
+    "x": 1080,
+    "y": 194,
+    "w": 320,
+    "h": 102
+   },
+   "barH": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "gridAreas": "\"posts side\" \"posts timeline\"",
+  "gridCols": "720.562px 320px",
+  "postsRect": {
+   "x": 344,
+   "y": 194,
+   "w": 721,
+   "h": 1387
+  },
+  "timelineRect": {
+   "x": 1080,
+   "y": 312,
+   "w": 320,
+   "h": 393
+  },
+  "apiStatus": 502,
+  "shot": "desktop-light-merchant-error.png",
+  "afterRetryFocus": "BUTTON.cf-textbtn cf-textbtn--link [in aside]"
+ },
+ "cfa_merchant-desktop-light-real": {
+  "htmlClass": [
+   "desktop-view",
+   "not-mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "light",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".cf-event",
+    "total": 3,
+    "visible": 3
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e0f5ff",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e0f5ff",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e9e9e9",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.75
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": null,
+  "gridAreas": "\"posts timeline\"",
+  "gridCols": "852.281px 204.281px",
+  "postsRect": {
+   "x": 344,
+   "y": 194,
+   "w": 852,
+   "h": 1387
+  },
+  "timelineRect": {
+   "x": 1212,
+   "y": 194,
+   "w": 188,
+   "h": 393
+  },
+  "apiStatus": 404,
+  "shot": "desktop-light-merchant-real.png"
+ },
+ "cfa_merchant-desktop-light-plainpm": {
+  "htmlClass": [
+   "desktop-view",
+   "not-mobile-device"
+  ],
+  "schemeType": "light",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 5,
+    "visible": 2
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".cf-event",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": false
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": false
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": null,
+  "gridAreas": "\"posts timeline\"",
+  "gridCols": "852.281px 204.281px",
+  "postsRect": {
+   "x": 344,
+   "y": 194,
+   "w": 852,
+   "h": 1524
+  },
+  "timelineRect": {
+   "x": 1212,
+   "y": 194,
+   "w": 188,
+   "h": 393
+  },
+  "apiStatus": 502,
+  "shot": "desktop-light-merchant-plainpm.png"
+ },
+ "cfa_merchant-desktop-dark-none": {
+  "htmlClass": [
+   "desktop-view",
+   "not-mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "dark",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".cf-event",
+    "total": 3,
+    "visible": 3
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#022736",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.42
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#022736",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.42
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#282828",
+    "bgFrom": "cf-side",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#282828",
+    "bgFrom": "cf-side",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#313131",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.52
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:客户 [aside]",
+   "H2:当前状态 [aside]",
+   "H2:事件 [aside]",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "none",
+   "expanded": "false",
+   "label": "客户与订单",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": false,
+   "barVisible": false,
+   "bodyVisible": true,
+   "barRetryVisible": false,
+   "summary": "还没有关联订单",
+   "summaryRole": null,
+   "rect": {
+    "x": 1080,
+    "y": 194,
+    "w": 320,
+    "h": 415
+   },
+   "barH": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "gridAreas": "\"posts side\" \"posts timeline\"",
+  "gridCols": "720.562px 320px",
+  "postsRect": {
+   "x": 344,
+   "y": 194,
+   "w": 721,
+   "h": 1387
+  },
+  "timelineRect": {
+   "x": 1080,
+   "y": 625,
+   "w": 320,
+   "h": 393
+  },
+  "apiStatus": 200,
+  "shot": "desktop-dark-merchant-none.png"
+ },
+ "cfa_merchant-desktop-dark-error": {
+  "htmlClass": [
+   "desktop-view",
+   "not-mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "dark",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 5,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 5,
+    "visible": 5
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".cf-event",
+    "total": 3,
+    "visible": 3
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#022736",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.42
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#022736",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.42
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#313131",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.52
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:当前订单 [aside]",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "error",
+   "expanded": "false",
+   "label": "订单信息",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": true,
+   "barVisible": false,
+   "bodyVisible": true,
+   "barRetryVisible": false,
+   "summary": "读取失败",
+   "summaryRole": "status",
+   "rect": {
+    "x": 1080,
+    "y": 194,
+    "w": 320,
+    "h": 102
+   },
+   "barH": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   }
+  },
+  "gridAreas": "\"posts side\" \"posts timeline\"",
+  "gridCols": "720.562px 320px",
+  "postsRect": {
+   "x": 344,
+   "y": 194,
+   "w": 721,
+   "h": 1387
+  },
+  "timelineRect": {
+   "x": 1080,
+   "y": 312,
+   "w": 320,
+   "h": 393
+  },
+  "apiStatus": 502,
+  "shot": "desktop-dark-merchant-error.png",
+  "afterRetryFocus": "BUTTON.cf-textbtn cf-textbtn--link [in aside]"
+ },
+ "cfa_merchant-mobile-light-none": {
+  "htmlClass": [
+   "mobile-view",
+   "mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "light",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 1,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".cf-event",
+    "total": 1,
+    "visible": 1
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e0f5ff",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e0f5ff",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e9e9e9",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.75
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "none",
+   "expanded": "false",
+   "label": "客户与订单",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": false,
+   "barVisible": true,
+   "bodyVisible": false,
+   "barRetryVisible": false,
+   "summary": "还没有关联订单",
+   "summaryRole": null,
+   "rect": {
+    "x": 11,
+    "y": 272,
+    "w": 369,
+    "h": 46
+   },
+   "barH": {
+    "x": 12,
+    "y": 273,
+    "w": 367,
+    "h": 44
+   }
+  },
+  "gridAreas": "\"side\" \"posts\"",
+  "gridCols": "368.562px",
+  "postsRect": {
+   "x": 11,
+   "y": 330,
+   "w": 369,
+   "h": 1533
+  },
+  "timelineRect": {
+   "x": 11,
+   "y": 620,
+   "w": 369,
+   "h": 44
+  },
+  "apiStatus": 200,
+  "shot": "mobile-light-merchant-none.png",
+  "afterClick": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "none",
+   "expanded": "true",
+   "label": "客户与订单",
+   "toggleAriaExpanded": "true",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": false,
+   "barVisible": true,
+   "bodyVisible": true,
+   "barRetryVisible": false,
+   "summary": "还没有关联订单",
+   "summaryRole": null,
+   "rect": {
+    "x": 11,
+    "y": 272,
+    "w": 369,
+    "h": 398
+   },
+   "barH": {
+    "x": 12,
+    "y": 273,
+    "w": 367,
+    "h": 45
+   }
+  },
+  "shotOpen": "mobile-light-merchant-none-open.png",
+  "afterClick2": "false"
+ },
+ "cfa_merchant-mobile-light-error": {
+  "htmlClass": [
+   "mobile-view",
+   "mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "light",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 1,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".cf-event",
+    "total": 1,
+    "visible": 1
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e0f5ff",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e0f5ff",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.12
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#ffffff",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.76
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#6b655d",
+    "bg": "#e9e9e9",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.75
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "error",
+   "expanded": "false",
+   "label": "订单信息",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": true,
+   "barVisible": true,
+   "bodyVisible": false,
+   "barRetryVisible": true,
+   "summary": "读取失败",
+   "summaryRole": "status",
+   "rect": {
+    "x": 11,
+    "y": 272,
+    "w": 369,
+    "h": 46
+   },
+   "barH": {
+    "x": 12,
+    "y": 273,
+    "w": 367,
+    "h": 44
+   }
+  },
+  "gridAreas": "\"side\" \"posts\"",
+  "gridCols": "368.562px",
+  "postsRect": {
+   "x": 11,
+   "y": 330,
+   "w": 369,
+   "h": 1533
+  },
+  "timelineRect": {
+   "x": 11,
+   "y": 620,
+   "w": 369,
+   "h": 44
+  },
+  "apiStatus": 502,
+  "shot": "mobile-light-merchant-error.png",
+  "afterRetryFocus": "BUTTON.cf-textbtn cf-textbtn--link cf-side__retry [in aside]"
+ },
+ "cfa_merchant-mobile-dark-none": {
+  "htmlClass": [
+   "mobile-view",
+   "mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "dark",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 1,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".cf-event",
+    "total": 1,
+    "visible": 1
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#022736",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.42
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#022736",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.42
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#313131",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.52
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "none",
+   "expanded": "false",
+   "label": "客户与订单",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": false,
+   "barVisible": true,
+   "bodyVisible": false,
+   "barRetryVisible": false,
+   "summary": "还没有关联订单",
+   "summaryRole": null,
+   "rect": {
+    "x": 11,
+    "y": 272,
+    "w": 369,
+    "h": 46
+   },
+   "barH": {
+    "x": 12,
+    "y": 273,
+    "w": 367,
+    "h": 44
+   }
+  },
+  "gridAreas": "\"side\" \"posts\"",
+  "gridCols": "368.562px",
+  "postsRect": {
+   "x": 11,
+   "y": 330,
+   "w": 369,
+   "h": 1533
+  },
+  "timelineRect": {
+   "x": 11,
+   "y": 620,
+   "w": 369,
+   "h": 44
+  },
+  "apiStatus": 200,
+  "shot": "mobile-dark-merchant-none.png"
+ },
+ "cfa_merchant-mobile-dark-error": {
+  "htmlClass": [
+   "mobile-view",
+   "mobile-device",
+   "mc-commerce-pm"
+  ],
+  "schemeType": "dark",
+  "tertiaryVar": "light-dark(#6b655d, #a0978b)",
+  "hide": [
+   {
+    "sel": ".topic-map__contents",
+    "total": 2,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__double-button",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__like-count",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".double-button:has(.post-action-menu__read)",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".who-read",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".post-infos .read-state",
+    "total": 3,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .reply-to-tab",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".discourse-reactions-actions",
+    "total": 1,
+    "visible": 0
+   },
+   {
+    "sel": ".names .user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "keep": [
+   {
+    "sel": ".post-info.post-date",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".timeline-container",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__copy-link",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__show-more",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__reply",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".post-action-menu__bookmark",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-action-menu__show-replies",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__private-message-map",
+    "total": 2,
+    "visible": 2
+   },
+   {
+    "sel": ".more-topics__container",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".topic-meta-data .names .first",
+    "total": 3,
+    "visible": 3
+   },
+   {
+    "sel": ".names .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".small-action",
+    "total": 1,
+    "visible": 1
+   },
+   {
+    "sel": ".cf-event",
+    "total": 1,
+    "visible": 1
+   }
+  ],
+  "old": [
+   {
+    "sel": ".topic-meta-data .new-user",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .poster",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-map__contents .map",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "button.widget-button.like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .like",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".post-controls .actions .btn-toggle-reaction",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": ".topic-meta-data .post-info.edits",
+    "total": 0,
+    "visible": 0
+   },
+   {
+    "sel": "span.user-title",
+    "total": 0,
+    "visible": 0
+   }
+  ],
+  "colors": [
+   {
+    "sel": ".cf-event",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#022736",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.42
+   },
+   {
+    "sel": ".cf-event__time",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#022736",
+    "bgFrom": "post__regular regular post__contents con",
+    "ratio": 5.42
+   },
+   {
+    "sel": ".cf-card__meta",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#222222",
+    "bgFrom": "cf-card cf-inquiry-card",
+    "ratio": 5.53
+   },
+   {
+    "sel": ".cf-side__time",
+    "found": false
+   },
+   {
+    "sel": ".cf-side__na",
+    "found": false
+   },
+   {
+    "sel": ".cf-thumb",
+    "found": true,
+    "fg": "#a0978b",
+    "bg": "#313131",
+    "bgFrom": "cf-thumb cf-thumb--md cf-thumb--missing",
+    "ratio": 4.52
+   },
+   {
+    "sel": ".small-action-contents",
+    "found": false
+   }
+  ],
+  "heads": [
+   "H1:【cfa 夹具】WP 多站点内容同步插件 Pro 咨询",
+   "H2:post by cfa_buyer 1 hour ago",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by cfa_merchant 1 hour ag",
+   "H2:post by system 1 hour ago",
+   "H2:post by cfa_buyer 1 hour ago"
+  ],
+  "aside": {
+   "isFirstChildOfGrid": true,
+   "parentClass": "container posts",
+   "state": "error",
+   "expanded": "false",
+   "label": "订单信息",
+   "toggleAriaExpanded": "false",
+   "toggleControls": "cf-side-body",
+   "toggleDisabled": true,
+   "barVisible": true,
+   "bodyVisible": false,
+   "barRetryVisible": true,
+   "summary": "读取失败",
+   "summaryRole": "status",
+   "rect": {
+    "x": 11,
+    "y": 272,
+    "w": 369,
+    "h": 46
+   },
+   "barH": {
+    "x": 12,
+    "y": 273,
+    "w": 367,
+    "h": 44
+   }
+  },
+  "gridAreas": "\"side\" \"posts\"",
+  "gridCols": "368.562px",
+  "postsRect": {
+   "x": 11,
+   "y": 330,
+   "w": 369,
+   "h": 1533
+  },
+  "timelineRect": {
+   "x": 11,
+   "y": 620,
+   "w": 369,
+   "h": 44
+  },
+  "apiStatus": 502,
+  "shot": "mobile-dark-merchant-error.png",
+  "afterRetryFocus": "BUTTON.cf-textbtn cf-textbtn--link cf-side__retry [in aside]"
+ }
+}

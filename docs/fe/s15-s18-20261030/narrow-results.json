@@ -1,0 +1,70 @@
+{
+ "light-closed": {
+  "areas": "\"side timeline\" \"posts timeline\"",
+  "aria": "false",
+  "body": false,
+  "aside": [
+   315,
+   194,
+   587,
+   46
+  ],
+  "nav": [
+   917,
+   194,
+   96,
+   393
+  ]
+ },
+ "light-open": {
+  "areas": "\"side timeline\" \"posts timeline\"",
+  "aria": "true",
+  "body": true,
+  "aside": [
+   315,
+   194,
+   587,
+   460
+  ],
+  "nav": [
+   917,
+   194,
+   96,
+   393
+  ]
+ },
+ "dark-closed": {
+  "areas": "\"side timeline\" \"posts timeline\"",
+  "aria": "false",
+  "body": false,
+  "aside": [
+   315,
+   194,
+   587,
+   46
+  ],
+  "nav": [
+   917,
+   194,
+   96,
+   393
+  ]
+ },
+ "dark-open": {
+  "areas": "\"side timeline\" \"posts timeline\"",
+  "aria": "true",
+  "body": true,
+  "aside": [
+   315,
+   194,
+   587,
+   460
+  ],
+  "nav": [
+   917,
+   194,
+   96,
+   393
+  ]
+ }
+}

@@ -162,7 +162,7 @@ def order_card(code="processing", no="10077", item="WP 多站点内容同步插�
     if state == "error":
         return f'''<div class="cf-card cf-order-card" data-mc-card="order" data-mc-state="error">
   {head}
-  <div class="cf-card__body" data-mc-part="body"><p class="cf-card__error" data-mc-part="error">订单详情读取失败，Woo 接口未响应。</p></div>
+  <div class="cf-card__body" data-mc-part="body"><p class="cf-card__error" data-mc-part="error">订单详情暂时读不到，请稍后重试。</p></div>
   <div class="cf-card__actions" data-mc-part="actions"><button class="cf-textbtn cf-textbtn--link" type="button">重试</button></div>
 </div>'''
     if noitem:
@@ -223,7 +223,7 @@ def order_list(rows="", state="ok", label="订单"):
         return '<div class="cf-order-list__msg" data-mc-part="list-empty" data-mc-state="empty"><p>该客户在本店还没有订单。</p></div>'
     if state == "error":
         return ('<div class="cf-order-list__msg cf-order-list__msg--error" data-mc-part="list-error" data-mc-state="error">'
-                '<p>订单读取失败（Woo 接口未响应）。</p><button class="cf-textbtn cf-textbtn--link" type="button">重试</button></div>')
+                '<p>订单暂时读不到，请稍后重试。</p><button class="cf-textbtn cf-textbtn--link" type="button">重试</button></div>')
     if state == "loading":
         rows = order_row(state="loading") + order_row(state="loading")
     return f'<ul class="cf-order-list" data-mc-part="order-list" aria-label="{label}">{rows}</ul>'
@@ -306,11 +306,11 @@ def side(state="ok"):
         return '''<aside class="cf-side" data-mc-part="side" data-mc-state="none" aria-label="订单当前态">
   <section class="cf-side__section"><h2 class="cf-side__title">当前订单</h2><p class="cf-side__empty">这次咨询还没有关联订单。买家下单或发订单卡后会出现在这里。</p></section></aside>'''
     if state == "error":
-        return '''<aside class="cf-side" data-mc-part="side" data-mc-state="error" aria-label="订单当前态">
-  <section class="cf-side__section"><h2 class="cf-side__title">当前订单</h2><p class="cf-side__empty cf-side__empty--error">读取 Woo 订单失败。</p><button class="cf-textbtn cf-textbtn--link" type="button">重试</button></section></aside>'''
+        return '''<aside class="cf-side" data-mc-part="side" data-mc-state="error" aria-label="订单信息">
+  <section class="cf-side__section"><h2 class="cf-side__title">订单信息</h2><p class="cf-side__empty cf-side__empty--error">订单信息读取失败。</p><button class="cf-textbtn cf-textbtn--link" type="button">重试</button></section></aside>'''
     facts = kv("订单号", "#10077", True) + kv("订单状态", status("completed")) + kv("实付", "¥199.00", True)
     return f'''<aside class="cf-side" data-mc-part="side" aria-label="订单当前态">
-  <section class="cf-side__section" data-mc-part="side-current"><h2 class="cf-side__title">当前订单</h2><dl class="cf-side__facts">{facts}</dl><a class="cf-link" href="#woo-view">在 Woo 查看</a></section>
+  <section class="cf-side__section" data-mc-part="side-current"><h2 class="cf-side__title">当前订单</h2><dl class="cf-side__facts">{facts}</dl><a class="cf-link" href="#woo-view">查看订单详情</a></section>
   <section class="cf-side__section" data-mc-part="side-timeline"><h2 class="cf-side__title">事件</h2>{timeline(TIMELINE)}</section>
 </aside>'''
 
@@ -1236,7 +1236,7 @@ def product_card(state="ok", stock="instock", nospec=False):
     if state == "error":
         return f'''<div class="cf-card cf-product-card" data-mc-card="product" data-mc-product="1201" data-mc-state="error">
   {head}
-  <div class="cf-card__body" data-mc-part="body"><p class="cf-product-card__title" data-mc-part="title">WP 多站点内容同步插件 Pro</p><p class="cf-card__error" data-mc-part="error">价格和库存暂时读不到（Woo 接口未响应）。</p></div>
+  <div class="cf-card__body" data-mc-part="body"><p class="cf-product-card__title" data-mc-part="title">WP 多站点内容同步插件 Pro</p><p class="cf-card__error" data-mc-part="error">价格和库存暂时读不到，请稍后重试。</p></div>
   <div class="cf-card__actions" data-mc-part="actions"><a class="cf-link" data-mc-part="action" data-mc-action="view" href="#">打开商品链接</a><button class="cf-textbtn cf-textbtn--link" type="button">重试</button></div>
 </div>'''
     label, tone = STOCK[stock]

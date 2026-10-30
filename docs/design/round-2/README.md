@@ -405,8 +405,8 @@ round-2 新增：`merchant-qr` `offline-notice` `inbox-unread`。
 1. **帖子菜单**：禁止整体隐藏 `show-more-actions`（会丢编辑 / 删除 / 举报，属功能回归）。shop_pm 串仅隐藏点赞按钮与点赞计数；`copy-link`（2026.10 新菜单项）、编辑、删除、举报、书签全部保留。选择器以 2026.10 核心模板为准，由 FE 核实。
 2. **侧栏标题层级**：commerce 侧栏内标题统一 `h2`；页面唯一 `h1` 为话题标题，不跳级到 `h3`。
 3. **色彩**：bridge 中 `light-dark()` 不写死 hex，一律引用 token：`light-dark(var(--cf-<name>-light), var(--cf-<name>-dark))`。亮 / 暗值在 tokens 生成物中已有则直接引用；缺的由 cf-design 在 tokens 源补，不在 bridge 临时定义。
-   - 现状说明：当前 `tokens.css` / `assets/stylesheets/common/cf-tokens.css` 是**单名双档**结构——同一变量在 `:root`（亮）与 `[data-theme="dark"]`（暗）里各赋一次，例如 `--cf-color-success-bg`：亮 `#ecf5ef`、暗 `#17271d`。尚无 `-light` / `-dark` 分名变量。
-   - 因此 bridge 目标写法（待 cf-design 在 `build_tokens.py` / `tokens.json` 源里补生成 `-light` / `-dark` 分名变量后生效）：
+   - 现状：`tokens.css` / `assets/stylesheets/common/cf-tokens.css` 原为单名双档（`:root` 亮、`[data-theme="dark"]` 暗，例如 `--cf-color-success-bg` 亮 `#ecf5ef`、暗 `#17271d`）。现已由 `build_tokens.py` 从同一 `tokens.json` 派生，另起 `:root` 块**已生成** `--cf-color-<name>-light` / `-dark` 分名变量；原变量与暗色块不变（见 `tokens-split-diff.md`）。
+   - bridge 可开始引用，写法：
      ```css
      .cf-status--success {
        background: light-dark(var(--cf-color-success-bg-light), var(--cf-color-success-bg-dark));
@@ -414,6 +414,6 @@ round-2 新增：`merchant-qr` `offline-notice` `inbox-unread`。
        border-color: light-dark(var(--cf-color-success-border-light), var(--cf-color-success-border-dark));
      }
      ```
-   - 分名变量补齐前，bridge 先不改；不得在 bridge 内临时定义 `-light` / `-dark`。
+   - 不得在 bridge 内临时定义 `-light` / `-dark`；缺的颜色在 `tokens.json` 补后重跑 build。
 
 > 注：以上待用户过目后交 FE；与 VM 0.4.1 的差异由 cf-audit 标「待复核」。

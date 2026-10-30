@@ -44,6 +44,16 @@ def build():
     out.append("  color-scheme: dark;")
     out.append("}")
     out.append("")
+    # 分名变量：由 color.light / color.dark 派生（单一来源），只取两档都有的键
+    light, dark = T["color"]["light"], T["color"]["dark"]
+    out.append("/* 供 Discourse light-dark() 引用：--cf-color-<name>-light / -dark，值同上两档。 */")
+    out.append(":root {")
+    for k in light:
+        if k in dark:
+            out.append(f"  {var('color', k)}-light: {light[k]};")
+            out.append(f"  {var('color', k)}-dark: {dark[k]};")
+    out.append("}")
+    out.append("")
     return "\n".join(out)
 
 def check():

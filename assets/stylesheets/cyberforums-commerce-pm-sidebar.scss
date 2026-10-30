@@ -646,6 +646,11 @@
   text-decoration: none;
 }
 
+.cooked .mc-sys-card__btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .cooked .mc-sys-card__foot {
   margin: var(--cf-space-4) 0 0;
 }

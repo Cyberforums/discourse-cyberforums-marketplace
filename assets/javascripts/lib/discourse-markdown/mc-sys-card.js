@@ -101,6 +101,7 @@ export function buildMcAllowList() {
 // 旧帖不 rebake。下一个版本（0.5.0）删掉 LEGACY_ALLOW_0_3 整段。
 // ---------------------------------------------------------------------------
 export const LEGACY_ALLOW_0_3 = [
+  // 单 class（点号写法）+ 旧 data-mc-* 挂在 div 上
   "div.mc-sys-card",
   "div.mc-sys-card--card",
   "div.mc-sys-card--paid",
@@ -133,6 +134,22 @@ export const LEGACY_ALLOW_0_3 = [
   "div[data-mc-event]",
   "div[data-mc-order]",
   "div[data-mc-status]",
+  // 双 class 整串：Discourse 按 class 属性完整取值匹配，单 class 条目盖不住
+  // 组合来源 cf-woo BFF 51f0f9a（根 div + badge）
+  "div[class=mc-sys-card mc-sys-card--card]",
+  "div[class=mc-sys-card mc-sys-card--paid]",
+  "div[class=mc-sys-card mc-sys-card--status]",
+  "div[class=mc-sys-card mc-sys-card--inquire]",
+  "div[class=mc-sys-card mc-sys-card--product]",
+  "span[class=mc-badge mc-badge--pending]",
+  "span[class=mc-badge mc-badge--processing]",
+  "span[class=mc-badge mc-badge--hold]",
+  "span[class=mc-badge mc-badge--done]",
+  "span[class=mc-badge mc-badge--cancel]",
+  "span[class=mc-badge mc-badge--refund]",
+  "span[class=mc-badge mc-badge--fail]",
+  "span[class=mc-badge mc-badge--draft]",
+  "span[class=mc-badge mc-badge--muted]",
 ];
 
 export function setup(helper) {

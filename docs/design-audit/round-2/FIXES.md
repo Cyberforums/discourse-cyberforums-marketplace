@@ -232,3 +232,71 @@ round-2 `selfcheck.sh`：**全过**（含 S8 / 新 screen / tokens 字节一致�
 ### 方法补充
 
 - 仅追加本小节到 `docs/design-audit/round-2/FIXES.md`；夹具目录未强制入库。feicode 通后由负责人代推本审计 tip。
+
+---
+
+## Spot-check · S13b · tip `829987b`（0.4.2）· 对照 README `945b68a` · 2026-10-30 Asia/Shanghai
+
+审计：cf-audit（只读）· 对象：`cf/fe-batch1` worktree `~/Projects/cf-fe-batch1-wt`  
+对照：`cf/design-round2` README tip **`945b68a`**（worktree `~/Projects/cf-design-round2-wt`）  
+背景：feicode 拒推；前端报 tip `829987b` / 0.4.2；以本地 HEAD 为准。
+
+### 确认
+
+| 项 | 结果 |
+|---|---|
+| **实际 tip** | **`829987b1973f117ef1caf7ef737db8b60ef25114`** · `fe(batch1): S13b 松 color-scheme 锁并修链接 AA` · **0.4.2** |
+| 声称 vs 实际 | **一致**（非上次 `fd08917`→amend `423df96` 的错报） |
+| 分支 | `cf/fe-batch1` · ahead origin **2**（含未推 `423df96`） |
+| 改动文件 | `cf-discourse-color-bridge.scss`、`plugin.rb`（version 0.4.1→0.4.2） |
+| `cf-tokens.css` | **未改**（md5 `d0f6d4a1…` = design round-2 `tokens.css`） |
+| bridge 声称 | `color-scheme: var(--scheme-type, light)`；`--cf-color-text-link: light-dark(#2b58c4, #93b0f5)`（不再 `var(--tertiary)`）→ **源码属实** |
+
+### 对照 README `945b68a`
+
+| README | tip `829987b` |
+|---|---|
+| Discourse 状态色运行时 `light-dark(亮,暗)` | **是**（bridge 保留；色值取 tokens 两档） |
+| SCSS `dark-light-choose()` 会烤死 | **是**（bridge 注释 + 未用该函数） |
+| bridge 跟站点 `color-scheme`，勿让 tokens `:root{color-scheme:light}` 盖住 | **是**（bridge 覆盖为 `var(--scheme-type, light)`；Dark#13 的 `--scheme-type: dark`） |
+| tokens 生成物不动 | **是** |
+| 挂件仍 `[data-theme]` / prefers | **是**（tokens `[data-theme=dark]` 仍在） |
+| 亮底链接勿绑 `--tertiary` | **是**（改回 token `light-dark`） |
+
+### 夹具方法（同 S13 / 8f9bd00）
+
+- 复用 VM `color_definitions` light-default / Dark#13 + 旧编译插件 CSS，**替换** tip bridge 为 `829987b` 源码后追加
+- 目录：`docs/design-audit/round-2/screens/vm-s13b-829987b/`（fixture / measure.json / 六张 PNG；未强制入库）
+- 工具：puppeteer-core@23 + axe-core@4.10.2 + Mac Chrome；不写库、不部署
+- 三主题：`light` / `dark`（+data-theme）/ **`dark-gap`（Dark#13 不加 data-theme）** × mobile/desktop
+
+### 观感与 AA
+
+| 场景 | 卡底 | `color-scheme` | 状态徽章 | 徽章字色 AA | axe color-contrast |
+|---|---|---|---|---|---|
+| light（无 data-theme） | 白 `#fff` | light | 亮档（设计） | 全 PASS（≥5.57） | **0**（链色已修） |
+| dark（Dark#13 + data-theme） | 暗 `#222` | dark | 暗档 | 全 PASS（≥6.68） | 0 |
+| **dark-gap**（Dark#13 **不加** data-theme） | **暗 `#222`** | **dark**（S13b 前为 light） | **暗档**（不再亮底浅标） | 全 PASS（≥6.68） | 0 |
+
+**相对 `423df96` / S13b 前：**
+
+| 项 | `423df96` | `829987b` |
+|---|---|---|
+| dark-gap `color-scheme` | light（tokens 锁死） | **dark**（跟 `--scheme-type`） |
+| dark-gap 徽章 | 亮档浅底深字（如 warning `#fbf3e5`/`#80500a`） | **暗档**（如 warning `#2b2214`/`#e3ad62`，ratio 7.77） |
+| 亮底链接 | `--tertiary` ≈ `#08c` → **3.89 FAIL**；axe color-contrast×3 | token `#2b58c4` → **6.37 PASS**；color-contrast **0** |
+
+亮底链接抽样（desktop/light，相对卡底）：`.mc-sys-card__btn` / `.cf-link` → `rgb(43,88,196)` = `#2b58c4`，**textOnCard 6.37 ≥4.5**。  
+暗底链接（dark-gap）：`#93b0f5` on `#222` → **7.40**。  
+axe 残余仅夹具 `link-in-text-block`×1（非生产必现；与既往一致）。
+
+### 判定
+
+- **S13b（亮色徽章 + 亮链 AA）：已关**
+- S13 白卡（此前已关）+ S13b 一并收口；挂件 `data-theme` 路径未回归
+- 现网仍未部署（feicode 拒）；结论以本地 tip 为准
+- tip 对外请报 **`829987b`**（0.4.2）；design README **`945b68a`** 一并进代推
+
+### 方法补充
+
+- 仅追加本小节到 `docs/design-audit/round-2/FIXES.md`；夹具目录未强制入库。feicode 通后由负责人代推本审计 tip（及 fe/design ahead）。

@@ -472,7 +472,7 @@ VM 插件现在是 **0.4.2**：从 **0.4.1** 同步了 `829987b` 的上面两个
 | PM | **topic 8**「【cfa 夹具】WP 多站点内容同步插件 Pro 咨询」，**共 5 楼**（1 买家询商卡 / 2 商家回复 / 3 商家订单卡+事件行 / 4 system 付款与状态事件 / 5 买家回复），收件方为 `cfa_merchant` 和 `shop-cfa-demo` |
 | 站点设置 | `cyberforums_marketplace_pm_commerce_sidebar_enabled` = **true**（原值 **false**，写入前的 runner 输出和插件默认值都是 false） |
 
-`cyberforums_marketplace_chat_api_base` 和 `cyberforums_marketplace_chat_proxy_token` **没有改**。所以 VM 上的侧栏接口仍然取不到上游数据，侧栏会显示读取失败或空态。
+`cyberforums_marketplace_chat_api_base` 和 `cyberforums_marketplace_chat_proxy_token` **没有改**。所以 VM 上的侧栏接口仍然取不到上游数据，侧栏会显示读取失败或空态；前端复现以侧栏空态为准。
 
 ### 4. 临时文件
 
@@ -487,7 +487,7 @@ VM 插件现在是 **0.4.2**：从 **0.4.1** 同步了 `829987b` 的上面两个
    - 群组 `shop-cfa-demo`：`Group.find_by(name: "shop-cfa-demo").destroy`
    - 用户 `cfa_buyer`、`cfa_merchant`：用 `UserDestroyer` 删除，删除前先确认没有其他帖子
 3. **站点设置改回原值**：`SiteSetting.cyberforums_marketplace_pm_commerce_sidebar_enabled = false`。
-4. **删除临时文件**：删掉 VM 的 `/src/tmp/cfa-inspect.rb`、`cfa-fixture.rb`、`cfa-fixture.pw`，以及 Mac 上的 `/tmp/cfa-fixture.pw`；备份目录 `~/discourse-dev/cfa-bak-20261030/` 在确认回滚无误后再删。
+4. **删除临时文件**：删掉 VM 的 `/src/tmp/cfa-inspect.rb`、`cfa-fixture.rb`、`cfa-fixture.pw`，以及 Mac 上的 `/tmp/cfa-fixture.pw`（**已由负责人删除（2026-10-30）**）；备份目录 `~/discourse-dev/cfa-bak-20261030/` 在确认回滚无误后再删。
 
 ### 备注
 

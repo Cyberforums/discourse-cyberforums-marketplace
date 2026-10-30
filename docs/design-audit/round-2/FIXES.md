@@ -439,3 +439,57 @@ hk 实际的 `post_menu` / `post_menu_hidden_items`；hotfix 主题组件 id=45 
 ### 方法补充
 
 - 本次只追加本小节到 `FIXES.md`；截图逐个文件入库（主四套 × 两个 tip）。
+
+---
+
+## 附录：VM 夹具与回滚 · 2026-10-30 Asia/Shanghai
+
+**负责人决定：VM 上的数据保留不动，留给前端复现用；VM 不再加任何东西，也不回滚。** 本节只做记录，下面的回滚步骤仅为文字说明，**未执行**。
+
+背景：以下写入发生在「改用只读静态夹具」的计划变更**之前**（约 18:57–19:00），负责人已确认保留。对象是 Parallels VM `wenpai`（10.211.55.16）上的 `~/discourse-dev`，**未碰 hk/生产**。
+
+### 1. 插件文件备份（19:17 后经 Mac `ssh wenpai ls -la` 只读核对）
+
+备份目录：`~/discourse-dev/cfa-bak-20261030/`（即 `/home/parallels/discourse-dev/cfa-bak-20261030/`）
+
+| 备份文件 | md5 | 对应 VM 原路径 |
+|---|---|---|
+| `plugin.rb`（`# version: 0.4.1`） | `1e6fbd3f…` | `~/discourse-dev/plugins-src/discourse-cyberforums-marketplace/plugin.rb` |
+| `cf-discourse-color-bridge.scss` | `85fede73…` | `~/discourse-dev/plugins-src/discourse-cyberforums-marketplace/assets/stylesheets/common/cf-discourse-color-bridge.scss` |
+
+备份目录里只有这两个文件。容器内对应路径是 `/src/plugins/discourse-cyberforums-marketplace/…`（符号链接到 `plugins-src`）。
+
+### 2. VM 插件版本
+
+VM 插件现在是 **0.4.2**：从 **0.4.1** 同步了 `829987b` 的上面两个文件（`plugin.rb` md5 `aeae068b…`，bridge md5 `188f4e93…`）。插件的其他文件当时已经和 `829987b` 一致，没有改动。同步后清了 stylesheet 缓存，VM 编译出的插件 CSS digest 是 `dfdb70e2`。**注意：不是 `43a2ba5`（0.4.3）。**
+
+### 3. 夹具数据（rails runner `tmp/cfa-fixture.rb`，约 19:00 写入）
+
+| 类型 | 内容 |
+|---|---|
+| 用户 | `cfa_buyer`（林小雨）、`cfa_merchant`（文派示例店·客服）。已激活、已批准，TL1；邮箱 `@cfa-fixture.invalid`。**密码只在 VM 里，本文不记录。** |
+| 群组 | `shop-cfa-demo`（full_name「文派示例店」，`cfa_merchant` 为 owner，公开、所有人可 PM） |
+| PM | **topic 8**「【cfa 夹具】WP 多站点内容同步插件 Pro 咨询」，**共 5 楼**（1 买家询商卡 / 2 商家回复 / 3 商家订单卡+事件行 / 4 system 付款与状态事件 / 5 买家回复），收件方为 `cfa_merchant` 和 `shop-cfa-demo` |
+| 站点设置 | `cyberforums_marketplace_pm_commerce_sidebar_enabled` = **true**（原值 **false**，写入前的 runner 输出和插件默认值都是 false） |
+
+`cyberforums_marketplace_chat_api_base` 和 `cyberforums_marketplace_chat_proxy_token` **没有改**。所以 VM 上的侧栏接口仍然取不到上游数据，侧栏会显示读取失败或空态。
+
+### 4. 临时文件
+
+- VM 容器内：`/src/tmp/cfa-inspect.rb`、`/src/tmp/cfa-fixture.rb`、`/src/tmp/cfa-fixture.pw`（宿主机路径 `~/discourse-dev/discourse/tmp/`；`.pw` 和 `fixture.rb` 权限 600）
+- 另外，Mac 上也留了一份 `/tmp/cfa-fixture.pw`（造数据时生成的同一密码），回滚时一起删掉
+
+### 5. 回滚步骤（仅说明，未执行；需负责人另行批准）
+
+1. **还原文件并清样式缓存**：把备份目录里的 `plugin.rb` 和 `cf-discourse-color-bridge.scss` 拷回第 1 节表中的原路径。在容器里清 `tmp/stylesheet-cache` 和 `public/uploads/stylesheet-cache`，再用 rails runner 执行 `Stylesheet::Manager.cache.clear` 和 `Stylesheet::Manager.clear_plugin_cache!`，然后确认 `/latest` 引用的插件 CSS digest 已经变化，版本回到 0.4.1。
+2. **删除夹具数据**：用 rails runner 依次删除：
+   - topic 8：`PostDestroyer` 删除，或 `Topic.find(8).destroy` 后清理 posts
+   - 群组 `shop-cfa-demo`：`Group.find_by(name: "shop-cfa-demo").destroy`
+   - 用户 `cfa_buyer`、`cfa_merchant`：用 `UserDestroyer` 删除，删除前先确认没有其他帖子
+3. **站点设置改回原值**：`SiteSetting.cyberforums_marketplace_pm_commerce_sidebar_enabled = false`。
+4. **删除临时文件**：删掉 VM 的 `/src/tmp/cfa-inspect.rb`、`cfa-fixture.rb`、`cfa-fixture.pw`，以及 Mac 上的 `/tmp/cfa-fixture.pw`；备份目录 `~/discourse-dev/cfa-bak-20261030/` 在确认回滚无误后再删。
+
+### 备注
+
+- 以上写入都发生在计划变更之前，负责人已定**保留**，供前端复现登录态 PM 时使用。
+- S14 抽查的结论只来自静态夹具（见上一节），**没有用到这些 VM 数据**。

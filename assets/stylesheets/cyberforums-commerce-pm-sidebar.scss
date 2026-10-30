@@ -781,8 +781,8 @@
 }
 
 /* ≥68rem：右栏，侧栏在上，核心时间轴（含楼层位置）在侧栏下方继续 sticky */
+/* 网格只在侧栏真挂上时改（:has）。规范另写了 html.mc-commerce-pm，但 VM 实测接口 404 不挂侧栏时会空出 20rem 右栏，故去掉 */
 @media (width >= 68rem) {
-  html.mc-commerce-pm .container.posts,
   html:has(#cyberforums-mc-commerce-aside) .container.posts {
     grid-template-areas: "posts side" "posts timeline";
     grid-template-columns: minmax(0, 1fr) var(--cf-size-commerce-side);
@@ -790,7 +790,6 @@
     column-gap: var(--cf-space-6);
   }
 
-  html.mc-commerce-pm .topic-navigation,
   html:has(#cyberforums-mc-commerce-aside) .topic-navigation {
     margin-left: 0;
   }
@@ -798,7 +797,6 @@
 
 /* 57.8125rem（核心 925px 时间轴阈值）–68rem：摘要条横跨正文列上方，时间轴照旧在右 */
 @media (57.8125rem <= width < 68rem) {
-  html.mc-commerce-pm .container.posts,
   html:has(#cyberforums-mc-commerce-aside) .container.posts {
     grid-template-areas: "side timeline" "posts timeline";
     grid-template-rows: auto 1fr;
@@ -807,7 +805,6 @@
 
 /* <57.8125rem（含手机）：摘要条在正文上方一行，正文紧随其后 */
 @media (width < 57.8125rem) {
-  html.mc-commerce-pm .container.posts,
   html:has(#cyberforums-mc-commerce-aside) .container.posts {
     grid-template-areas: "side" "posts";
   }

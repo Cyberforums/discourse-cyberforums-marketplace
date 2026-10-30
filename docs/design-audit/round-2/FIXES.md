@@ -493,3 +493,87 @@ VM 插件现在是 **0.4.2**：从 **0.4.1** 同步了 `829987b` 的上面两个
 
 - 以上写入都发生在计划变更之前，负责人已定**保留**，供前端复现登录态 PM 时使用。
 - S14 抽查的结论只来自静态夹具（见上一节），**没有用到这些 VM 数据**。
+
+---
+
+## 0.4.4 复审 d3c1aa4 · `cf/fe-batch1` `43a2ba5..d3c1aa4`（插件 0.4.4）· 2026-10-30 Asia/Shanghai
+
+审计：cf-audit（只读审计；**没动 VM**，没有开 bin/dev、没有登录、没有改设置；不写 hk、不部署）  
+规范基线：**`cf/design-round2` `e5636ca`**（父 `9275572`）`docs/design/round-2/spec-s15-s18.md`。e5636ca 已把 S16 网格改成只用 `html:has(#cyberforums-mc-commerce-aside)`，并补了「网格生效条件」和「shop_pm 判定」，与 `601a349` 一致，所以偏离 1 不再算偏离。  
+对象：`60fd4e7`（S15–S18 + P2）、`601a349`（S16 网格只在侧栏挂上时生效）、`d3c1aa4`（前端截图 26 张、README、`probe-results.json` / `narrow-results.json`）。
+
+### 结论：90/100，通过（及格 85）。无 P0、无 P1；P2 共 6 条，不阻塞
+
+| 项 | 分 | 说明 |
+|---|---|---|
+| 信息层级 | 18/20 | 桌面右栏 + 侧栏下方时间轴，摘要条一行「客户与订单 #10077 [处理中] ¥199.00」。扣分：失败态桌面只有一节，跟摘要条文字不同（「当前订单 / 读取 Woo 订单失败。」对「订单信息 / 读取失败」），能看懂，但两处措辞没对齐 |
+| 对比度 | 20/20 | S15 tertiary：亮色最低 **4.75**，暗色最低 **4.52**（都在缩略图「无图」占位底上），其余 ≥5.12；失败字 danger 亮 6.68、暗 6.63；重试链接亮 6.00、暗 6.86；焦点环 `--tertiary` 在条底上 ≥3:1 |
+| 无障碍 | 17/20 | 标题顺序 H1 → 侧栏 H2 → 楼层 H2，侧栏没有 h3；toggle 的 aria-expanded / aria-controls 正确，Tab 能走到，`:focus-visible` 时有 2px 焦点环；S17 藏掉的元素也不在读屏树里。axe 的命中**都不在插件节点上**。扣分见 P2-1、P2-2、P2-3 |
+| 质感对标（淘宝 IM / Intercom） | 22/25 | 没有渐变、粗色条、大阴影、营销式实心按钮；摘要条有 Intercom 侧栏折叠的克制感；S17 去掉噪音后楼层只剩时间、复制链接、更多、回复。扣分：历史订单仍是卡里套卡、小标题有 letter-spacing「标签腔」（上轮遗留 P2） |
+| 移动 | 13/15 | 条高 44（= `--cf-hit-touch`），首屏先给正文（第一帖 y≈209，前端实测 y=330）。扣分：条上「重试」点区 50×24（P2-3）；前端截图缺暗色展开态和手机普通 PM 对照（P2-6，本审夹具已补） |
+
+### 重点 1 · 侧栏与摘要条（通过）
+
+| 检查 | 前端 VM 实测（`probe-results.json`） | 审计夹具（本节截图 / `measure.json`） | 判定 |
+|---|---|---|---|
+| ≥68rem 右栏 320px | 列 `720.56px 320px`，侧栏 x=1080 w=320，时间轴在侧栏下方 | 同：`"posts side" "posts timeline"`，aside 320 宽，时间轴 y 在侧栏底下 | ✓ |
+| 57.8125–68rem（1024） | `"side timeline" "posts timeline"`，条 587×46，时间轴 x=917 | 同（587×46） | ✓ |
+| <57.8125rem（手机） | `"side" "posts"`，条 367×44 | 同；正文紧接条下 | ✓ |
+| aria-expanded 切换 | false → true → false，正文区随之显隐 | 点击后 true，展开区 h2 正确（商家：客户 / 当前状态 / 事件 / 历史订单；买家：当前订单 / 事件），再点回 false | ✓ |
+| 可聚焦 + 焦点可见 | 前端没测 | **真键盘 Tab** 能走到 toggle / 重试，`:focus-visible` 为 true，`box-shadow: 0 0 0 2px`（亮 `#0088cc`、暗 `#099dd7`），截图 `focus-*.png` | ✓ |
+| 侧栏没挂时不留空右栏 | 404：`"posts timeline"`，正文宽 852 | 404 与普通 PM：`"posts timeline"`，正文 852 | ✓（符合 e5636ca） |
+| 挂载点 | `.container.posts` 第一个子元素 | 同（`firstChild: true`） | ✓ |
+| 标题顺序 | H1 → 侧栏 H2 → 楼层 H2，无 h3 | 同；手机收起时侧栏 H2 不在可见树里（`display:none`），展开后才出现，顺序不变 | ✓ |
+| 重试后焦点 | 留在 aside 内的重试按钮 | 同（`inAside: true`，接口确实重新请求了一次） | ✓ |
+
+### 重点 2 · 失败态只在 shop_pm（通过）
+
+- 判定与 e5636ca 一致：`isShopPm()` = `html.mc-commerce-pm` 或 `.cooked [data-mc-event]` / `[data-mc-card]`，帖子流晚到时最多再等 10×150ms。**前端 README「偏离 / 待定」第 4 条已写明**这个判定，也写了「前端拿不到 `shop-` 前缀」。
+- 普通 PM 不挂：前端 VM 模拟（`data-mc-`→`data-zz-`，502）不挂；审计夹具桌面、手机 × 买家、商家都不挂，网格保持核心原样，S17 的皮肤也没有误套到普通 PM 上（点赞、阅读、统计都照常显示）。
+- 文案：条上「订单信息　读取失败　重试」，无箭头，toggle 设了 disabled；桌面一节「当前订单 / 读取 Woo 订单失败。/ 重试」。
+- 对比度：失败字亮 6.68、暗 6.63；重试亮 6.00、暗 6.86。
+- aria：aside 的 label 是「订单信息」，摘要条有 `role="status"`。问题见 P2-1、P2-2。
+
+### 重点 3 · S17 楼层噪音（通过）
+
+| | 前端 VM（装了 reactions，topic 8） | 审计夹具（核心点赞 + reactions 两种都放） |
+|---|---|---|
+| 该藏的 | `.topic-map__contents` 2/0、`.discourse-reactions-actions` 3/0、`.who-read` 5/0、`.read-state` 5/0；核心点赞、阅读按钮在 VM 上不渲染（0/0） | 10 条全是 **0 可见**：`.post-action-menu__double-button` 3/0、`__like` 3/0、`__like-count` 3/0、`.double-button:has(__read)` 5/0、`.who-read` 5/0、`.read-state` 1/0、`.reply-to-tab` 1/0、`.discourse-reactions-actions` 5/0、`.names .user-title` 1/0、`.topic-map__contents` 1/0 |
+| 该留的 | 楼层时间、复制链接、更多、回复、用户名 5/5；参与者、其他消息、时间轴、`.cf-event` 都可见 | 同为 5/5；**「已编辑」`.post-info.edits` 1/1 可见**（P2 保留，夹具上已验证）；`.new-user` 规则已删 |
+| 读屏 | 前端没测 | 无障碍树里找不到「点赞 / 阅读者 / 读过的人 / 浏览量 / 回复给」（`display:none !important`，读屏也跟着隐藏）；普通 PM 里这些都还在，说明没有误伤 |
+
+藏法用的是 `display:none !important`，作用域只有 S14 那三条，没有误伤要留的东西。`.discourse-reactions-actions` 整块都藏了，reactions 的计数也一起藏掉，符合 S14「点赞按钮 + 计数」的定案。
+
+### S15 tertiary（通过）
+
+前端实测（`getComputedStyle`）和审计夹具一致：`--cf-color-text-tertiary` = `light-dark(#6b655d, #a0978b)`。亮色最低 4.75（`#6b655d` 在 `#e9e9e9` 上），暗色最低 **4.52**（`#a0978b` 在 `#313131` 上，只有「无图」占位字），都 ≥4.5。余量很小，**以后换缩略图底色时要复算**。
+
+### 截图是否齐
+
+前端 26 张：桌面 / 手机 × 亮 / 暗 × 买家 / 商家 × 空态 / 失败态 **四套齐**；另有 1024 宽 4 张、手机亮色展开 2 张、404 共 2 张、普通 PM 2 张。缺：暗色展开态、手机普通 PM、正常有订单态（后者待真实数据）。本审夹具补了暗色展开、手机普通 PM 和正常态（夹具数据），见 `screens/fe-batch1-d3c1aa4/`。
+
+### 待真实数据（不扣分）
+
+S18 核心 small-action、「已编辑」、头衔、新用户名、「回复给」、核心点赞 / 阅读按钮、正常有订单态，VM 夹具里都没有。**审计夹具旁证**（2026.10 模板推导，不是真实登录）：small-action 12px、tertiary、居中，跟 `.cf-event` 一样，头像 0 可见；已编辑可见；头衔、回复给、核心点赞 / 阅读都 0 可见；正常态摘要条「客户与订单 #10077 [处理中] ¥199.00」，展开后四节 h2 都对。仍要等真实数据复核。
+
+### 修改项
+
+**P0**：无。  
+**P1**：无。  
+**P2**（不阻塞，下一批顺手做）：
+
+1. **失败态摘要条是一个 disabled button，里面套了 `role="status"`**（e5636ca 规范就是这么写的，前端照着做了）。读屏只读出「订单信息，按钮，不可用」，「读取失败」不在按钮名里；disabled 的按钮也让人以为能点。建议（cf-design 定）：失败态条改成不可交互的 `div`，`读取失败` 单独做 status。
+2. **失败态的播报不稳**：`role="status"` 是跟内容一起插进页面的，重试时又把整个 aside 换掉，多数读屏不会播报。桌面上条被隐藏，正文区的「读取 Woo 订单失败。」没有 live 属性，所以桌面完全不播报。建议：aside 外面放一个常驻的 live region，或者只更新文字，不整块替换。
+3. **条上「重试」点区 50×24**（`--cf-hit-min`），过了 WCAG 2.5.8（24px），但手机条高 44，淘宝 IM 的点区标准是 44。建议 <68rem 时 `.cf-side__retry { min-height: var(--cf-hit-touch) }`。
+4. **失败态措辞两处没对齐**：条上是「订单信息 / 读取失败」，桌面一节是「当前订单 / 读取 Woo 订单失败。」。建议 cf-design 统一一种。
+5. **长 PM 被 cloak 时可能判不出 shop_pm**：`:has` 已经保证网格没问题，但如果正文卡片不在 DOM 里、`html.mc-commerce-pm` 又丢了，502 失败态就不会挂。概率低，记录在案，等真实长串复核。
+6. **前端证据缺口**：没有暗色展开态、手机普通 PM 对照，也没测焦点环。本审夹具已补，下一轮前端截图请带上。
+- 上轮遗留（P2，不变）：历史订单卡里套卡；侧栏小标题的 letter-spacing。
+
+### 证据与局限
+
+- **前端证据**：`cf/fe-batch1` `d3c1aa4:docs/fe/s15-s18-20261030/`（26 张 png、README、`probe-results.json`、`narrow-results.json`），只读 `git archive`；来源是 VM 核心 `a4a98d5a`，接口在浏览器里拦截打桩。
+- **审计夹具**：`screens/fe-batch1-d3c1aa4/`（16 张截图 + `measure.json` + `run.js`）。插件 CSS 用 `d3c1aa4` 的 `cf-tokens.css` + 两份 SCSS，dart-sass 编译后再过 postcss 的 light-dark / nesting；核心 CSS 和配色用上轮从 VM 匿名 GET 拿到的 `common_dfdb70e2`、light-default / Dark #13；DOM 沿用上轮 2026.10 模板推导的 6 楼，另补了 reactions 和 who-read；JS 是 `d3c1aa4` 的两份 initializer（只去掉 `apiInitializer`），**真实走 `load()` / `mountError()` / `isShopPm()`**，只给 `fetch` 打桩（200 正常 / 200 空 / 502 / 404）。工具：puppeteer-core 23 + **axe-core 4.14.0** + Chrome 155（box），共 44 个状态。
+- axe 余项都不是插件的：`aria-hidden-focus`（small-action 的 `p[aria-hidden]`，核心）、`color-contrast`（核心时间轴日期、楼层时间 `#919191`，本人帖里的核心链接）、`target-size`（核心）、`region` / 手机 `button-name`（夹具页头）、暗色 `link-in-text-block`（核心正文链接）。插件节点命中 **0**。
+- 夹具没法证明的：真实 hk 的 post_menu 和 reactions 版本、真实长 PM 的 cloak、真实订单数据、用户自选配色。WCAG Light / Dark、Dracula、Solarized 这轮**没有重跑**（S15 只换了 tertiary 映射，暗档值沿用上轮抽算）。
+- 过程记录：第一次跑夹具时，tar 带进来的 macOS `._*` 文件被当成配色表加载，Discourse 变量全空（焦点环一度显示为 none）。删掉后重跑，本节数字都来自重跑结果。

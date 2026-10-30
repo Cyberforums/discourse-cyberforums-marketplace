@@ -2,7 +2,7 @@
 
 # name: discourse-cyberforums-marketplace
 # about: Cyberforums 商城：以文派集市（WooCommerce + MarketKing）为准镜像店铺组（签名 webhook 接收）、店铺资料字段、给聊天中转服务的只读店铺清单、评论访客账号接口、每店超时提醒与会话闲置定时任务
-# version: 0.4.0
+# version: 0.4.1
 # authors: 白泽 (wenpai)
 # url: https://feicode.com/FeiCode/discourse-cyberforums-marketplace
 # required_version: 3.4.0
@@ -18,6 +18,8 @@ require_relative "lib/cyberforums_marketplace/engine"
 # Must be top-level (not inside after_initialize) or stylesheet never ships.
 # cf-tokens.css 是 cf-design 的生成物（勿手改），必须先于其他样式注册，后面的样式只引用 var(--cf-*)。
 register_asset "stylesheets/common/cf-tokens.css"
+# Discourse 亮/暗配色桥（S13）；必须在 cf-tokens 之后、业务样式之前
+register_asset "stylesheets/common/cf-discourse-color-bridge.scss"
 register_asset "stylesheets/cyberforums-commerce-pm-sidebar.scss"
 
 after_initialize do

@@ -1,0 +1,65 @@
+/**
+ * Discourse 插件表面暗色挂点（round2 README「暗色挂点」+ audit S13）。
+ *
+ * - 不改 cf-tokens.css 生成物；挂件仍用 [data-theme=dark] + prefers-color-scheme。
+ * - 底色 / 文字 / 边框接 Discourse 配色变量（--primary / --secondary 及 low/medium 档），
+ *   随 color_definitions 亮/暗样式表切换，不依赖 data-theme。
+ * - 状态色用 light-dark() 分亮暗（色值取自 cf-tokens）。
+ *   说明：插件 CSS 只编译一次，SCSS dark-light-choose() 会把暗档烤死成亮色；
+ *   light-dark() 跟 Discourse color_definitions 的 color-scheme 走，才是运行时分档。
+ */
+
+:root {
+  --cf-color-bg-canvas: var(--secondary);
+  --cf-color-bg-surface: var(--secondary);
+  --cf-color-bg-subtle: var(--primary-very-low);
+  --cf-color-bg-muted: var(--primary-low);
+  --cf-color-bg-hover: var(--d-hover, var(--primary-very-low));
+  --cf-color-bg-selected: var(--d-selected, var(--tertiary-very-low));
+
+  --cf-color-text-primary: var(--primary);
+  --cf-color-text-secondary: var(--primary-high);
+  --cf-color-text-tertiary: var(--primary-medium);
+  --cf-color-text-disabled: var(--primary-low-mid);
+  --cf-color-text-on-brand: var(--secondary);
+  --cf-color-text-link: var(--tertiary);
+
+  --cf-color-border-default: var(--primary-low);
+  --cf-color-border-strong: var(--primary-medium);
+  --cf-color-border-focus: var(--tertiary);
+  --cf-color-border-input: var(--primary-400, var(--primary-medium));
+
+  --cf-color-brand: var(--tertiary);
+  --cf-color-brand-hover: var(--tertiary-hover);
+  --cf-color-brand-subtle: var(--tertiary-very-low);
+  --cf-color-brand-border: var(--tertiary-low);
+
+  --cf-color-bubble-mine-bg: var(--tertiary-very-low);
+  --cf-color-bubble-mine-text: var(--primary);
+  --cf-color-bubble-theirs-bg: var(--primary-very-low);
+  --cf-color-bubble-theirs-text: var(--primary);
+
+  --cf-color-card-bg: var(--secondary);
+  --cf-color-card-border: var(--primary-low);
+
+  --cf-color-neutral-dot: var(--primary-medium);
+  --cf-color-neutral-fg: light-dark(#55504a, #bdb5aa);
+  --cf-color-neutral-bg: light-dark(#eeece8, #2a2723);
+  --cf-color-neutral-border: light-dark(#e4e1db, #3d3934);
+
+  --cf-color-success-fg: light-dark(#1d6e3f, #7ccb9b);
+  --cf-color-success-bg: light-dark(#ecf5ef, #17271d);
+  --cf-color-success-border: light-dark(#bcdcc8, #2c4a37);
+
+  --cf-color-warning-fg: light-dark(#80500a, #e3ad62);
+  --cf-color-warning-bg: light-dark(#fbf3e5, #2b2214);
+  --cf-color-warning-border: light-dark(#ead2a6, #4d3c20);
+
+  --cf-color-danger-fg: light-dark(#a8261d, #f2958b);
+  --cf-color-danger-bg: light-dark(#fcefed, #2e1917);
+  --cf-color-danger-border: light-dark(#efc3be, #553029);
+
+  --cf-color-info-fg: light-dark(#2b58c4, #93b0f5);
+  --cf-color-info-bg: light-dark(#eaf0fc, #1f2a40);
+  --cf-color-info-border: light-dark(#bfd0f3, #334671);
+}

@@ -3,6 +3,7 @@
 依据：审计 FIXES **`0c3b5be`**（`cf/audit-round2`，`docs/design-audit/round-2/FIXES.md`「登录态店铺 PM · `43a2ba5`」一节 + VM 附录）；插件现状 fe **`43a2ba5`**（0.4.3）。
 Discourse 类名：按 **GitHub tag `v2026.10.0`（`05445c3`，`lib/version.rb` = 2026.10.0）** 源码只读核对。审计 VM 核心是 `a4a98d5a`，本稿没有逐文件对照，差异归「待真登录复核」。
 参考实现：[`s15-s18-shop-pm.css`](s15-s18-shop-pm.css)（只引用 `--cf-*` token，前端照搬进插件 SCSS）。预览：[`s16-shop-pm.html`](s16-shop-pm.html)，截图 `screenshots/S16-*.png`。
+S16「失败态（读屏与文案）」一节依据复审 FIXES **`9eb4bc6`**（`cf/audit-round2`，复审 `d3c1aa4` 的 P2 第 1–4 条）。
 tokens：**本轮不改 `tokens.json`**，已有 token 够用；`tokens.css` 和插件 `cf-tokens.css` 不变。
 
 作用域沿用 S14：`html.mc-commerce-pm`（插件 JS 按正文里有 `[data-mc-event]` / `[data-mc-card]` 设）；S16 侧栏网格**只**用 `html:has(#cyberforums-mc-commerce-aside)`（见 S16「网格生效条件」）。
@@ -78,10 +79,19 @@ tokens：**本轮不改 `tokens.json`**，已有 token 够用；`tokens.css` 和
       <span class="cf-side__bar-sum">#10077 <span class="cf-status" data-mc-tone="info">处理中</span> ¥399.00</span>
       <svg class="cf-side__chev" aria-hidden="true">…</svg>
     </button>
-    <button class="cf-textbtn cf-textbtn--link cf-side__retry" type="button">重试</button><!-- 仅 error -->
+    <span class="cf-side__bar-title">订单信息</span><!-- 仅 error 显示 -->
+    <p class="cf-side__live" data-mc-part="bar-status" role="status" aria-live="polite" aria-atomic="true"></p><!-- 常驻 -->
+    <button class="cf-textbtn cf-textbtn--link cf-side__retry" type="button">重试</button><!-- 仅 error 显示 -->
   </div>
   <div class="cf-side__body" id="cf-side-body">
-    <section class="cf-side__section" data-mc-part="…"><h2 class="cf-side__title">…</h2>…</section>
+    <div class="cf-side__section cf-side__notice" data-mc-part="side-notice"><!-- 常驻 -->
+      <h2 class="cf-side__title cf-side__notice-title">订单信息</h2><!-- 仅 error 显示 -->
+      <p class="cf-side__live" data-mc-part="side-status" role="status" aria-live="polite" aria-atomic="true"></p><!-- 常驻 -->
+      <button class="cf-textbtn cf-textbtn--link cf-side__retry" type="button">重试</button><!-- 仅 error 显示 -->
+    </div>
+    <div class="cf-side__content" data-mc-part="side-content"><!-- 只替换这里 -->
+      <section class="cf-side__section" data-mc-part="…"><h2 class="cf-side__title">…</h2>…</section>
+    </div>
   </div>
 </aside>
 ```
@@ -96,7 +106,7 @@ tokens：**本轮不改 `tokens.json`**，已有 token 够用；`tokens.css` 和
 |---|---|---|---|
 | 正常 | 客户 / 当前订单 / 事件（商家另有历史订单） | 「客户与订单　#10077 [处理中] ¥399.00　⌄」 | 同右栏各节 |
 | 空态 `data-mc-state="none"` | 商家：客户 + 当前订单「这次咨询还没有关联订单。」；买家：只有当前订单空态 | 「客户与订单　还没有关联订单　⌄」（买家标签「订单当前态」） | 同右栏 |
-| **读取失败** `data-mc-state="error"` | 一节：`h2`「当前订单」+ danger 字「读取 Woo 订单失败。」+「重试」 | 「订单信息　读取失败　　重试」：**无箭头**，toggle 设 `disabled`，摘要 `role="status"`、danger 字；重试是条上独立按钮（不嵌在 toggle 里） | 不展开（没有更多内容） |
+| **读取失败** `data-mc-state="error"` | 一节：`h2`「订单信息」+ danger 字「订单信息读取失败。」+「重试」 | 「订单信息　订单信息读取失败。　重试」：**不是按钮**（普通容器），无箭头、无 `aria-expanded`；重试是独立按钮。详见下文「失败态（读屏与文案）」 | 不展开（没有更多内容） |
 
 > **VM 复现注意（负责人 10-30）**：本地 VM 没配上游地址和 token，商务侧栏会走**读取失败 / 空态**。前端复现以侧栏**空态 / 失败态**为准，对照上表与截图 `S16-*-error-*` / `S16-*-empty-*`；正常态只看预览。
 
@@ -105,8 +115,60 @@ tokens：**本轮不改 `tokens.json`**，已有 token 够用；`tokens.css` 和
 - `aside` 的 `aria-label` 不变：商家「客户与订单」，买家「订单当前态」，失败态（角色未知）「订单信息」。
 - 节标题仍是 **`h2`**（S14）；摘要条 toggle 是 `button`，**不做成标题**，不新增标题层级。现 `renderError()` 里还是 `h3`，要改成 `h2`。
 - toggle：`aria-expanded` + `aria-controls="cf-side-body"`；焦点环 `--cf-shadow-focus`；点区 ≥ `--cf-hit-touch`。
-- 重试后焦点留在重试按钮或回到 toggle，不跳到页首。
+- 重试的焦点与播报见下文「失败态（读屏与文案）」，不跳到页首。
 - 现状风险：接口非 404 失败时（上游不通），JS 会在**任意 PM** 挂失败态侧栏。已定（0.4.4）：失败态只在 shop_pm 串挂（判定见上），普通 PM 不挂。
+
+### 失败态（读屏与文案）
+
+来源：审计 **`9eb4bc6`**（`cf/audit-round2`，复审 `d3c1aa4`）的 **P2 第 1–4 条**：① 失败态摘要条是 disabled 按钮套 `role=status`，读屏读不到「读取失败」；② 重试时侧栏整块替换，桌面失败文字没有播报属性；③ 手机「重试」点区 50×24；④ 失败文案两处不一致。本节取代上文旧写法（toggle `disabled`、摘要 `role="status"`、`h2`「当前订单」、「读取 Woo 订单失败。」）。
+
+**1. 结构（失败时摘要条不再是按钮）**
+
+- 摘要条（<68rem）：普通容器，依次是标题文字 `span.cf-side__bar-title`「订单信息」、状态文字（即常驻播报区 `p.cf-side__live`）、单独的 `<button type="button" class="cf-textbtn cf-textbtn--link cf-side__retry">重试</button>`。
+- 失败态**不渲染 / 不显示** `.cf-side__toggle`：不用 `disabled`，也不用 `aria-expanded`、`aria-controls`。展开 / 收起**只在成功态（含空态）**存在。
+- 侧栏（≥68rem）：常驻节 `.cf-side__notice` 里依次是 `h2.cf-side__title`「订单信息」、状态文字（常驻播报区）、「重试」按钮。`.cf-side__content` 为空。
+- 显隐只靠 `data-mc-state="error"` 切换（见 `s15-s18-shop-pm.css`），JS 不另行增删这些节点。
+
+**2. 播报（常驻 live region）**
+
+- 侧栏和摘要条**各有一个**常驻 `<p class="cf-side__live" role="status" aria-live="polite" aria-atomic="true">`（`data-mc-part="side-status"` / `"bar-status"`）。它们在 `mountPanel` 时随 `aside` 一起建好，**此后不重建**；重试、成功、失败时只改 `textContent`。
+- 重试**不重建 `aside`**，也不整块替换 `.cf-side__body`，只替换 `.cf-side__content` 的内容和 toggle 里的摘要文字（修 P2-2）。
+- 同一时刻只有一个播报区可见：≥68rem 时摘要条 `display:none`，<68rem 失败态时侧栏正文 `display:none`；`display:none` 的区域不播报，不会双播。两个区域写同一句话。
+- 文字顺序：
+
+| 时刻 | 播报区文字 | `data-mc-tone` | 视觉 |
+|---|---|---|---|
+| 首次挂载即失败 | 订单信息读取失败。 | `danger` | danger 字，可见 |
+| 点「重试」后 | 正在重新读取订单信息… | （无） | `text-secondary`，可见 |
+| 重试仍失败 | 订单信息读取失败。 | `danger` | danger 字，可见 |
+| 重试成功 | 订单信息已更新。（先写文字，再渲染内容、去掉 `data-mc-state="error"`） | （无） | 只给读屏（非失败态播报区视觉隐藏） |
+
+- 焦点：点重试后**焦点留在重试按钮上**。进行中**不设 `disabled`**（设了会丢焦点），重复点击由 JS 忽略。重试仍失败：焦点不动。
+- 重试成功：重试按钮随状态消失，焦点移到侧栏内容的**第一个 `h2.cf-side__title`**，给它加 `tabindex="-1"` 后 `focus()`。<68rem 时侧栏正文默认收起、`h2` 不可聚焦，焦点改到摘要条 `.cf-side__toggle`（这时它已恢复成按钮，`aria-expanded="false"`）。
+- 首次挂载即失败时不强制播报（区域与文字同时插入）；文字是普通段落，读屏浏览模式能读到（修 P2-1）。
+
+**3. 统一文案（桌面侧栏和手机摘要条同一套）**
+
+| 用途 | 文案 |
+|---|---|
+| 标题（摘要条标题、侧栏 `h2`、失败态 `aside` 的 `aria-label`） | 订单信息 |
+| 失败 | 订单信息读取失败。 |
+| 按钮 | 重试 |
+| 进行中 | 正在重新读取订单信息… |
+| 成功（只播报） | 订单信息已更新。 |
+
+- 用户可见文案（含读屏文字）里**不出现「Woo」**。旧文案「读取失败」「当前订单 / 读取 Woo 订单失败。」作废（修 P2-4）。`.cf-side__bar-sum--error` 不再使用。
+
+**4. 点区**
+
+- 「重试」在手机和桌面上点区都 **≥44×44 CSS px**（点区最小 44px，WCAG 2.5.5）。用现有 token `--cf-hit-touch`（= 44px）：`min-block-size: var(--cf-hit-touch); min-inline-size: var(--cf-hit-touch)`。不新增 token。
+- 视觉仍是文字按钮（`cf-textbtn--link`，不做实心大按钮、不加底色和边框）。摘要条上 `padding: 0 var(--cf-space-5)`，靠右（`margin-left: auto`）；侧栏里 `padding: 0`，文字与 `h2` 左对齐，点区向右 / 上下延伸。焦点环 `--cf-shadow-focus`。
+
+**5. 交接**
+
+- 第 1、2、4 条和第 3 条（点区）由 **cf-frontend** 在本规范定好后一起改（`renderError()`、`mountPanel`、重试处理、SCSS），**这轮不动插件代码**。
+- 审计 P2 第 5 条（长 PM 被 cloak 时可能判不出 shop_pm，502 失败态不挂）、第 6 条（前端缺暗色展开态、手机普通 PM 对照、焦点环截图）**只记录，不处理**。
+- 预览：`s16-shop-pm.html?state=error`（点「重试」仍失败）、`?state=error&retry=ok`（重试成功）；截图 `S16-desktop-error-light.png`、`S16-mobile-error-dark.png` 已按本节重拍。
 
 ---
 

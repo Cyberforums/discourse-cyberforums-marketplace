@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>S16 店铺 PM · 侧栏右栏 / 窄屏折叠（示例数据）</title>
 <script>
-  // ?theme=dark 暗色；?state=ok|none|error；?open=1 窄屏展开态
+  // ?theme=dark 暗色；?state=ok|none|error；?open=1 窄屏展开态；?retry=ok 失败态点「重试」后成功（默认仍失败）
   var q = new URLSearchParams(location.search);
   if (q.get("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
 </script>
@@ -26,9 +26,18 @@
           <span class="cf-side__bar-sum" data-mc-part="side-summary"></span>
           <svg class="cf-side__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
         </button>
-        <button class="cf-textbtn cf-textbtn--link cf-side__retry" type="button" hidden>重试</button>
+        <span class="cf-side__bar-title">订单信息</span>
+        <p class="cf-side__live" data-mc-part="bar-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button class="cf-textbtn cf-textbtn--link cf-side__retry" type="button">重试</button>
       </div>
-      <div class="cf-side__body" id="cf-side-body"></div>
+      <div class="cf-side__body" id="cf-side-body">
+        <div class="cf-side__section cf-side__notice" data-mc-part="side-notice">
+          <h2 class="cf-side__title cf-side__notice-title">订单信息</h2>
+          <p class="cf-side__live" data-mc-part="side-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button class="cf-textbtn cf-textbtn--link cf-side__retry" type="button">重试</button>
+        </div>
+        <div class="cf-side__content" data-mc-part="side-content"></div>
+      </div>
     </aside>
     <div class="topic-navigation" aria-hidden="true"><div class="timeline-mock"><span>10月29日</span><span class="timeline-mock__pos">1 / 6</span><span>今天</span></div></div>
     <div class="row"><section class="topic-area" aria-label="帖子">
@@ -72,44 +81,73 @@
 (function () {
   var state = q.get("state") || "ok";
   var aside = document.getElementById("cyberforums-mc-commerce-aside");
-  var body = document.getElementById("cf-side-body");
+  var content = aside.querySelector(".cf-side__content");
   var sum = aside.querySelector(".cf-side__bar-sum");
   var toggle = aside.querySelector(".cf-side__toggle");
-  var retry = aside.querySelector(".cf-side__retry");
+  var lives = aside.querySelectorAll(".cf-side__live");
+  var retries = aside.querySelectorAll(".cf-side__retry");
+  var wide = window.matchMedia("(width >= 68rem)");
   function sec(part, title, inner) { return '<section class="cf-side__section" data-mc-part="' + part + '"><h2 class="cf-side__title">' + title + "</h2>" + inner + "</section>"; }
   function row(k, v) { return '<div class="cf-side__row"><dt class="cf-side__k">' + k + '</dt><dd class="cf-side__v">' + v + "</dd></div>"; }
   var buyer = sec("side-buyer", "客户", '<dl class="cf-side__facts">' + row("昵称", "buyer_lin") + row("邮箱", "l***@example.com") + "</dl>");
-  if (state === "error") {
-    aside.setAttribute("data-mc-state", "error");
-    sum.classList.add("cf-side__bar-sum--error");
-    aside.setAttribute("aria-label", "订单信息");
-    aside.querySelector(".cf-side__bar-label").textContent = "订单信息";
-    sum.setAttribute("role", "status");
-    sum.textContent = "读取失败";
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("disabled", "");
-    retry.hidden = false;
-    body.innerHTML = sec("side-current", "当前订单", '<p class="cf-side__empty cf-side__empty--error">读取 Woo 订单失败。</p><button class="cf-textbtn cf-textbtn--link" type="button">重试</button>');
-  } else if (state === "none") {
-    aside.setAttribute("data-mc-state", "none");
-    sum.textContent = "还没有关联订单";
-    body.innerHTML = buyer + sec("side-current", "当前订单", '<p class="cf-side__empty">这次咨询还没有关联订单。</p>');
-  } else {
-    sum.innerHTML = '#10077<span class="cf-status" data-mc-tone="info"><span class="cf-status__label">处理中</span></span>¥399.00';
-    body.innerHTML = buyer +
-      sec("side-current", "当前订单", '<dl class="cf-side__facts">' + row("订单", '<span class="cf-side__mono">#10077</span>') + row("状态", '<span class="cf-status" data-mc-tone="info"><span class="cf-status__label">处理中</span></span>') + row("实付", '<span class="cf-side__mono">¥399.00</span>') + '</dl><a class="cf-link" href="#woo-view">在 Woo 查看订单</a>') +
-      sec("side-timeline", "事件", '<table class="cf-side__timeline"><thead><tr><th scope="col">时间</th><th scope="col">事件</th><th scope="col">订单状态</th></tr></thead><tbody>' +
-        '<tr data-mc-event="inquire"><td class="cf-side__time">10-29 21:30</td><td>发起咨询</td><td><span class="cf-side__na">—</span></td></tr>' +
-        '<tr data-mc-event="order_card"><td class="cf-side__time">10-29 21:38</td><td>发订单卡</td><td><span class="cf-side__na">—</span></td></tr>' +
-        '<tr data-mc-event="order_paid"><td class="cf-side__time">10-29 21:42</td><td>已付款</td><td><span class="cf-status" data-mc-tone="info"><span class="cf-status__label">处理中</span></span></td></tr></tbody></table>');
+  // 常驻播报区：只换文字，不重建节点
+  function say(text, tone) {
+    lives.forEach(function (l) {
+      l.textContent = text;
+      if (tone) l.setAttribute("data-mc-tone", tone); else l.removeAttribute("data-mc-tone");
+    });
+  }
+  function render() {
+    if (state === "error") {
+      aside.setAttribute("data-mc-state", "error");
+      aside.setAttribute("aria-label", "订单信息");
+      content.innerHTML = "";
+      say("订单信息读取失败。", "danger");
+      return;
+    }
+    aside.setAttribute("aria-label", "客户与订单");
+    if (state === "none") {
+      aside.setAttribute("data-mc-state", "none");
+      sum.textContent = "还没有关联订单";
+      content.innerHTML = buyer + sec("side-current", "当前订单", '<p class="cf-side__empty">这次咨询还没有关联订单。</p>');
+    } else {
+      aside.removeAttribute("data-mc-state");
+      sum.innerHTML = '#10077<span class="cf-status" data-mc-tone="info"><span class="cf-status__label">处理中</span></span>¥399.00';
+      content.innerHTML = buyer +
+        sec("side-current", "当前订单", '<dl class="cf-side__facts">' + row("订单", '<span class="cf-side__mono">#10077</span>') + row("状态", '<span class="cf-status" data-mc-tone="info"><span class="cf-status__label">处理中</span></span>') + row("实付", '<span class="cf-side__mono">¥399.00</span>') + '</dl><a class="cf-link" href="#woo-view">在 Woo 查看订单</a>') +
+        sec("side-timeline", "事件", '<table class="cf-side__timeline"><thead><tr><th scope="col">时间</th><th scope="col">事件</th><th scope="col">订单状态</th></tr></thead><tbody>' +
+          '<tr data-mc-event="inquire"><td class="cf-side__time">10-29 21:30</td><td>发起咨询</td><td><span class="cf-side__na">—</span></td></tr>' +
+          '<tr data-mc-event="order_card"><td class="cf-side__time">10-29 21:38</td><td>发订单卡</td><td><span class="cf-side__na">—</span></td></tr>' +
+          '<tr data-mc-event="order_paid"><td class="cf-side__time">10-29 21:42</td><td>已付款</td><td><span class="cf-status" data-mc-tone="info"><span class="cf-status__label">处理中</span></span></td></tr></tbody></table>');
+    }
   }
   function set(open) {
     if (state === "error") return;
     aside.setAttribute("data-mc-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
   }
+  render();
   set(q.get("open") === "1");
   toggle.addEventListener("click", function () { set(toggle.getAttribute("aria-expanded") !== "true"); });
+  // 重试：焦点留在按钮上；进行中不设 disabled，重复点击忽略；成功后按钮消失，焦点移到侧栏第一个 H2（窄屏侧栏收起时移到摘要条 toggle）
+  var busy = false;
+  retries.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (busy) return;
+      busy = true;
+      say("正在重新读取订单信息…");
+      setTimeout(function () {
+        busy = false;
+        if (q.get("retry") !== "ok") { say("订单信息读取失败。", "danger"); return; }
+        say("订单信息已更新。");
+        state = "ok";
+        render();
+        set(false);
+        var h = content.querySelector(".cf-side__title");
+        if (wide.matches && h) { h.setAttribute("tabindex", "-1"); h.focus(); } else { toggle.focus(); }
+      }, 800);
+    });
+  });
 })();
 </script>
 </body>

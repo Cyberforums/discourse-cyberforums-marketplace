@@ -420,7 +420,7 @@ round-2 新增：`merchant-qr` `offline-notice` `inbox-unread`。
 
 ## S15–S18 + P2（2026-10-30，审计 FIXES `0c3b5be`，负责人已定 P2）
 
-规范全文：[`spec-s15-s18.md`](spec-s15-s18.md)；参考实现 [`s15-s18-shop-pm.css`](s15-s18-shop-pm.css)（只引用 token，cf-frontend 照搬）；预览 [`s16-shop-pm.html`](s16-shop-pm.html)（`?state=ok|none|error`、`?theme=dark`、`?open=1`）。tokens 本轮不改。
+规范全文：[`spec-s15-s18.md`](spec-s15-s18.md)；参考实现 [`s15-s18-shop-pm.css`](s15-s18-shop-pm.css)（只引用 token，cf-frontend 照搬）；预览 [`s16-shop-pm.html`](s16-shop-pm.html)（`?state=ok|none|error`、`?theme=dark`、`?open=1`、`?retry=ok`）。tokens 本轮不改。
 
 | 项 | 结论 |
 |---|---|
@@ -429,5 +429,6 @@ round-2 新增：`merchant-qr` `offline-notice` `inbox-unread`。
 | S17 噪音 | 藏 `.topic-map__contents`、点赞与计数（新类名）、阅读计数、未读点、`reply-to-tab`；楼层号、时间轴、复制链接 / 更多 / 书签 / 回复不藏。删误伤的 `.new-user` 与死选择器。按 `v2026.10.0` 源码核对，未在 VM 实测。 |
 | S18 系统行 | 保留插件事件行 `.cf-event`；核心 small-action 在 shop_pm 套同一字号 / 色 / 间距，隐藏图标与头像，不改 DOM。 |
 | P2 | 「已编辑」保留（删两条隐藏选择器）；用户头衔藏（`.names .user-title`）。 |
+| S16 失败态（审计 `9eb4bc6` P2-1~4） | 摘要条失败时不是按钮：标题「订单信息」+ 状态 + 独立「重试」；侧栏 / 摘要条各一个常驻 `role=status` 播报区，重试只换文字；文案统一、不出现「Woo」；重试点区 ≥44×44（`--cf-hit-touch`）。代码由 cf-frontend 下批改。 |
 
 截图：`screenshots/S16-{desktop,narrow1024,mobile}-*.png`（亮 / 暗，含 open / empty / error）。

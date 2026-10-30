@@ -300,3 +300,49 @@ axe 残余仅夹具 `link-in-text-block`×1（非生产必现；与既往一致�
 ### 方法补充
 
 - 仅追加本小节到 `docs/design-audit/round-2/FIXES.md`；夹具目录未强制入库。feicode 通后由负责人代推本审计 tip（及 fe/design ahead）。
+
+---
+
+## Spot-check · S13b **现网** · digest `6f8dac12` · tip `829987b` · 2026-10-30 Asia/Shanghai
+
+审计：cf-audit（只读）· 现网 `meta.cyberforums.com` 热拷后 stylesheet 重编  
+对照：本地 tip **`829987b`** / README **`945b68a`** / 前次夹具 `vm-s13b-829987b`（FIXES `4801d4f`）  
+背景：feicode 仍拒推；负责人热拷 hk + 强制重编；PM `/t/2593` 匿名 404 正常，本组用夹具+现网 CSS，不做登录。
+
+### 现网证据
+
+| 项 | 结果 |
+|---|---|
+| 首页 CSS digest | **`discourse-cyberforums-marketplace_6f8dac12bc1d585b2708845a052f36349c79d4b6.css`**（已非旧 `2aeb940…`） |
+| hk 插件源 | `plugin.rb` **0.4.2**；bridge md5 **`188f4e93…`** = 本地 `829987b` |
+| 编译 CSS 特征 | `color-scheme: var(--scheme-type, light)`；`--cf-color-text-link: light-dark(#2b58c4, #93b0f5)`；**无**把链接绑 `--tertiary` |
+| 方法 | 现网 digest CSS + 既有 Dark#13 `color_definitions` 夹具（`d-dark.css` tertiary `#099dd7`）；puppeteer-core@23 + axe-core@4.10.2；**不加** `data-theme` 的 dark-gap |
+
+### 观感与 AA（desktop；与本地 `829987b` 对齐）
+
+| 场景 | 卡底 | `color-scheme` | 徽章 | 徽章字色 AA | 链接 on 卡 | axe color-contrast |
+|---|---|---|---|---|---|---|
+| light | 白 `#fff` | light | 亮档 | ≥5.57 PASS | `#2b58c4` **6.37** | 0 |
+| dark（+data-theme） | 暗 `#222` | dark | 暗档 | ≥6.68 PASS | `#93b0f5` **7.40** | 0 |
+| **dark-gap**（Dark#13 **不加** data-theme） | **暗 `#222`** | **dark** | **暗档**（warning `#2b2214`/`#e3ad62` ratio 7.77） | **≥6.68 PASS** | `#93b0f5` **7.40** | 0 |
+
+亮底链接抽样：`.mc-sys-card__btn` / `.cf-link` → `rgb(43,88,196)` = `#2b58c4`，textOnCard **6.37 ≥4.5**。  
+axe 残余仅夹具 `link-in-text-block`×1（与既往本地一致，非 color-contrast）。
+
+### 与本地结论
+
+| 对照 | 现网 digest `6f8dac12` |
+|---|---|
+| 本地 tip `829987b` S13b 已关 | **对齐**（卡底/暗档徽章/亮链 AA 数字一致） |
+| README `945b68a`（跟 scheme / light-dark / tokens 不动） | **对齐** |
+| 差距 | 无功能差距；仅交付通道：现网已热拷生效，git 远端 tip 仍待 feicode 代推 |
+
+### 判定
+
+- **S13b 现网：已关**（Dark#13 无 data-theme：卡底暗 + 徽章暗档 AA≥6.68 + 亮链 AA 6.37）
+- 登录态 PM 视觉未做（群内不可登录；匿名 PM 404 正常）——若需，1:1 另开
+- forum-embed B / 其它线不在本小节
+
+### 方法补充
+
+- 仅追加本小节到 `docs/design-audit/round-2/FIXES.md`；夹具/截图未强制入库。feicode 通后由负责人代推本审计 tip。

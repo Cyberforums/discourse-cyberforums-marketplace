@@ -701,15 +701,14 @@
   color: var(--cf-color-neutral-fg);
 }
 
-/* ---------- 店铺 PM 精简：隐藏点赞 / 分享等（行为同 0.3.x，不涉及颜色字号） ---------- */
+/* ---------- 店铺 PM 精简（S14）：帖子菜单只藏点赞按钮与点赞计数；复制链接 / 编辑 / 删除 / 举报 / 书签保留 ---------- */
 html.mc-commerce-pm,
 body.archetype-private_message:has([data-mc-event]),
 body.archetype-private_message:has([data-mc-card]) {
   .discourse-reactions-actions,
   .post-controls .actions .like,
   .post-controls .actions .btn-toggle-reaction,
-  .post-controls .actions .share,
-  .post-controls .actions .show-more-actions,
+  .post-action-menu__like-count,
   .topic-meta-data .post-info.edits,
   .topic-meta-data .poster,
   .topic-map__contents .map,

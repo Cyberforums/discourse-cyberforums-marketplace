@@ -90,7 +90,7 @@ function kv(k, v, mono = false) {
 function section(part, title, inner) {
   return (
     `<section class="cf-side__section" data-mc-part="${part}">` +
-    `<h3 class="cf-side__title">${esc(title)}</h3>${inner}</section>`
+    `<h2 class="cf-side__title">${esc(title)}</h2>${inner}</section>`
   );
 }
 

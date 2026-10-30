@@ -11,10 +11,21 @@ import { apiInitializer } from "discourse/lib/api";
  * 事件时间线：从本页帖子正文里的系统卡读（data-mc-card=inquiry|order、p[data-mc-event]），
  *   「事件」与「订单状态」分两列；时间取所在帖子的发帖时间。
  * 状态：无订单 data-mc-state="none"，读取失败 data-mc-state="error" + 重试。
+ * S16（design 9275572）：挂成 .container.posts 第一个子元素（网格项 side）；
+ *   ≥68rem 右栏，<68rem 正文上方摘要条（默认收起，toggle 带 aria-expanded / aria-controls）。
+ *   读取失败态只在已确认的 shop_pm 串（html.mc-commerce-pm 或正文有系统卡）挂，普通 PM 不挂。
  * 只用 class / data-mc-*，颜色字号全在 SCSS 里引用 token。
  */
 
 const PANEL_ID = "cyberforums-mc-commerce-aside";
+const BODY_ID = "cf-side-body";
+const COMMERCE_SELECTOR = ".cooked [data-mc-event], .cooked [data-mc-card]";
+const CHEV =
+  '<svg class="cf-side__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+
+// 当前页的话题 id：异步回调回来时页面可能已切走
+let currentTopicId = null;
 
 const STATUS = {
   pending: ["待付款", "warning"],
@@ -176,6 +187,25 @@ function orderRow(o) {
   );
 }
 
+// 侧栏外壳：摘要条（<68rem 才显示）+ 正文区
+function shell({ state, label, summary, body }) {
+  const err = state === "error";
+  const st = state ? ` data-mc-state="${state}"` : "";
+  const sumCls = err ? "cf-side__bar-sum cf-side__bar-sum--error" : "cf-side__bar-sum";
+  const sumRole = err ? ' role="status"' : "";
+  return (
+    `<aside class="cf-side" id="${PANEL_ID}" data-mc-part="side"${st} data-mc-expanded="false" aria-label="${esc(label)}">` +
+    '<div class="cf-side__bar">' +
+    `<button class="cf-side__toggle" type="button" aria-expanded="false" aria-controls="${BODY_ID}"${err ? " disabled" : ""}>` +
+    `<span class="cf-side__bar-label">${esc(label)}</span>` +
+    `<span class="${sumCls}" data-mc-part="side-summary"${sumRole}>${summary}</span>` +
+    (err ? "" : CHEV) +
+    "</button>" +
+    (err ? '<button class="cf-textbtn cf-textbtn--link cf-side__retry" type="button" data-mc-action="retry">重试</button>' : "") +
+    `</div><div class="cf-side__body" id="${BODY_ID}">${body}</div></aside>`
+  );
+}
+
 export function renderAside(ctx, timeline) {
   const merchant = ctx.role === "merchant";
   const orders = Array.isArray(ctx.orders) ? ctx.orders : [];
@@ -249,45 +279,142 @@ export function renderAside(ctx, timeline) {
     sections.push(section("side-orders", "该客户在本店的历史订单", inner));
   }
 
-  const state = cur ? "" : ' data-mc-state="none"';
   const label = merchant ? "客户与订单" : "订单当前态";
-  return `<aside class="cf-side" id="${PANEL_ID}" data-mc-part="side"${state} aria-label="${label}">${sections.join("")}</aside>`;
+  let summary = "还没有关联订单";
+  if (cur) {
+    const amt = money(cur.total, cur.currency);
+    summary =
+      `#${esc(cur.number || cur.id)} ${statusTag(cur.status, cur.status_label)}` +
+      (amt ? ` ${esc(amt)}` : "");
+  }
+  return shell({ state: cur ? "" : "none", label, summary, body: sections.join("") });
 }
 
-function renderError() {
+export function renderError() {
+  // 角色未知：aria-label / 条标签用「订单信息」；节标题 h2（S14/S16）
+  return shell({
+    state: "error",
+    label: "订单信息",
+    summary: "读取失败",
+    body: section(
+      "side-current",
+      "当前订单",
+      '<p class="cf-side__empty cf-side__empty--error">读取 Woo 订单失败。</p>' +
+        '<button class="cf-textbtn cf-textbtn--link" type="button" data-mc-action="retry">重试</button>'
+    ),
+  });
+}
+
+function isVisible(el) {
+  return !!(el && el.getClientRects().length);
+}
+
+function setExpanded(node, open) {
+  const toggle = node.querySelector(".cf-side__toggle");
+  if (!toggle || toggle.disabled) {
+    return;
+  }
+  node.setAttribute("data-mc-expanded", open ? "true" : "false");
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+function bindPanel(node, topicId) {
+  const toggle = node.querySelector(".cf-side__toggle");
+  if (toggle) {
+    toggle.addEventListener("click", () =>
+      setExpanded(node, toggle.getAttribute("aria-expanded") !== "true")
+    );
+  }
+  node.querySelectorAll('[data-mc-action="retry"]').forEach((btn) => {
+    btn.addEventListener("click", () => load(topicId, { refocus: true }));
+  });
+}
+
+// 重试后焦点留在面板里（重试按钮或摘要条），不跳到页首
+function refocus(node) {
+  const cands = node.querySelectorAll('[data-mc-action="retry"], .cf-side__toggle');
+  for (const el of cands) {
+    if (isVisible(el) && !el.disabled) {
+      el.focus();
+      return;
+    }
+  }
+}
+
+function isShopPm() {
   return (
-    `<aside class="cf-side" id="${PANEL_ID}" data-mc-part="side" data-mc-state="error" aria-label="订单当前态">` +
-    '<section class="cf-side__section"><h3 class="cf-side__title">当前订单</h3>' +
-    '<p class="cf-side__empty cf-side__empty--error">读取 Woo 订单失败。</p>' +
-    '<button class="cf-textbtn cf-textbtn--link" type="button">重试</button></section></aside>'
+    document.documentElement.classList.contains("mc-commerce-pm") ||
+    !!document.querySelector(COMMERCE_SELECTOR)
   );
 }
 
-function mountPanel(html) {
+function mountPanel(html, topicId = null) {
   const old = document.getElementById(PANEL_ID);
+  // 同一话题内重画（接口回来后按正文刷新时间线）保留展开态；换话题 / 进页一律默认收起
+  const keepOpen =
+    !!old &&
+    topicId !== null &&
+    old.getAttribute("data-mc-topic") === String(topicId) &&
+    old.getAttribute("data-mc-expanded") === "true";
+  const hadFocus = !!old && old.contains(document.activeElement);
   if (old) {
     old.remove();
   }
   if (!html) {
     return null;
   }
-  const title = document.querySelector("#topic-title, .title-wrapper");
-  const above = document.querySelector(".topic-above-posts");
-  const posts = document.querySelector(".container.posts, .post-stream");
   const wrap = document.createElement("div");
   wrap.innerHTML = html;
   const node = wrap.firstElementChild;
   if (!node) {
     return null;
   }
-  if (above) {
+  if (topicId !== null) {
+    node.setAttribute("data-mc-topic", String(topicId));
+  }
+  // S16：.container.posts 第一个子元素（网格项 side）；找不到时退回原挂点
+  const grid = document.querySelector(".container.posts");
+  const above = document.querySelector(".topic-above-posts");
+  const title = document.querySelector("#topic-title, .title-wrapper");
+  const stream = document.querySelector(".post-stream");
+  if (grid) {
+    grid.insertBefore(node, grid.firstChild);
+  } else if (above) {
     above.insertBefore(node, above.firstChild);
   } else if (title && title.parentNode) {
     title.parentNode.insertBefore(node, title.nextSibling);
-  } else if (posts) {
-    posts.insertBefore(node, posts.firstChild);
+  } else if (stream) {
+    stream.insertBefore(node, stream.firstChild);
+  } else {
+    return null;
+  }
+  bindPanel(node, topicId);
+  if (keepOpen) {
+    setExpanded(node, true);
+  }
+  if (hadFocus) {
+    refocus(node);
   }
   return node;
+}
+
+// 读取失败：只在 shop_pm 串挂。帖子流可能晚于接口返回，先等几帧再判断
+function mountError(topicId, opts, tries = 0) {
+  if (topicId !== currentTopicId) {
+    return;
+  }
+  if (isShopPm()) {
+    const node = mountPanel(renderError(), topicId);
+    if (node && opts.refocus) {
+      refocus(node);
+    }
+    return;
+  }
+  if (tries < 10) {
+    window.setTimeout(() => mountError(topicId, opts, tries + 1), 150);
+    return;
+  }
+  mountPanel("");
 }
 
 function siteSettingsEnabled(api) {
@@ -310,7 +437,7 @@ function siteSettingsEnabled(api) {
   );
 }
 
-function load(topicId) {
+function load(topicId, opts = {}) {
   fetch(`/marketplace/topics/${topicId}/commerce-context.json`, {
     credentials: "same-origin",
     headers: { Accept: "application/json" },
@@ -322,32 +449,30 @@ function load(topicId) {
       return r.ok ? r.json() : null;
     })
     .then((ctx) => {
+      if (topicId !== currentTopicId) {
+        return;
+      }
       if (ctx && ctx.notCommerce) {
         mountPanel("");
         return;
       }
       if (!ctx || !ctx.ok) {
-        const node = mountPanel(renderError());
-        const btn = node && node.querySelector(".cf-textbtn");
-        if (btn) {
-          btn.addEventListener("click", () => load(topicId));
-        }
+        mountError(topicId, opts);
         return;
       }
-      mountPanel(renderAside(ctx, collectTimeline()));
+      const node = mountPanel(renderAside(ctx, collectTimeline()), topicId);
+      if (node && opts.refocus) {
+        refocus(node);
+      }
       // 帖子流可能晚于接口返回，下一帧再按正文刷新一次时间线
       window.requestAnimationFrame(() => {
-        if (document.getElementById(PANEL_ID)) {
-          mountPanel(renderAside(ctx, collectTimeline()));
+        if (topicId === currentTopicId && document.getElementById(PANEL_ID)) {
+          mountPanel(renderAside(ctx, collectTimeline()), topicId);
         }
       });
     })
     .catch(() => {
-      const node = mountPanel(renderError());
-      const btn = node && node.querySelector(".cf-textbtn");
-      if (btn) {
-        btn.addEventListener("click", () => load(topicId));
-      }
+      mountError(topicId, opts);
     });
 }
 
@@ -355,12 +480,14 @@ export default apiInitializer("1.8.0", (api) => {
   api.onPageChange(() => {
     try {
       if (!siteSettingsEnabled(api)) {
+        currentTopicId = null;
         mountPanel("");
         return;
       }
       const topicCtrl = api.container.lookup("controller:topic");
       const topic = topicCtrl && topicCtrl.model;
       if (!topic || !topic.get("isPrivateMessage")) {
+        currentTopicId = null;
         mountPanel("");
         return;
       }
@@ -368,6 +495,7 @@ export default apiInitializer("1.8.0", (api) => {
       if (!topicId) {
         return;
       }
+      currentTopicId = topicId;
       load(topicId);
     } catch {
       // 侧栏出错不弹 admin 横幅

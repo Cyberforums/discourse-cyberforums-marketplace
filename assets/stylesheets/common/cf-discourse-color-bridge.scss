@@ -24,7 +24,8 @@
 
   --cf-color-text-primary: var(--primary);
   --cf-color-text-secondary: var(--primary-high);
-  --cf-color-text-tertiary: var(--primary-medium);
+  /* S15：三级灰字不用 --primary-medium（亮底 2.6–3.2 不过 AA），改用 token 分档 */
+  --cf-color-text-tertiary: light-dark(var(--cf-color-text-tertiary-light), var(--cf-color-text-tertiary-dark));
   --cf-color-text-disabled: var(--primary-low-mid);
   --cf-color-text-on-brand: var(--secondary);
   --cf-color-text-link: light-dark(var(--cf-color-text-link-light), var(--cf-color-text-link-dark));

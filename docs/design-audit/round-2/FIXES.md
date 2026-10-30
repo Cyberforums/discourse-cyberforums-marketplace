@@ -60,3 +60,68 @@
 ## 相对 round-1
 
 不修改 `docs/design-audit/round-1/FIXES.md`（`bcc594b`）。本文件只追加 round-2 结论。
+
+---
+
+## VM 实测 · `8f9bd00`（cf/fe-batch1，插件 0.4.0）· 2026-10-30 Asia/Shanghai
+
+审计：cf-audit（只读，未改业务代码 / 未写库 / 未碰生产 hk）  
+对象：Discourse 开发实例 wenpai `discourse_dev`（`http://127.0.0.1:3000`，容器 Up）+ tip **`8f9bd00`**
+
+### Tip / 环境确认
+
+| 项 | 结果 |
+|---|---|
+| Mac worktree `~/Projects/cf-fe-batch1-wt` | `8f9bd00` · `cf/fe-batch1` ≡ `origin/cf/fe-batch1` · plugin.rb **0.4.0** |
+| VM `~/discourse-dev/plugins-src/discourse-cyberforums-marketplace` | 关键文件 MD5 与 Mac tip **一致**（`cf-tokens.css` / `cyberforums-commerce-pm-sidebar.scss` / decorate JS / markdown 白名单 / `plugin.rb`） |
+| 站点 | `/latest` **200**；compiled plugin CSS 已挂载（`stylesheets/discourse-cyberforums-marketplace_*.css`） |
+| Discourse 默认配色（VM rails） | 亮：`light-default`（`--secondary #fff` / `--primary #222`）；暗：scheme **Dark #13**（`--secondary #222` / `--primary #ddd`） |
+| cooked PM 样本 | **无**（站内仅 Welcome 等空帖）；故用 **VM 拉下的 color_definitions + 编译插件 CSS** 做同 CSS 夹具复现卡片（不写库） |
+
+夹具与截图：`docs/design-audit/round-2/screens/vm-8f9bd00/`（含 `fixture.html`、`d-light.css`、`d-dark.css`、`plugin-cf.css`、`measure.json`、六张 PNG）。
+
+### 状态色 AA（放在实际卡片底 `card-bg` 上的徽章/状态标签 · 文字 4.5:1）
+
+方法：Chrome headless 量 `getComputedStyle` 前景/背景相对亮度比；旧卡 `.mc-badge--*` 与新 `.cf-status[data-mc-tone]`。
+
+| 状态 | 亮（light-default + cf `:root`） | 暗（Dark#13 + `data-theme=dark`） |
+|---|---|---|
+| pending / hold · warning | **6.21 PASS** | **7.77 PASS** |
+| processing · info | **5.57 PASS** | **6.68 PASS** |
+| done · success | **5.63 PASS** | **8.09 PASS** |
+| fail · danger | **6.32 PASS** | **7.45 PASS** |
+| cancel / refund / draft / muted · neutral | **6.76 PASS** | **7.33 PASS** |
+| 卡正文 `text-primary` / `card-bg`（token 表） | 17.57 PASS | 11.85 PASS |
+| 链接 `text-link` / `card-bg`（修正透明底） | 6.37 PASS | 6.73 PASS |
+
+徽章浅底相对卡面对比约 1.1（非文字 3:1 不要求；识别靠字色，与 round-1 一致）。
+
+### 暗色挂点缺口（S13，不改 Discourse 自带配色）
+
+插件暗色 token **仅**挂 `[data-theme=dark]`；编译 CSS **无** `prefers-color-scheme`、**无** `html.dark-scheme` / `--scheme-type` 桥接。
+
+| 场景 | 观感 | 徽章 AA | axe |
+|---|---|---|---|
+| `dark`：Dark#13 + 人为加 `data-theme=dark` | 暗卡 + 暗状态色（设计意图） | 全 PASS | link-in-text-block×1（夹具链靠近正文，非生产必现） |
+| `dark-gap`：Dark#13 **不加** `data-theme`（更接近现网 Discourse 暗色） | **白卡/亮色徽章浮在深灰页上** | 徽章字色仍 PASS（仍是亮 token） | **color-contrast×1** + link-in-text-block×1 |
+
+**建议（亮/暗各自取值，不改 Discourse 配色表）：**
+
+1. **S13（前端）**：在插件 CSS 把 Discourse 暗色挂到同一套暗 token，例如：
+   - `html.dark-scheme` / `html[data-color-scheme="dark"]` / `:root[style*="--scheme-type: dark"]` 与 `[data-theme="dark"]` 共用暗色变量块；或  
+   - 按 README 已写的方案：帖内/侧栏底字边接 `--primary`/`--secondary`，状态色用 `dark-light-choose()`。  
+2. 在有真实 shop_pm cooked 帖后再跑一轮 axe（本站暂无样本）。
+
+### axe / role / aria / 旧卡 class / hover
+
+| 项 | 结果 |
+|---|---|
+| 白名单双 class（markdown `div[class=mc-sys-card mc-sys-card--*]` / `span[class=mc-badge mc-badge--*]`） | tip 源码在；夹具双 class 选择器命中 `mc-sys-card--paid` / `--status` / `mc-badge--pending` |
+| decorate 回补 role/aria | 源码：`role=article`（卡根）、`role=status`（事件行）、缩略图 `role=img`+`aria-label`、缺图 `aria-hidden`；夹具复现 article×4 / status×1 / img×1 |
+| `.mc-sys-card__btn:hover` | 编译 CSS 含 `text-decoration: underline`；三主题 hover 实测均为 **underline** |
+| axe（wcag2a/aa/22aa） | 见上表；无 card role 被剥的证据（夹具层） |
+
+### 相对 S12
+
+S12（Discourse 默认亮/暗状态色 AA + 白名单保留）在 tip `8f9bd00` 上：**亮全过；暗在补上 `data-theme` 桥后全过**；**未桥接时暗色观感错误（S13）**，需 cf-frontend 补挂点后再 spot-check。
+

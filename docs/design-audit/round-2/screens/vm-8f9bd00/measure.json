@@ -1,0 +1,475 @@
+{
+  "tip": "8f9bd00",
+  "measured": {
+    "light": [
+      {
+        "label": "badge:待付款",
+        "fg": "rgb(128, 80, 10)",
+        "bg": "rgb(251, 243, 229)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.21,
+        "aa": "PASS",
+        "vsCard": 1.1
+      },
+      {
+        "label": "badge:挂起",
+        "fg": "rgb(128, 80, 10)",
+        "bg": "rgb(251, 243, 229)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.21,
+        "aa": "PASS",
+        "vsCard": 1.1
+      },
+      {
+        "label": "badge:处理中",
+        "fg": "rgb(43, 88, 196)",
+        "bg": "rgb(234, 240, 252)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 5.57,
+        "aa": "PASS",
+        "vsCard": 1.14
+      },
+      {
+        "label": "badge:已完成",
+        "fg": "rgb(29, 110, 63)",
+        "bg": "rgb(236, 245, 239)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 5.63,
+        "aa": "PASS",
+        "vsCard": 1.11
+      },
+      {
+        "label": "badge:失败",
+        "fg": "rgb(168, 38, 29)",
+        "bg": "rgb(252, 239, 237)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.32,
+        "aa": "PASS",
+        "vsCard": 1.12
+      },
+      {
+        "label": "badge:已取消",
+        "fg": "rgb(85, 80, 74)",
+        "bg": "rgb(238, 236, 232)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.76,
+        "aa": "PASS",
+        "vsCard": 1.18
+      },
+      {
+        "label": "badge:退款",
+        "fg": "rgb(85, 80, 74)",
+        "bg": "rgb(238, 236, 232)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.76,
+        "aa": "PASS",
+        "vsCard": 1.18
+      },
+      {
+        "label": "badge:草稿",
+        "fg": "rgb(85, 80, 74)",
+        "bg": "rgb(238, 236, 232)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.76,
+        "aa": "PASS",
+        "vsCard": 1.18
+      },
+      {
+        "label": "badge:其它",
+        "fg": "rgb(85, 80, 74)",
+        "bg": "rgb(238, 236, 232)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.76,
+        "aa": "PASS",
+        "vsCard": 1.18
+      },
+      {
+        "label": "cf-status:待付款",
+        "fg": "rgb(128, 80, 10)",
+        "bg": "rgb(251, 243, 229)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.21,
+        "aa": "PASS",
+        "vsCard": 1.1
+      },
+      {
+        "label": "cf-status:处理中",
+        "fg": "rgb(43, 88, 196)",
+        "bg": "rgb(234, 240, 252)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 5.57,
+        "aa": "PASS",
+        "vsCard": 1.14
+      },
+      {
+        "label": "cf-status:已完成",
+        "fg": "rgb(29, 110, 63)",
+        "bg": "rgb(236, 245, 239)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 5.63,
+        "aa": "PASS",
+        "vsCard": 1.11
+      },
+      {
+        "label": "cf-status:失败",
+        "fg": "rgb(168, 38, 29)",
+        "bg": "rgb(252, 239, 237)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.32,
+        "aa": "PASS",
+        "vsCard": 1.12
+      },
+      {
+        "label": "cf-status:中性",
+        "fg": "rgb(85, 80, 74)",
+        "bg": "rgb(238, 236, 232)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.76,
+        "aa": "PASS",
+        "vsCard": 1.18
+      },
+      {
+        "label": "btn",
+        "fg": "rgb(43, 88, 196)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 3.3,
+        "aa": "FAIL",
+        "vsCard": 21
+      }
+    ],
+    "dark": [
+      {
+        "label": "badge:待付款",
+        "fg": "rgb(227, 173, 98)",
+        "bg": "rgb(43, 34, 20)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 7.77,
+        "aa": "PASS",
+        "vsCard": 1.08
+      },
+      {
+        "label": "badge:挂起",
+        "fg": "rgb(227, 173, 98)",
+        "bg": "rgb(43, 34, 20)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 7.77,
+        "aa": "PASS",
+        "vsCard": 1.08
+      },
+      {
+        "label": "badge:处理中",
+        "fg": "rgb(147, 176, 245)",
+        "bg": "rgb(31, 42, 64)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 6.68,
+        "aa": "PASS",
+        "vsCard": 1.01
+      },
+      {
+        "label": "badge:已完成",
+        "fg": "rgb(124, 203, 155)",
+        "bg": "rgb(23, 39, 29)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 8.09,
+        "aa": "PASS",
+        "vsCard": 1.08
+      },
+      {
+        "label": "badge:失败",
+        "fg": "rgb(242, 149, 139)",
+        "bg": "rgb(46, 25, 23)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 7.45,
+        "aa": "PASS",
+        "vsCard": 1.14
+      },
+      {
+        "label": "badge:已取消",
+        "fg": "rgb(189, 181, 170)",
+        "bg": "rgb(42, 39, 35)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 7.33,
+        "aa": "PASS",
+        "vsCard": 1.03
+      },
+      {
+        "label": "badge:退款",
+        "fg": "rgb(189, 181, 170)",
+        "bg": "rgb(42, 39, 35)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 7.33,
+        "aa": "PASS",
+        "vsCard": 1.03
+      },
+      {
+        "label": "badge:草稿",
+        "fg": "rgb(189, 181, 170)",
+        "bg": "rgb(42, 39, 35)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 7.33,
+        "aa": "PASS",
+        "vsCard": 1.03
+      },
+      {
+        "label": "badge:其它",
+        "fg": "rgb(189, 181, 170)",
+        "bg": "rgb(42, 39, 35)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 7.33,
+        "aa": "PASS",
+        "vsCard": 1.03
+      },
+      {
+        "label": "cf-status:待付款",
+        "fg": "rgb(227, 173, 98)",
+        "bg": "rgb(43, 34, 20)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 7.77,
+        "aa": "PASS",
+        "vsCard": 1.08
+      },
+      {
+        "label": "cf-status:处理中",
+        "fg": "rgb(147, 176, 245)",
+        "bg": "rgb(31, 42, 64)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 6.68,
+        "aa": "PASS",
+        "vsCard": 1.01
+      },
+      {
+        "label": "cf-status:已完成",
+        "fg": "rgb(124, 203, 155)",
+        "bg": "rgb(23, 39, 29)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 8.09,
+        "aa": "PASS",
+        "vsCard": 1.08
+      },
+      {
+        "label": "cf-status:失败",
+        "fg": "rgb(242, 149, 139)",
+        "bg": "rgb(46, 25, 23)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 7.45,
+        "aa": "PASS",
+        "vsCard": 1.14
+      },
+      {
+        "label": "cf-status:中性",
+        "fg": "rgb(189, 181, 170)",
+        "bg": "rgb(42, 39, 35)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 7.33,
+        "aa": "PASS",
+        "vsCard": 1.03
+      },
+      {
+        "label": "btn",
+        "fg": "rgb(147, 176, 245)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "cardBg": "rgb(44, 41, 37)",
+        "ratio": 9.77,
+        "aa": "PASS",
+        "vsCard": 1.45
+      }
+    ],
+    "dark-gap": [
+      {
+        "label": "badge:待付款",
+        "fg": "rgb(128, 80, 10)",
+        "bg": "rgb(251, 243, 229)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.21,
+        "aa": "PASS",
+        "vsCard": 1.1
+      },
+      {
+        "label": "badge:挂起",
+        "fg": "rgb(128, 80, 10)",
+        "bg": "rgb(251, 243, 229)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.21,
+        "aa": "PASS",
+        "vsCard": 1.1
+      },
+      {
+        "label": "badge:处理中",
+        "fg": "rgb(43, 88, 196)",
+        "bg": "rgb(234, 240, 252)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 5.57,
+        "aa": "PASS",
+        "vsCard": 1.14
+      },
+      {
+        "label": "badge:已完成",
+        "fg": "rgb(29, 110, 63)",
+        "bg": "rgb(236, 245, 239)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 5.63,
+        "aa": "PASS",
+        "vsCard": 1.11
+      },
+      {
+        "label": "badge:失败",
+        "fg": "rgb(168, 38, 29)",
+        "bg": "rgb(252, 239, 237)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.32,
+        "aa": "PASS",
+        "vsCard": 1.12
+      },
+      {
+        "label": "badge:已取消",
+        "fg": "rgb(85, 80, 74)",
+        "bg": "rgb(238, 236, 232)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.76,
+        "aa": "PASS",
+        "vsCard": 1.18
+      },
+      {
+        "label": "badge:退款",
+        "fg": "rgb(85, 80, 74)",
+        "bg": "rgb(238, 236, 232)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.76,
+        "aa": "PASS",
+        "vsCard": 1.18
+      },
+      {
+        "label": "badge:草稿",
+        "fg": "rgb(85, 80, 74)",
+        "bg": "rgb(238, 236, 232)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.76,
+        "aa": "PASS",
+        "vsCard": 1.18
+      },
+      {
+        "label": "badge:其它",
+        "fg": "rgb(85, 80, 74)",
+        "bg": "rgb(238, 236, 232)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.76,
+        "aa": "PASS",
+        "vsCard": 1.18
+      },
+      {
+        "label": "cf-status:待付款",
+        "fg": "rgb(128, 80, 10)",
+        "bg": "rgb(251, 243, 229)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.21,
+        "aa": "PASS",
+        "vsCard": 1.1
+      },
+      {
+        "label": "cf-status:处理中",
+        "fg": "rgb(43, 88, 196)",
+        "bg": "rgb(234, 240, 252)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 5.57,
+        "aa": "PASS",
+        "vsCard": 1.14
+      },
+      {
+        "label": "cf-status:已完成",
+        "fg": "rgb(29, 110, 63)",
+        "bg": "rgb(236, 245, 239)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 5.63,
+        "aa": "PASS",
+        "vsCard": 1.11
+      },
+      {
+        "label": "cf-status:失败",
+        "fg": "rgb(168, 38, 29)",
+        "bg": "rgb(252, 239, 237)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.32,
+        "aa": "PASS",
+        "vsCard": 1.12
+      },
+      {
+        "label": "cf-status:中性",
+        "fg": "rgb(85, 80, 74)",
+        "bg": "rgb(238, 236, 232)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 6.76,
+        "aa": "PASS",
+        "vsCard": 1.18
+      },
+      {
+        "label": "btn",
+        "fg": "rgb(43, 88, 196)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "cardBg": "rgb(255, 255, 255)",
+        "ratio": 3.3,
+        "aa": "FAIL",
+        "vsCard": 21
+      }
+    ]
+  },
+  "axe": {
+    "light": {
+      "violations": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Links must be distinguishable without relying on color"
+        }
+      ],
+      "passes": 19
+    },
+    "dark": {
+      "violations": [
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Links must be distinguishable without relying on color"
+        }
+      ],
+      "passes": 19
+    },
+    "dark-gap": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Links must be distinguishable without relying on color"
+        }
+      ],
+      "passes": 19
+    }
+  },
+  "hover": {
+    "light": "underline",
+    "dark": "underline",
+    "dark-gap": "underline"
+  },
+  "notes": [
+    "btn FAIL on transparent bg is measurement artifact; text-link on card-bg is 6.37/6.73 PASS",
+    "dark-gap shows Discourse Dark without data-theme bridge (S13)",
+    "VM had no cooked PM topics; fixture uses VM-pulled CSS only, read-only"
+  ],
+  "roles": {
+    "articles": 4,
+    "status": 1,
+    "img": 1,
+    "dualPaid": true,
+    "dualStatus": true,
+    "dualBadge": true
+  }
+}

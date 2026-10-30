@@ -40,7 +40,7 @@ NEW = {
 FIELD_LINE_P = 50          # 输入框边框：color-mix(in srgb, var(--pc-ink) 50%, var(--pc-field))
 BTN_DARK_P, BTN_DARK_HOVER_P = 78, 66   # 暗色发表按钮底：color-mix(in srgb, var(--pc-mark) 78%, #000)；悬停 66%
 LIGHT_BTN_HOVER_P = 88     # 亮色悬停沿用现值 color-mix(mark 88%, #000)
-STATUS_DARK = dict(err="#fb923c", warn="#fbbf24")   # 暗色下 .pc-status[data-kind=err] / .pc-count-warn（现值 #9a3412 / #92400e 只有 2.2–2.5）
+STATUS_DARK = dict(err="#fb923c", warn="#fbbf24")   # 暗色下 .pc-status[data-kind=err] / .pc-count-warn（现值 #9a3412 / #92400e 只有 2.2–2.5；负责人 10-30 已定，纳入 --check）
 
 def bgs(t):
     return {
@@ -88,9 +88,9 @@ def rows():
         if th == "dark":
             for k, cur in (("err", "#9a3412"), ("warn", "#92400e")):
                 name = "`.pc-status[data-kind=err]`" if k == "err" else "`.pc-count-warn`"
-                old = {b: ratio(cur, B[b]) for b in ("paper", "tile")}; new = {b: ratio(STATUS_DARK[k], B[b]) for b in ("paper", "tile")}
+                old = {b: ratio(cur, c) for b, c in B.items()}; new = {b: ratio(STATUS_DARK[k], c) for b, c in B.items()}
                 good = min(new.values()) >= 4.5; ok &= good
-                out.append((th, name + "（附带发现）", cur, STATUS_DARK[k], "≥4.5", old, new, good))
+                out.append((th, name + "（负责人 10-30 已定）", cur, STATUS_DARK[k], "≥4.5", old, new, good))
     return out, ok
 
 def fmt(d): return "；".join(f"{k} {v:.2f}" for k, v in d.items())

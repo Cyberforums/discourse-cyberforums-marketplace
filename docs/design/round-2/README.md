@@ -29,10 +29,15 @@ round-2 新增：`merchant-qr` `offline-notice` `inbox-unread`。
 
 | 表面 | 做法 |
 |---|---|
-| Discourse 插件内（PM / cooked 卡 / 侧栏） | 底色 / 文字 / 边框接 Discourse 配色变量：`--secondary` / `--primary` 及 `low` / `medium` 档。状态色（info / success / warning / danger / neutral）用 `dark-light-choose()` 分亮暗，**不**改 Discourse 配色本身。 |
-| 挂件（非 Discourse，`chat.cyberforums.com`） | 保留 `[data-theme=dark]` + `prefers-color-scheme: dark`（与预览 tokens.css 一致）。 |
+| Discourse 插件内（PM / cooked 卡 / 侧栏） | 底 / 字 / 边仍接站点色（`--secondary` / `--primary` 及 `low` / `medium`）。**状态色**（info / success / warning / danger / neutral 的 bg / fg / border）用运行时 CSS `light-dark(亮色, 暗色)`，色值取自 `tokens.json` 亮 / 暗两档。**不**改 Discourse 配色本身。 |
+| 挂件（非 Discourse，`chat.cyberforums.com`） | 保留 `[data-theme=dark]` + `prefers-color-scheme: dark`（与预览 tokens.css 一致）；**别和 Discourse 混**。 |
 
-**对比度**：必须在 Discourse **默认亮色**与**默认暗色**两套配色下验算；每个状态色放到**实际卡片底色**上算 AA（文字 ≥4.5，非文字 ≥3）。过不了则单独给该状态色亮 / 暗取值，不改 Discourse 配色。
+**S13b / 实现注意**（tokens 生成物不动）：
+
+- SCSS `dark-light-choose()` 会在**编译期烤死**，Discourse 主题切换时不能靠它做运行时分档。
+- bridge 作用域须跟 Discourse 的 `color-scheme`；**不要**让 `cf-tokens.css` 的 `:root { color-scheme: light }` 盖住卡片 / 徽章作用域。挂件仍用 `[data-theme=dark]` + prefers。
+
+**对比度**：必须在 Discourse **默认亮色**与**默认暗色**两套配色下验算；每个状态色放到**实际卡片底色**上算 AA（文字 ≥4.5，非文字 ≥3）。过不了则单独给该状态色亮 / 暗取值，不改 Discourse 配色。亮底链接勿绑会掉到 AA 以下的 `--tertiary`。
 
 | token | 底 | 字 | 目标对比度 | 亮实测 | 暗实测 |
 |---|---|---|---|---|---|

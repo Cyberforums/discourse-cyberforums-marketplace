@@ -9,7 +9,8 @@ import json, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-T = json.loads((HERE / "tokens.json").read_text(encoding="utf-8"))
+SRC = HERE / "tokens.json"
+T = json.loads(SRC.read_text(encoding="utf-8"))
 P = T["meta"]["prefix"]
 
 def var(group, name):
@@ -28,7 +29,7 @@ def ratio(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 def build():
-    out = ["/* 生成物，勿手改，源为 docs/design/round-1/tokens.json，归 cf-design（由 build_tokens.py 生成）。 */", ":root {"]
+    out = [f"/* 生成物，勿手改，源为 {SRC.relative_to(HERE.parents[2]).as_posix()}，归 cf-design（由 build_tokens.py 生成）。 */", ":root {"]
     for k, v in T["color"]["light"].items():
         out.append(f"  {var('color', k)}: {v};")
     for group in ("font", "font-size", "line-height", "letter-spacing", "space", "radius",

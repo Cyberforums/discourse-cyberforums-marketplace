@@ -168,3 +168,67 @@ round-2 `selfcheck.sh`：**全过**（含 S8 / 新 screen / tokens 字节一致�
 ### 方法补充
 
 - 未改业务稿；仅追加本小节到 `docs/design-audit/round-2/FIXES.md`（分支 `cf/audit-round2`）。
+
+---
+
+## Spot-check · S13 暗色挂点 · tip `423df96`（声称 `fd08917`）· 2026-10-30 Asia/Shanghai
+
+审计：cf-audit（只读）· 对象：`cf/fe-batch1` worktree `~/Projects/cf-fe-batch1-wt`  
+背景：feicode 拒推；前端报 `fd08917` / 0.4.1，本地 tip 已再 amend 为 **`423df96`**（同 message；`fd08917`/`260bade` 为同父 `8f9bd00` 的弃用 tip，非祖先）。
+
+### 确认
+
+| 项 | 结果 |
+|---|---|
+| 声称哈希 | `fd08917`（light-dark 初版） |
+| **实际 tip** | **`423df961fc08074a8da08f0aeb666eb2a309edc3`** · `fe(batch1): S13 Discourse 暗色挂点桥接配色变量` · 0.4.1 |
+| 分支 | `cf/fe-batch1` · ahead origin 1 |
+| 新增 | `assets/stylesheets/common/cf-discourse-color-bridge.scss`；`plugin.rb` 在 tokens 之后、业务样式之前 `register_asset` |
+| `cf-tokens.css` | **未改**（md5 `d0f6d4a1…` 与 design round-2 tokens 一致） |
+| VM `plugins-src` | bridge 源码 md5 与 tip 一致；**stylesheet-cache 仍是旧包**（无 bridge / 无 `light-dark`），未兑现「VM 编译已过」的缓存产物 |
+
+### 对照 round2 README
+
+| README | tip `423df96` |
+|---|---|
+| Discourse：底/字/边接 `--primary`/`--secondary`（及 low/medium） | **是**（bridge `:root`） |
+| 状态色 `dark-light-choose()` | **运行时等价用 CSS `light-dark()`**（注释说明：插件 CSS 只编一次，Sass `dark-light-choose` 会烤死亮档；Discourse 该函数确按编译期 `$primary/$secondary` 亮度二选一） |
+| 挂件仍 `[data-theme]` / prefers | **是**（未改 tokens 生成物） |
+| 不依赖 `[data-theme=dark]` 吃 Discourse 暗色 | **卡底/正文：是；状态色：否（见残余）** |
+
+### 夹具方法（同 8f9bd00 复审）
+
+- 复用 VM 已拉的 `color_definitions` Dark#13 / light-default + 旧编译插件 CSS，**追加** tip bridge（纯 CSS，无需再编 Sass）
+- 目录：`docs/design-audit/round-2/screens/vm-s13-423df96/`（fixture / measure.json / 六张 PNG）
+- 工具：puppeteer-core@23 + axe-core@4.10.2 + Mac Chrome；不写库、不部署
+
+### 观感与 AA
+
+| 场景 | 卡底 | 状态徽章 | 徽章字色 AA | axe |
+|---|---|---|---|---|
+| light（Discourse light-default，无 data-theme） | 白 `#fff` | 亮档（设计） | 全 PASS（≥5.57） | **color-contrast×3**（链接，见下） |
+| dark（Dark#13 + `data-theme=dark`） | 暗 `#222`（`--secondary`） | **暗档**（light-dark 暗值 / 与 token 暗表同色） | 全 PASS（≥6.68） | link-in-text-block×1（夹具链，非生产必现） |
+| **dark-gap**（Dark#13 **不加** data-theme） | **暗 `#222`（白卡已消）** | **仍亮档浅底深字**（「亮色徽章」） | 字色仍 PASS | 无 color-contrast；link-in-text-block×1 |
+
+**dark-gap 残余根因：** `cf-tokens.css` 的 `:root` 写死 `color-scheme:light`（及 `--csstools-color-scheme--light:initial`），盖掉 Discourse Dark#13 的 `color-scheme:dark`。bridge 的 `light-dark()` 因此在无 `data-theme` 时仍取亮档。卡底/正文因直接 `var(--secondary)/var(--primary)` 已随配色表变暗，不受影响。
+
+**亮色链接回归（bridge 引入）：** `--cf-color-text-link: var(--tertiary)` → light-default `#0088cc` 相对白底 **3.89:1**（原 token `#2b58c4` 约 6.3+）。三条 `.mc-sys-card__btn` / `.cf-link`。
+
+### 建议（仍不改 Discourse 配色表 / 不改 tokens 生成物语义）
+
+1. **S13 收尾（前端）**：在 bridge 于 tokens 之后恢复 scheme 跟随，例如  
+   `color-scheme: var(--scheme-type, light);`  
+   并视需要同步 `--csstools-color-scheme--light`，使无 `data-theme` 的 Dark#13 下 `light-dark()` 走暗档（消「亮色徽章」）。
+2. **链接色**：bridge 不要把 `--cf-color-text-link` 绑到 Discourse `--tertiary`（或仅暗色绑），保留 token 链接色以免亮底 AA 回退。
+3. VM：清/重编 `stylesheet-cache` 后再目测；当前缓存仍无 bridge。
+4. tip 对外请报 **`423df96`**（勿再报 `fd08917`）。
+
+### 判定
+
+- **S13 主诉「白卡」：已关**（Dark#13 无 data-theme 时卡底随 `--secondary`）。
+- **S13 「亮色徽章」+ 亮链 AA：未关** → 记 **S13b**，等前端补 bridge 后再 spot-check。
+- 挂件 `data-theme` 路径未回归（tokens 未改）。
+
+### 方法补充
+
+- 仅追加本小节到 `docs/design-audit/round-2/FIXES.md`；夹具目录未强制入库。feicode 通后由负责人代推本审计 tip。

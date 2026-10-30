@@ -304,14 +304,14 @@ TIMELINE = [("10-29 21:38", "发订单卡", "order_card", "pending"), ("10-29 21
 def side(state="ok"):
     if state == "none":
         return '''<aside class="cf-side" data-mc-part="side" data-mc-state="none" aria-label="订单当前态">
-  <section class="cf-side__section"><h3 class="cf-side__title">当前订单</h3><p class="cf-side__empty">这次咨询还没有关联订单。买家下单或发订单卡后会出现在这里。</p></section></aside>'''
+  <section class="cf-side__section"><h2 class="cf-side__title">当前订单</h2><p class="cf-side__empty">这次咨询还没有关联订单。买家下单或发订单卡后会出现在这里。</p></section></aside>'''
     if state == "error":
         return '''<aside class="cf-side" data-mc-part="side" data-mc-state="error" aria-label="订单当前态">
-  <section class="cf-side__section"><h3 class="cf-side__title">当前订单</h3><p class="cf-side__empty cf-side__empty--error">读取 Woo 订单失败。</p><button class="cf-textbtn cf-textbtn--link" type="button">重试</button></section></aside>'''
+  <section class="cf-side__section"><h2 class="cf-side__title">当前订单</h2><p class="cf-side__empty cf-side__empty--error">读取 Woo 订单失败。</p><button class="cf-textbtn cf-textbtn--link" type="button">重试</button></section></aside>'''
     facts = kv("订单号", "#10077", True) + kv("订单状态", status("completed")) + kv("实付", "¥199.00", True)
     return f'''<aside class="cf-side" data-mc-part="side" aria-label="订单当前态">
-  <section class="cf-side__section" data-mc-part="side-current"><h3 class="cf-side__title">当前订单</h3><dl class="cf-side__facts">{facts}</dl><a class="cf-link" href="#woo-view">在 Woo 查看</a></section>
-  <section class="cf-side__section" data-mc-part="side-timeline"><h3 class="cf-side__title">事件</h3>{timeline(TIMELINE)}</section>
+  <section class="cf-side__section" data-mc-part="side-current"><h2 class="cf-side__title">当前订单</h2><dl class="cf-side__facts">{facts}</dl><a class="cf-link" href="#woo-view">在 Woo 查看</a></section>
+  <section class="cf-side__section" data-mc-part="side-timeline"><h2 class="cf-side__title">事件</h2>{timeline(TIMELINE)}</section>
 </aside>'''
 
 
@@ -714,7 +714,7 @@ def merchant_pm(topic, sid):
   <header class="cf-pm__head" data-mc-part="pm-head">
     <div class="cf-pm__headrow">
       <a class="cf-link cf-mc__back" href="#" data-mc-part="back-inbox">{ICON["back"]}收件箱</a>
-      <div class="cf-pm__headmain"><p class="cf-pm__crumb">{c["crumb"]}</p><h1 class="cf-pm__title">{c["title"]}</h1></div>
+      <div class="cf-pm__headmain"><p class="cf-pm__crumb">{c["crumb"]}</p><h2 class="cf-pm__title">{c["title"]}</h2></div>
       <button class="cf-btn cf-btn--outline cf-mc__sidetoggle" type="button" aria-expanded="false" aria-controls="{sid}" data-mc-part="side-toggle">客户与订单</button>
     </div>
     <p class="cf-pm__peek" data-mc-part="side-peek">{c["peek"]}</p>
@@ -953,7 +953,7 @@ def screen_merchant_qr():
         f'<header class="cf-pm__head" data-mc-part="pm-head">'
         f'<div class="cf-pm__headrow">'
         f'<a class="cf-link cf-mc__back" href="#" data-mc-part="back-inbox">{ICON["back"]}收件箱</a>'
-        f'<div class="cf-pm__headmain"><p class="cf-pm__crumb">{c["crumb"]}</p><h1 class="cf-pm__title">{c["title"]}</h1></div>'
+        f'<div class="cf-pm__headmain"><p class="cf-pm__crumb">{c["crumb"]}</p><h2 class="cf-pm__title">{c["title"]}</h2></div>'
         f'<button class="cf-btn cf-btn--outline cf-mc__sidetoggle" type="button" aria-expanded="false" aria-controls="{sid}" data-mc-part="side-toggle">客户与订单</button>'
         f'</div>'
         f'<p class="cf-pm__peek" data-mc-part="side-peek">{c["peek"]}</p>'
@@ -1088,7 +1088,7 @@ def screen_inbox_unread():
         f'<header class="cf-pm__head" data-mc-part="pm-head">'
         f'<div class="cf-pm__headrow">'
         f'<a class="cf-link cf-mc__back" href="#" data-mc-part="back-inbox">{ICON["back"]}收件箱</a>'
-        f'<div class="cf-pm__headmain"><p class="cf-pm__crumb">{c["crumb"]}</p><h1 class="cf-pm__title">{c["title"]}</h1></div>'
+        f'<div class="cf-pm__headmain"><p class="cf-pm__crumb">{c["crumb"]}</p><h2 class="cf-pm__title">{c["title"]}</h2></div>'
         f'<button class="cf-btn cf-btn--outline cf-mc__sidetoggle" type="button" aria-expanded="false" aria-controls="{sid}" data-mc-part="side-toggle">客户与订单</button>'
         f'</div>'
         f'<p class="cf-pm__peek" data-mc-part="side-peek">{c["peek"]}</p>'
@@ -1192,17 +1192,17 @@ def post(name, role, time, cooked, embed="", accepted=False, extra=""):
 </li>'''
 
 
-def topic(kind, title, crumb, meta, posts, top=""):
+def topic(kind, title, crumb, meta, posts, top="", title_tag="h1"):
     i = uid("cf-topic-input")
     return f'''<div class="cf-topic" data-mc-surface="topic" data-mc-topic="{kind}">
-  <header class="cf-topic__head" data-mc-part="topic-head"><p class="cf-topic__crumb">{crumb}</p><h1 class="cf-topic__title">{title}</h1><p class="cf-topic__meta">{meta}</p></header>
+  <header class="cf-topic__head" data-mc-part="topic-head"><p class="cf-topic__crumb">{crumb}</p><{title_tag} class="cf-topic__title">{title}</{title_tag}><p class="cf-topic__meta">{meta}</p></header>
   {top}
   <ol class="cf-topic__posts" data-mc-part="topic-posts">{posts}</ol>
   <form class="cf-topic__reply" data-mc-part="topic-reply" onsubmit="return false"><label class="cf-visually-hidden" for="{i}">回复本帖</label><input id="{i}" class="cf-pm__input" placeholder="回复本帖…" /><button class="cf-btn cf-btn--send" type="submit">回复</button></form>
 </div>'''
 
 
-def topic_qa(solved=True):
+def topic_qa(solved=True, title_tag="h1"):
     q = "<p>WP 多站点内容同步插件 Pro 在 WordPress 6.6 + PHP 8.3 下同步到子站时提示「REST 请求超时」，有人遇到过吗？</p><p>子站 3 个，商品约 2000 个。</p>"
     a1 = "<p>第一次全量同步 2000 个商品会超时。到「同步设置 › 批量大小」改成 50，再勾选「后台队列」，就不会卡在 REST 超时上。</p>"
     a2 = "<p>我这边也遇到过，改了批量大小后正常了。</p>"
@@ -1216,7 +1216,7 @@ def topic_qa(solved=True):
     pick = "" if solved else '<button class="cf-textbtn cf-textbtn--link" type="button">采纳为答案</button>'
     posts = (post("lin_dev", "提问者", "10-29 20:12", q) + post("文派示例店", "商家", "10-29 20:40", a1, accepted=solved, extra=pick)
              + post("zhou_wp", "", "10-29 21:05", a2))
-    return topic("qa", "多站点同步 2000 个商品时 REST 请求超时怎么办？", "文派示例店 › 问答", meta, posts, top)
+    return topic("qa", "多站点同步 2000 个商品时 REST 请求超时怎么办？", "文派示例店 › 问答", meta, posts, top, title_tag=title_tag)
 
 
 STOCK = {"instock": ("有货", "success"), "outofstock": ("缺货", "warning"), "onbackorder": ("可预订", "info")}
@@ -1284,7 +1284,7 @@ def parts3():
         cell("商品卡 · 读取失败（保留标题 + 打开链接 + 重试）", product_card("error")),
         cell("商品卡 · 已下架（404）→ 降级为普通链接", frame('<div class="cf-post__cooked cf-preview__pad">' + product_card("gone") + "</div>")),
         cell("cooked 占位：只用 data-mc-card / data-mc-product，JS 读 products/{id} 后在 cooked 之外插卡片", f'<pre class="cf-preview__code">{src}</pre>', wide=True),
-        cell("问答帖 · 未解决（无采纳块；提问者可「采纳为答案」）", frame(topic_qa(False)), wide=True),
+        cell("问答帖 · 未解决（无采纳块；提问者可「采纳为答案」）", frame(topic_qa(False, title_tag="h2")), wide=True),
     ])
 
 

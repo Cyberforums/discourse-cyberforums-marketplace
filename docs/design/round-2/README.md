@@ -10,7 +10,9 @@
 
 | 项 | 内容 |
 |---|---|
-| S8 标题层级 | 售后页 / 订单详情主区块小标题（售后进度、关联订单、怎么退款、商品 · 共 N 件）由 `h3` 改为 `h2`（位于页面 `h1` 下，不跳级）。侧栏 `.cf-side__title` 仍为 `h3`。 |
+| S8 标题层级 | 售后页 / 订单详情主区块小标题（售后进度、关联订单、怎么退款、商品 · 共 N 件）由 `h3` 改为 `h2`（位于页面 `h1` 下，不跳级）。商家三栏侧栏 `.cf-side__title` 仍为 `h3`（挂在 PM `h2` 下）。 |
+| S9 商家双 h1 | 商家三栏（含 `merchant-qr` / `inbox-unread`）PM 标题 `.cf-pm__title` 由 `h1` 改为 `h2`，每屏只留 sr-only 页面级 `h1`；桌面大纲：`h1` → inbox `h2` → PM `h2` → 侧栏 `h3`。 |
+| S10 parts 跳级 | `parts` 展示页买家侧栏 `side()` 区块标题 `h3`→`h2`；`parts3` 内嵌问答帖标题用 `title_tag=h2`（正帖屏 `post-qa` 等仍为 `h1`）。`parts`/`parts2`/`parts3` 各恰好 1 个 h1、无跳级。 |
 | landmark | `presales-states` 同屏 6 个留资表单用 `suffix_landmark_label` / `L()` 各自命名（「留下联系方式（待填写）」等），同屏名称不重复。selfcheck 第 9 条覆盖 named section/form。 |
 | N2 快捷回复 | `?screen=merchant-qr`：商家三栏输入区浮层（列表 / 插入 / 空态 / 管理）；变量仅 `{订单号}` `{商品名}`；替换失败保留原文 + warning token 提示；每店 ≤30。不做个人级。 |
 | N1 离线通知 | `?screen=offline-notice`：挂件入口角标（加载时 unread，不常驻轮询）；重开后「你离开后商家回复了 N 条」分隔；订单动态分隔（付款 / 完成等）；邮件模板静态预览（离线>2min、事件后 10min 未读才发、同会话 30min 合并）。 |
@@ -83,6 +85,7 @@ round-2 新增：`merchant-qr` `offline-notice` `inbox-unread`。
 - CSS：硬编码颜色 / px / 非 token 字号 / 结构选择器 / 渐变毛玻璃上浮 0；阴影只有 focus 环。
 - HTML：无内联样式；旧 `data-cf-` 0；30 个输入控件全有 label；5 处 honeypot 全 `aria-hidden`；无重复 id；19 屏均有 h1；28 个 nav/aside 全有 aria-label，同屏重名 0（含 named section/form）。
 - S8：售后进度 / 关联订单 / 怎么退款 / 商品标题均为 h2。
+- S9 / S10：商家 PM 标题改为 h2（每屏唯一 h1）；parts 买家侧栏与 parts3 内嵌帖标题不跳级。
 - 新 screen：`merchant-qr` `offline-notice` `inbox-unread` 存在；点击区实测三屏 HIT OK。
 - 对比度 AA 全过；最小字号 12px；cooked 白名单 0 违规；无在线状态文案；开发说明 0；插件 cf-tokens.css 与 tokens.css 字节一致。
 

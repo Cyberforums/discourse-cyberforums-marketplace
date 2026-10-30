@@ -346,3 +346,96 @@ axe 残余仅夹具 `link-in-text-block`×1（与既往本地一致，非 color-
 ### 方法补充
 
 - 仅追加本小节到 `docs/design-audit/round-2/FIXES.md`；夹具/截图未强制入库。feicode 通后由负责人代推本审计 tip。
+
+---
+
+## Spot-check · 登录态店铺 PM（S14）· tip `43a2ba5`（0.4.3）· 对照 `829987b`（0.4.2）· 2026-10-30 Asia/Shanghai
+
+审计：cf-audit（只读审计，不改业务代码、不写 hk、不部署）  
+**夹具推导，非真登录。** 版本标注：**插件 CSS/JS 取自 `43a2ba5`**（对照组取自 `829987b`，均 `git archive`）；**DOM 结构取自 VM 核心 `a4a98d5a`（2026.10.0）模板只读推导**；核心 CSS 与配色取自 VM 匿名 GET（`common_dfdb70e2`、`color_definitions` light-default / Dark#13 / WCAG Light / WCAG Dark / Dracula / Solarized Dark）。凡标「待复核」的条目可能受版本或夹具差异影响。
+
+### 方法
+
+- 插件 CSS：`cf-tokens.css` + 两份 SCSS，用 dart-sass 编译后，按 VM `frontend/asset-processor/postcss.js` 过一遍 `@csstools/postcss-light-dark-function` 和 `postcss-nesting`（与 Discourse 一致）。**管线校验：** 本地编译的 `829987b` 与 VM 编译的 `829987b`（`dfdb70e2`）跑同一套夹具，结果**完全一致**（badge/link/body/axe 全等）。
+- 插件 JS：两份 initializer 原样加载（只去掉 `apiInitializer` 的 import），真实执行 `decorateMcCooked` / `syncCommercePmFlag` / `renderAside` / `collectTimeline` / `mountPanel`；commerce-context 用夹具 JSON（商家视角：客户 / 当前订单 #10077 处理中 / 2 条历史订单）。
+- PM DOM：按 2026.10 `post.gjs` / `post/menu.gjs` / `menu/buttons/*` / `meta-data.gjs` / `small-action.gjs` / `a11y-heading.gjs` / `topic-map/index.gjs` 拼 6 楼（询商卡、small-action 邀请、文字回复、订单卡+事件行、system 付款/状态事件、买家回复带 reply-to-tab），帖子菜单按默认 `post_menu` / `post_menu_hidden_items`。
+- Dark#13 **不加** `data-theme`；只换 color_definitions。
+- 工具：puppeteer-core@23 + axe-core@4.10.2（wcag2a/aa/21a/21aa/22aa + best-practice）+ Mac Chrome。AA 抽样用前景/背景的合成色计算比值（徽章、链接、正文、侧栏、事件行）。
+- 截图：`screens/pm-loggedin-43a2ba5/`（主四套 `merchant-{desktop,mobile}-{light,dark13}.png`，另有买家桌面两套、1024 宽一张、`measure.json`）；对照 `screens/pm-loggedin-829987b/`（另附 `measure-vmcss.json`，即 VM 编译 CSS 的对照结果）。
+
+### tokens 生成物
+
+| 项 | 结果 |
+|---|---|
+| `43a2ba5:assets/stylesheets/common/cf-tokens.css` vs `cf/design-round2` `3a54b94:docs/design/round-2/tokens.css` | **字节一致**（`cmp` 无差异；md5 `deab868a…`） |
+
+### S14 三条核对
+
+| # | 要求 | `829987b` | `43a2ba5` | 判定 |
+|---|---|---|---|---|
+| 1 | shop_pm 只藏点赞按钮和点赞计数；楼层号/时间保留；复制链接、编辑、删除、举报、书签都在 | `show-more` 被藏，编辑/删除/举报/书签**都看不到**；赞计数 `like-count` 仍可见 | 赞按钮与 `like-count` **都藏了**（0 可见）；`copy-link`×5、`show-more`×5（编辑/删除/举报/书签收在里面）、回复×5、`post-date`×5 可见 | **通过**（夹具层面）。附带：皮肤仍藏 `.post-info.edits`（已编辑标记）和 `user-title`，不在设计定的三条里，请设计确认是否保留（P2） |
+| 2 | 侧栏标题改 h2，axe heading-order = 0 | h1→h3 · heading-order **1** | 标题树 `h1` → `h2` 侧栏×4 → `h2(sr)` 帖子… · heading-order **0**（13 个状态全为 0） | **通过** |
+| 3 | bridge 的 `light-dark` 改为引用分名 token，不手写 hex；暗色不错位；AA 不低于 `829987b` | 手写 hex ×17 | bridge 规则里**无 hex**（只有注释提到函数名）；全部是 `light-dark(var(--cf-color-*-light), var(--cf-color-*-dark))`；Dark#13 不加 data-theme 时 `color-scheme: dark`，卡底 `#222`，徽章走暗档 | **通过**（数字见下表，与 `829987b` 完全持平） |
+
+### AA（主四套，商家视角）
+
+| 场景 | color-scheme | 徽章 min | 链接（卡片/侧栏） | 正文类最低值 | axe |
+|---|---|---|---|---|---|
+| 桌面·亮 | light | **5.57**（处理中）/ 待付款 6.21 / 已完成 5.63 / 已取消 6.76 | `#2b58c4` **6.37** / 侧栏底 6.00 | **2.80 ✗**（见 S15） | color-contrast×24、landmark-unique×1、region×1、target-size×9、aria-hidden-focus×1；**heading-order 0** |
+| 桌面·Dark#13 | dark | **6.68** / 7.77 / 8.09 / 7.33 | `#93b0f5` **7.40** / 侧栏底 6.86 | 4.62 ✓ | link-in-text-block×1 + 同上核心项；**color-contrast 0、heading-order 0** |
+| 移动·亮 | light | 5.57 | 6.37 | 2.80 ✗ | color-contrast×21、button-name×1 + 同上核心项；heading-order 0 |
+| 移动·Dark#13 | dark | 6.68 | 7.40 | 4.62 ✓ | link-in-text-block×1、button-name×1 + 核心项；color-contrast 0、heading-order 0 |
+
+与 `829987b` 对比：徽章、链接、正文**各数值完全一致**；axe 只少了 heading-order。  
+用户自选配色（桌面·商家）：WCAG Dark 正文最低 4.77、AA 全过；Dracula 4.55 ✓；Solarized Dark 5.12 ✓；WCAG Light 有 2 处 4.48 ✗（事件行落在本人帖子的浅蓝底上）。徽章各配色都 ≥5.57（亮）/ ≥6.68（暗）。
+
+axe 余项归属：`landmark-unique`（每楼 `post-menu-area` 的 aria-label 相同）、`aria-hidden-focus`（small-action 的 `p[aria-hidden]` 里有链接）、`target-size`（核心侧边栏链接、日期链接）都是 Discourse 核心模板带来的；`region` 和移动 `button-name` 是夹具里的页头/底部按钮没写全，属**夹具误差**；`link-in-text-block` 是正文里 Discourse 默认不加下划线的链接。以上都**不是插件问题**，均待复核。
+
+### 新问题 · S15（P1，非本轮回归，自 `423df96` bridge 起就有）
+
+bridge 把 `--cf-color-text-tertiary` 绑到 Discourse `--primary-medium`。在 light-default 下它是 `#919191`：白底 **3.15**、侧栏浅底 **2.97**、本人帖浅蓝底 **2.80**，都**不到 4.5**。受影响的有：事件行 `.cf-event__text/__time`、侧栏时间线时间列、卡片 meta（店名、「10-30 19:12 下单」）、历史订单日期，共 15 处，axe color-contrast×24 大多来自这里。token 原值 `#6b655d`（白底约 5.9）。Dark#13 下没有这个问题（4.62）。  
+建议：tertiary 文字改为 `light-dark(var(--cf-color-text-tertiary-light), var(--cf-color-text-tertiary-dark))`，或至少改绑 `--primary-high`。以前几轮的抽样只覆盖徽章/链接/正文，**没有抽到 tertiary**，所以漏了，本轮补上。
+
+### 视觉差异清单（对应 cf-frontend 15 条，夹具复现结果）
+
+| 前端 # | 复现结果（`43a2ba5`） | 级别 | 需真登录 |
+|---|---|---|---|
+| 2/3/4 | 已由 S14 解决：`copy-link`、`show-more` 保留，赞和赞计数都已隐藏；阅读计数 `__read` 仍显示，核心色 `#bdbdbd`，对比度 1.88（核心问题，交设计决定藏不藏） | — / P2 | 是（hk 实际的 post_menu） |
+| 5 | `.topic-map__contents .map` / `.topic-meta-data .poster` / `button.widget-button.like` / `.share` 在 2026.10 DOM 里**匹配 0 个**，是死选择器；浏览量/赞/用户统计 `.topic-map__stats` **仍可见** | P1 | 是 |
+| 6 | `reply-to-tab`、`read-state`、桌面 timeline「1 / 6」都可见 | P1 | 是 |
+| 7 | small-action 16px、左对齐、带头像图标；`.cf-event` 12px、居中、灰色。两套系统行**并存**，截图里能看出来 | P1 | 是 |
+| 9 | 侧栏挂在 `#topic-title` 后、帖子之前，左对齐 18rem（290px），**不在右栏**；1024 宽时也**没有折叠控件**（无 aria-expanded）；**移动端**侧栏占 y153–903，首屏 844 全被侧栏占满，第一帖在 y919 | P1 | 是（桌面+移动） |
+| 10 | 已由 S14 解决 | — | 否 |
+| 11 | 自选配色见上；暗色系配色下徽章仍用固定暗档底（如 warning `#2b2214`），放在 Solarized `#002b36` / Dracula `#2d303e` 卡上色调不搭，但 AA 通过 | P2 | 是 |
+| 12 | 已由 S14 解决 | — | 否 |
+| 15 | 底部「其他消息」`.more-topics__container` 可见 | P2 | 是 |
+| 1/8/13/14 | 夹具没法复现（hotfix 组件双挂、长 PM cloak、访客哈希、composer） | 待复核 | 是 |
+
+### 设计已定、待前端实现后复核（负责人已同意）
+
+- ① shop_pm 只藏点赞和计数，保留 copy-link、编辑、删除、举报、书签：**`43a2ba5` 已实现，夹具抽查通过**；真登录待复核。
+- ② 侧栏标题统一用 h2：**`43a2ba5` 已实现，heading-order 0**。
+- ③ bridge 的 light-dark 改为引用 token：**`43a2ba5` 已实现，无 hex**；S15 tertiary 那一项还没跟上。
+
+### 对标打分（手机淘宝 IM / Intercom，及格 85）
+
+**78 / 100（不及格）。** 卡片本身（询商卡、订单卡、徽章、链接）克制、不花哨，AA 稳定，这部分能拿 90 分左右。拖分的是页面层面：侧栏压在帖子上方、移动首屏被侧栏占满、两套系统行并存、论坛统计和时间轴噪音还在、亮色 tertiary 文字 AA 不过。  
+「AI 味」：没有渐变、粗色条、大阴影。**轻度**问题有：侧栏里历史订单是带边框圆角的卡片，嵌在同样带边框圆角的侧栏里，形成「卡套卡」；侧栏小标题加了 letter-spacing 的「标签腔」。都是 P2。
+
+### 判定
+
+- **S14 抽查：通过**（三条全部落实；tokens 与 `3a54b94` 字节一致；AA 与 `829987b` 持平，heading-order 归零）。
+- **可否部署：可以**。相对现网 `829987b` 没有回归，只改善。部署仍由负责人决定。
+- 部署后需真登录复核：S14 ①（hk 实际 post_menu / hidden items）、#5 #6 #7 #9 #11 #15，以及 S15（亮色 tertiary AA，P1，建议下一批修）。
+
+### 必须真登录才能确认的项
+
+hk 实际的 `post_menu` / `post_menu_hidden_items`；hotfix 主题组件 id=45 是否双挂；长 PM 的 cloak 与皮肤开关是否稳定；commerce-context 真实返回（访客哈希、vendor_orders）；composer 与预览；本人帖浅蓝底是否真的存在（2026.10 的 current-user 样式）；用户自选配色的实际可选范围。
+
+### 偏离与写入记录（如实）
+
+- 本轮在收到改计划前，已对 **VM** 做过以下写入（未碰 hk/生产）：① 把 `829987b` 的 `plugin.rb` 和 `cf-discourse-color-bridge.scss` 同步到 `~/discourse-dev/plugins-src/…`（原 0.4.1 文件备份在 `~/discourse-dev/cfa-bak-20261030/`），清了 stylesheet 缓存，VM 现在编译出的是 `829987b`（`dfdb70e2`）；② 用 rails runner 建了夹具：用户 `cfa_buyer`、`cfa_merchant`（密码随机，仅 VM 内），群组 `shop-cfa-demo`，PM topic 8「【cfa 夹具】…」，打开了 VM 站点设置 `cyberforums_marketplace_pm_commerce_sidebar_enabled=true`；③ 在 `/src/tmp/` 下留了 `cfa-inspect.rb`、`cfa-fixture.rb`、`cfa-fixture.pw`。**之后没有再写 VM**；本节结论全部来自静态夹具，没有用到上述 VM 数据。是否回滚由负责人定。
+
+### 方法补充
+
+- 本次只追加本小节到 `FIXES.md`；截图逐个文件入库（主四套 × 两个 tip）。

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="mc-commerce-pm" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>S16 店铺 PM · 侧栏右栏 / 窄屏折叠（示例数据）</title>
+<script>
+  // ?theme=dark 暗色；?state=ok|none|error；?open=1 窄屏展开态
+  var q = new URLSearchParams(location.search);
+  if (q.get("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+</script>
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="base.css" />
+<link rel="stylesheet" href="s16-preview.css" />
+<link rel="stylesheet" href="s15-s18-shop-pm.css" />
+</head>
+<body class="cf-dpm">
+<header class="d-header"><span class="d-header__logo">Cyberforums</span><span class="d-header__sample">示例数据 · S16 预览</span></header>
+<main class="wrap" id="main-outlet">
+  <div id="topic-title"><h1 class="fancy-title">咨询：WP 多站点内容同步插件 Pro 授权问题</h1><p class="topic-category">私信 · 文派示例店</p></div>
+  <div class="container posts">
+    <aside class="cf-side" id="cyberforums-mc-commerce-aside" data-mc-part="side" data-mc-expanded="false" aria-label="客户与订单">
+      <div class="cf-side__bar">
+        <button class="cf-side__toggle" type="button" aria-expanded="false" aria-controls="cf-side-body">
+          <span class="cf-side__bar-label">客户与订单</span>
+          <span class="cf-side__bar-sum" data-mc-part="side-summary"></span>
+          <svg class="cf-side__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
+        <button class="cf-textbtn cf-textbtn--link cf-side__retry" type="button" hidden>重试</button>
+      </div>
+      <div class="cf-side__body" id="cf-side-body"></div>
+    </aside>
+    <div class="topic-navigation" aria-hidden="true"><div class="timeline-mock"><span>10月29日</span><span class="timeline-mock__pos">1 / 6</span><span>今天</span></div></div>
+    <div class="row"><section class="topic-area" aria-label="帖子">
+      <div class="posts-wrapper">
+        <div class="topic-post"><div class="topic-avatar"><span class="avatar" aria-hidden="true">买</span></div><div class="topic-body">
+          <div class="topic-meta-data"><span class="names"><span class="username">buyer_lin</span><span class="user-title">老会员</span></span><span class="post-infos"><span class="post-info post-date">10-29 21:30</span></span></div>
+          <div class="regular contents"><div class="cooked"><p>你好，想问下这个插件能不能用在 3 个站点上？</p></div>
+          <nav class="post-controls" aria-label="帖子 1 操作"><div class="actions"><button class="btn" type="button">复制链接</button><button class="btn" type="button" aria-label="更多">…</button><button class="btn" type="button">回复</button></div></nav></div>
+        </div></div>
+        <div class="small-action topic-post"><div class="topic-avatar"><span class="avatar" aria-hidden="true">+</span></div><div class="small-action-desc"><div class="small-action-contents"><span class="avatar" aria-hidden="true">店</span><p>shop_wenpai 邀请了 <a href="#u">merchant_li</a> · 10-29 21:31</p></div></div></div>
+        <div class="topic-post"><div class="topic-avatar"><span class="avatar" aria-hidden="true">店</span></div><div class="topic-body">
+          <div class="topic-meta-data"><span class="names"><span class="username">merchant_li</span><span class="post-badge">商家</span><span class="user-title">版主</span></span><span class="post-infos"><span class="post-info edits">已编辑</span><span class="post-info post-date">10-29 21:38</span></span></div>
+          <div class="regular contents"><div class="cooked">
+            <p>可以的，3 站授权已给你开好订单：</p>
+            <div class="cf-card cf-order-card" data-mc-card="order" data-mc-order="10077" data-mc-status="processing">
+              <div class="cf-card__head" data-mc-part="head"><span class="cf-card__label" data-mc-part="label">订单</span><span class="cf-order-card__no" data-mc-part="order-no">#10077</span><time class="cf-card__meta" data-mc-part="created">10-29 21:38 下单</time></div>
+              <div class="cf-card__body" data-mc-part="body"><div class="cf-order-card__main">
+                <span class="cf-thumb cf-thumb--sm" data-mc-part="thumb" role="img" aria-label="商品图（示例占位）"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l8 4.4v9.6l-8 4.4-8-4.4V7.2z"/><path d="M4 7.2l8 4.4 8-4.4M12 11.6v9.6"/></svg></span>
+                <div class="cf-order-card__info"><p class="cf-order-card__title" data-mc-part="first-item">WP 多站点内容同步插件 Pro · 3 站</p></div>
+                <div class="cf-order-card__state"><span class="cf-status" data-mc-part="status" data-mc-status="processing" data-mc-tone="info"><span class="cf-status__dot" aria-hidden="true"></span><span class="cf-status__label">处理中</span></span><span class="cf-order-card__amount" data-mc-part="amount"><span class="cf-order-card__amount-k">实付</span>¥399.00</span></div>
+              </div></div>
+              <div class="cf-card__actions" data-mc-part="actions"><a class="cf-link" data-mc-part="action" data-mc-action="view" href="#woo-view">查看订单</a></div>
+            </div>
+          </div>
+          <nav class="post-controls" aria-label="帖子 3 操作"><div class="actions"><button class="btn" type="button">复制链接</button><button class="btn" type="button" aria-label="更多">…</button><button class="btn" type="button">回复</button></div></nav></div>
+        </div></div>
+        <div class="topic-post"><div class="topic-avatar"><span class="avatar" aria-hidden="true">系</span></div><div class="topic-body">
+          <div class="regular contents"><div class="cooked"><p class="cf-event" data-mc-event="order_paid" data-mc-order="10077" data-mc-status="processing" role="status"><span class="cf-event__text">订单 #10077 已付款</span><span class="cf-event__sep" aria-hidden="true">·</span><time class="cf-event__time">10-29 21:42</time></p></div></div>
+        </div></div>
+        <div class="topic-post current-user-post"><div class="topic-avatar"><span class="avatar" aria-hidden="true">店</span></div><div class="topic-body">
+          <div class="topic-meta-data"><span class="names"><span class="username">merchant_li</span><span class="post-badge">商家</span></span><span class="post-infos"><span class="post-info post-date">今天 09:26</span></span></div>
+          <div class="regular contents"><div class="cooked"><p>授权码已重新发送，也同步放到「我的账户 › 下载」。</p><p class="cf-event" data-mc-event="status_changed" data-mc-order="10077" data-mc-status="processing" role="status"><span class="cf-event__text">订单 #10077 状态更新为「处理中」</span><span class="cf-event__sep" aria-hidden="true">·</span><time class="cf-event__time">09:27</time></p></div>
+          <nav class="post-controls" aria-label="帖子 5 操作"><div class="actions"><button class="btn" type="button">复制链接</button><button class="btn" type="button" aria-label="更多">…</button><button class="btn" type="button">回复</button></div></nav></div>
+        </div></div>
+      </div>
+    </section></div>
+  </div>
+  <span class="topic-progress" aria-hidden="true">1 / 6</span>
+</main>
+<script>
+(function () {
+  var state = q.get("state") || "ok";
+  var aside = document.getElementById("cyberforums-mc-commerce-aside");
+  var body = document.getElementById("cf-side-body");
+  var sum = aside.querySelector(".cf-side__bar-sum");
+  var toggle = aside.querySelector(".cf-side__toggle");
+  var retry = aside.querySelector(".cf-side__retry");
+  function sec(part, title, inner) { return '<section class="cf-side__section" data-mc-part="' + part + '"><h2 class="cf-side__title">' + title + "</h2>" + inner + "</section>"; }
+  function row(k, v) { return '<div class="cf-side__row"><dt class="cf-side__k">' + k + '</dt><dd class="cf-side__v">' + v + "</dd></div>"; }
+  var buyer = sec("side-buyer", "客户", '<dl class="cf-side__facts">' + row("昵称", "buyer_lin") + row("邮箱", "l***@example.com") + "</dl>");
+  if (state === "error") {
+    aside.setAttribute("data-mc-state", "error");
+    sum.classList.add("cf-side__bar-sum--error");
+    aside.setAttribute("aria-label", "订单信息");
+    aside.querySelector(".cf-side__bar-label").textContent = "订单信息";
+    sum.setAttribute("role", "status");
+    sum.textContent = "读取失败";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("disabled", "");
+    retry.hidden = false;
+    body.innerHTML = sec("side-current", "当前订单", '<p class="cf-side__empty cf-side__empty--error">读取 Woo 订单失败。</p><button class="cf-textbtn cf-textbtn--link" type="button">重试</button>');
+  } else if (state === "none") {
+    aside.setAttribute("data-mc-state", "none");
+    sum.textContent = "还没有关联订单";
+    body.innerHTML = buyer + sec("side-current", "当前订单", '<p class="cf-side__empty">这次咨询还没有关联订单。</p>');
+  } else {
+    sum.innerHTML = '#10077<span class="cf-status" data-mc-tone="info"><span class="cf-status__label">处理中</span></span>¥399.00';
+    body.innerHTML = buyer +
+      sec("side-current", "当前订单", '<dl class="cf-side__facts">' + row("订单", '<span class="cf-side__mono">#10077</span>') + row("状态", '<span class="cf-status" data-mc-tone="info"><span class="cf-status__label">处理中</span></span>') + row("实付", '<span class="cf-side__mono">¥399.00</span>') + '</dl><a class="cf-link" href="#woo-view">在 Woo 查看订单</a>') +
+      sec("side-timeline", "事件", '<table class="cf-side__timeline"><thead><tr><th scope="col">时间</th><th scope="col">事件</th><th scope="col">订单状态</th></tr></thead><tbody>' +
+        '<tr data-mc-event="inquire"><td class="cf-side__time">10-29 21:30</td><td>发起咨询</td><td><span class="cf-side__na">—</span></td></tr>' +
+        '<tr data-mc-event="order_card"><td class="cf-side__time">10-29 21:38</td><td>发订单卡</td><td><span class="cf-side__na">—</span></td></tr>' +
+        '<tr data-mc-event="order_paid"><td class="cf-side__time">10-29 21:42</td><td>已付款</td><td><span class="cf-status" data-mc-tone="info"><span class="cf-status__label">处理中</span></span></td></tr></tbody></table>');
+  }
+  function set(open) {
+    if (state === "error") return;
+    aside.setAttribute("data-mc-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  set(q.get("open") === "1");
+  toggle.addEventListener("click", function () { set(toggle.getAttribute("aria-expanded") !== "true"); });
+})();
+</script>
+</body>
+</html>

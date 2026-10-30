@@ -1,0 +1,227 @@
+/*
+ * S15–S18 + P2 规范参考实现（cf-design round-2，给 cf-frontend 搬进插件 SCSS）。
+ * 依据：docs/design/round-2/spec-s15-s18.md；Discourse 类名按 v2026.10.0 源码核对。
+ * 规则：只引用 tokens.css 里的 --cf-*；无渐变、无粗色条、无阴影（focus 环除外）；不用结构选择器。
+ * 断点不能用 CSS 变量：68rem = 商务侧栏右栏阈值；57.8125rem = Discourse 核心 925 宽时间轴阈值（媒体查询里 rem 按浏览器默认字号算）。
+ * 作用域：html.mc-commerce-pm（插件 JS 设）。侧栏布局另加 html:has(#cyberforums-mc-commerce-aside) 兜底。
+ */
+
+/* ---------- S15 三级灰字（放进 cf-discourse-color-bridge.scss 的 :root，替换原 var(--primary-medium) 那一行） ---------- */
+:root {
+  --cf-color-text-tertiary: light-dark(var(--cf-color-text-tertiary-light), var(--cf-color-text-tertiary-dark));
+}
+
+/* ---------- S16 侧栏：≥68rem 右栏；<68rem 折叠成正文上方摘要条（默认收起） ---------- */
+.cf-side {
+  grid-area: side;
+  width: auto;
+  min-width: 0;
+  align-self: start;
+  margin: 0 0 var(--cf-space-6);
+}
+
+.cf-side__bar {
+  display: none;
+}
+
+.cf-side__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-4);
+  flex: 1;
+  min-width: 0;
+  min-height: var(--cf-hit-touch);
+  padding: 0 var(--cf-space-5);
+  font: inherit;
+  font-size: var(--cf-font-size-body-sm);
+  color: var(--cf-color-text-primary);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.cf-side__bar-label {
+  font-weight: var(--cf-font-weight-semibold);
+  white-space: nowrap;
+}
+
+.cf-side__bar-sum {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--cf-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-side__bar-sum--error {
+  color: var(--cf-color-danger-fg);
+}
+
+.cf-side__chev {
+  flex: none;
+  width: var(--cf-size-icon);
+  height: var(--cf-size-icon);
+  margin-left: auto;
+  color: var(--cf-color-text-secondary);
+  transition: transform var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
+}
+
+.cf-side__toggle[aria-expanded="true"] .cf-side__chev {
+  transform: rotate(180deg);
+}
+
+.cf-side__retry {
+  flex: none;
+  padding: 0 var(--cf-space-5);
+}
+
+/* 读取失败态：条上不显示展开箭头（没有可展开内容）；重试只在读取失败态出现 */
+.cf-side[data-mc-state="error"] .cf-side__chev {
+  display: none;
+}
+
+.cf-side:not([data-mc-state="error"]) .cf-side__retry {
+  display: none;
+}
+
+.cf-side__toggle:focus-visible,
+.cf-side__retry:focus-visible {
+  outline: none;
+  box-shadow: var(--cf-shadow-focus);
+}
+
+/* ≥68rem：右栏，侧栏在上，核心时间轴（含楼层位置）在侧栏下方继续 sticky */
+@media (width >= 68rem) {
+  html.mc-commerce-pm .container.posts,
+  html:has(#cyberforums-mc-commerce-aside) .container.posts {
+    grid-template-areas: "posts side" "posts timeline";
+    grid-template-columns: minmax(0, 1fr) var(--cf-size-commerce-side);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--cf-space-6);
+  }
+
+  html.mc-commerce-pm .topic-navigation,
+  html:has(#cyberforums-mc-commerce-aside) .topic-navigation {
+    margin-left: 0;
+  }
+}
+
+/* 57.8125rem–68rem：摘要条横跨正文列上方，时间轴照旧在右 */
+@media (57.8125rem <= width < 68rem) {
+  html.mc-commerce-pm .container.posts,
+  html:has(#cyberforums-mc-commerce-aside) .container.posts {
+    grid-template-areas: "side timeline" "posts timeline";
+    grid-template-rows: auto 1fr;
+  }
+}
+
+/* <57.8125rem（含手机）：摘要条在正文上方一行，正文紧随其后 */
+@media (width < 57.8125rem) {
+  html.mc-commerce-pm .container.posts,
+  html:has(#cyberforums-mc-commerce-aside) .container.posts {
+    grid-template-areas: "side" "posts";
+  }
+}
+
+@media (width < 68rem) {
+  .cf-side {
+    margin: 0 0 var(--cf-space-5);
+  }
+
+  .cf-side__bar {
+    display: flex;
+    align-items: center;
+  }
+
+  .cf-side[data-mc-expanded="true"] .cf-side__bar {
+    border-bottom: var(--cf-border-width-hairline) solid var(--cf-color-border-default);
+  }
+
+  .cf-side[data-mc-expanded="false"] .cf-side__body {
+    display: none;
+  }
+
+  /* 读取失败：条上已有文字和重试，正文区不再展开 */
+  .cf-side[data-mc-state="error"] .cf-side__body {
+    display: none;
+  }
+}
+
+/* ---------- S17 统计与楼层噪音：只藏下列元素；楼层号 / 时间轴 / 复制链接 / 编辑 / 删除 / 举报 / 书签 / 回复保留 ---------- */
+html.mc-commerce-pm {
+  .topic-map__contents,
+  .post-action-menu__double-button,
+  .post-action-menu__like,
+  .post-action-menu__like-count,
+  .double-button:has(.post-action-menu__read),
+  .who-read,
+  .post-infos .read-state,
+  .topic-meta-data .reply-to-tab,
+  .discourse-reactions-actions {
+    display: none !important;
+  }
+}
+
+/* ---------- P2：「已编辑」保留；用户头衔藏掉 ---------- */
+html.mc-commerce-pm {
+  .names .user-title {
+    display: none !important;
+  }
+}
+
+/* ---------- S18 系统行合一：核心 small-action 套插件事件行（.cf-event）样式，只改字号 / 色 / 间距 / 图标，不动 DOM ---------- */
+html.mc-commerce-pm .small-action {
+  margin: 0 0 var(--cf-space-4);
+  border: 0;
+  background: transparent;
+}
+
+html.mc-commerce-pm .small-action .topic-avatar,
+html.mc-commerce-pm .small-action-contents .avatar {
+  display: none;
+}
+
+html.mc-commerce-pm .small-action-desc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  width: auto;
+  margin: 0;
+  padding: var(--cf-space-3) 0;
+  border: 0;
+  background: transparent;
+}
+
+html.mc-commerce-pm .small-action-contents {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--cf-space-2);
+  text-align: center;
+  font-family: var(--cf-font-family-ui);
+  font-size: var(--cf-font-size-caption);
+  line-height: var(--cf-line-height-snug);
+  color: var(--cf-color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+html.mc-commerce-pm .small-action-contents p {
+  margin: 0;
+}
+
+html.mc-commerce-pm .small-action-contents a {
+  color: var(--cf-color-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+html.mc-commerce-pm .small-action-custom-message {
+  font-size: var(--cf-font-size-body-sm);
+  color: var(--cf-color-text-secondary);
+}

@@ -2,8 +2,8 @@
 # round-2 自检：组件 CSS 不得出现硬编码颜色 / px / 非 token 字号 / 结构选择器 / 渐变 / 毛玻璃 / 上浮；
 # HTML 无内联样式、无旧钩子前缀；表单 label、honeypot、钩子取值、id 唯一、每屏 h1、nav/aside 标签；token AA 对比度、暗色卡面 ≥1.25、最小字号；点击区实测。
 cd "$(dirname "$0")"
-CSS="base.css direction-A.css preview.css"
-HTML="direction-A.html index.html"
+CSS="base.css direction-A.css preview.css s15-s18-shop-pm.css s16-preview.css"
+HTML="direction-A.html index.html s16-shop-pm.html"
 fail=0
 echo "== 1 硬编码颜色 (#hex / rgb / hsl)"; grep -nE '#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(' $CSS && fail=1
 echo "== 2 px 字面量"; grep -nE '[0-9.]+px' $CSS && fail=1

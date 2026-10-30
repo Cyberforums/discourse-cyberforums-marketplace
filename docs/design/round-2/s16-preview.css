@@ -1,0 +1,60 @@
+/* S16 预览外壳：模拟 Discourse 2026.10 店铺 PM 页（核心布局 + 插件侧栏现状），不进插件。只用 var(--cf-*)。 */
+* { box-sizing: border-box; }
+html { background: var(--cf-color-bg-surface); }
+body.cf-dpm {
+  margin: 0; font-family: var(--cf-font-family-ui); font-size: var(--cf-font-size-body);
+  line-height: var(--cf-line-height-normal); color: var(--cf-color-text-primary); background: var(--cf-color-bg-surface);
+}
+.d-header { display: flex; align-items: center; gap: var(--cf-space-5); min-height: var(--cf-hit-touch); padding: var(--cf-space-4) var(--cf-space-6); border-bottom: var(--cf-border-width-hairline) solid var(--cf-color-border-default); }
+.d-header__logo { font-weight: var(--cf-font-weight-semibold); font-size: var(--cf-font-size-title-sm); }
+.d-header__sample { margin-left: auto; font-size: var(--cf-font-size-caption); color: var(--cf-color-text-secondary); border: var(--cf-border-width-hairline) dashed var(--cf-color-border-input); border-radius: var(--cf-radius-sm); padding: var(--cf-space-1) var(--cf-space-3); }
+.wrap { max-width: 69.375rem; margin: 0 auto; padding: 0 var(--cf-space-4); }
+#topic-title { padding: var(--cf-space-7) 0 var(--cf-space-5); }
+.fancy-title { margin: 0; font-size: var(--cf-font-size-title-lg); font-weight: var(--cf-font-weight-semibold); line-height: var(--cf-line-height-tight); }
+.topic-category { margin-top: var(--cf-space-2); font-size: var(--cf-font-size-caption); color: var(--cf-color-text-secondary); }
+
+/* 核心：.container.posts 网格（common/base/topic.scss 摘要） */
+.container.posts { display: grid; grid-template-areas: "posts timeline"; grid-template-columns: auto auto; }
+.container.posts .row { grid-area: posts; min-width: 0; }
+.topic-navigation { grid-area: timeline; align-self: start; position: sticky; top: var(--cf-space-6); margin-left: var(--cf-space-6); }
+.topic-progress { display: none; }
+@media (width < 57.8125rem) {
+  .container.posts { grid-template-areas: "posts"; grid-template-columns: auto; }
+  .topic-navigation { display: none; }
+  .topic-progress { display: inline-flex; position: fixed; right: var(--cf-space-5); bottom: var(--cf-space-5); padding: var(--cf-space-2) var(--cf-space-5); font-size: var(--cf-font-size-body-sm); font-variant-numeric: tabular-nums; background: var(--cf-color-bg-surface); border: var(--cf-border-width-hairline) solid var(--cf-color-border-strong); border-radius: var(--cf-radius-md); }
+}
+.timeline-mock { display: grid; gap: var(--cf-space-3); width: 9rem; padding-left: var(--cf-space-5); border-left: var(--cf-border-width-thick) solid var(--cf-color-border-default); font-size: var(--cf-font-size-caption); color: var(--cf-color-text-secondary); }
+.timeline-mock__pos { font-size: var(--cf-font-size-body-sm); color: var(--cf-color-text-primary); font-variant-numeric: tabular-nums; }
+
+/* 核心帖子（简化） */
+.topic-post { display: flex; gap: var(--cf-space-5); padding: var(--cf-space-5) 0; border-top: var(--cf-border-width-hairline) solid var(--cf-color-border-default); }
+.topic-avatar { flex: none; }
+.topic-avatar .avatar { display: inline-flex; align-items: center; justify-content: center; width: var(--cf-size-thumb-sm); height: var(--cf-size-thumb-sm); border-radius: var(--cf-radius-pill); background: var(--cf-color-bg-muted); color: var(--cf-color-text-secondary); font-size: var(--cf-font-size-body-sm); }
+.topic-body { flex: 1; min-width: 0; max-width: 43.125rem; }
+.topic-meta-data { display: flex; align-items: baseline; gap: var(--cf-space-4); font-size: var(--cf-font-size-body-sm); }
+.names { display: flex; gap: var(--cf-space-3); align-items: baseline; }
+.names .username { font-weight: var(--cf-font-weight-semibold); }
+.names .user-title { color: var(--cf-color-text-secondary); }
+.post-infos { display: flex; gap: var(--cf-space-4); margin-left: auto; color: var(--cf-color-text-secondary); font-variant-numeric: tabular-nums; }
+.regular.contents { margin-top: var(--cf-space-3); }
+.current-user-post .regular.contents { padding: var(--cf-space-4) var(--cf-space-5); background: var(--cf-color-bg-selected); border-radius: var(--cf-radius-md); }
+.cooked { display: grid; gap: var(--cf-space-4); }
+.cooked p { margin: 0; }
+.post-controls .actions { display: flex; justify-content: flex-end; gap: var(--cf-space-2); margin-top: var(--cf-space-3); }
+.post-controls .actions .btn { min-height: var(--cf-hit-min); padding: 0 var(--cf-space-4); font: inherit; font-size: var(--cf-font-size-body-sm); color: var(--cf-color-text-secondary); background: transparent; border: 0; border-radius: var(--cf-radius-sm); }
+.small-action { display: flex; gap: var(--cf-space-5); }
+.post-badge { font-size: var(--cf-font-size-caption); color: var(--cf-color-text-secondary); border: var(--cf-border-width-hairline) solid var(--cf-color-border-default); border-radius: var(--cf-radius-xs); padding: 0 var(--cf-space-2); }
+
+/* 插件侧栏现状盒子（cyberforums-commerce-pm-sidebar.scss .cf-side） */
+.cf-side { background: var(--cf-color-bg-subtle); border: var(--cf-border-width-hairline) solid var(--cf-color-border-default); border-radius: var(--cf-radius-lg); }
+.cf-side__section { border-bottom: var(--cf-border-width-hairline) solid var(--cf-color-border-default); }
+.cf-side .cf-status { padding: 0 var(--cf-space-3); border-radius: var(--cf-radius-xs); background: var(--cf-color-neutral-bg); color: var(--cf-color-neutral-fg); }
+.cf-side .cf-status[data-mc-tone="info"] { background: var(--cf-color-info-bg); color: var(--cf-color-info-fg); }
+.cf-side .cf-status__dot { display: none; }
+.cf-side .cf-textbtn { min-height: var(--cf-hit-min); font: inherit; font-size: var(--cf-font-size-body-sm); padding: 0; border: 0; background: transparent; color: var(--cf-color-text-link); cursor: pointer; justify-self: start; }
+.cf-side .cf-link { color: var(--cf-color-text-link); font-size: var(--cf-font-size-body-sm); text-decoration: none; }
+@media (width < 57.8125rem) {
+  .topic-post { gap: var(--cf-space-4); }
+  .topic-avatar .avatar { width: var(--cf-size-avatar); height: var(--cf-size-avatar); }
+  .post-infos { gap: var(--cf-space-3); }
+}

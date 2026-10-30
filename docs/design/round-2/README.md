@@ -417,3 +417,17 @@ round-2 新增：`merchant-qr` `offline-notice` `inbox-unread`。
    - 不得在 bridge 内临时定义 `-light` / `-dark`；缺的颜色在 `tokens.json` 补后重跑 build。
 
 > 注：以上待用户过目后交 FE；与 VM 0.4.1 的差异由 cf-audit 标「待复核」。
+
+## S15–S18 + P2（2026-10-30，审计 FIXES `0c3b5be`，负责人已定 P2）
+
+规范全文：[`spec-s15-s18.md`](spec-s15-s18.md)；参考实现 [`s15-s18-shop-pm.css`](s15-s18-shop-pm.css)（只引用 token，cf-frontend 照搬）；预览 [`s16-shop-pm.html`](s16-shop-pm.html)（`?state=ok|none|error`、`?theme=dark`、`?open=1`）。tokens 本轮不改。
+
+| 项 | 结论 |
+|---|---|
+| S15 三级灰字 | bridge 里 `--cf-color-text-tertiary` 由 `var(--primary-medium)` 改为 `light-dark(var(--cf-color-text-tertiary-light), var(--cf-color-text-tertiary-dark))`；8 条规则 / 15 处实例一起生效。亮色实际背景上最低 4.75（原 2.60–3.15），暗色最低 4.52。 |
+| S16 侧栏 | ≥68rem 右栏（20rem，侧栏在上、核心时间轴在下）；<68rem 折叠成正文上方一条摘要条，默认收起，`aria-expanded`；节标题仍 h2。空态 / 读取失败态两种形态都给了；VM 无上游，复现以失败 / 空态为准。 |
+| S17 噪音 | 藏 `.topic-map__contents`、点赞与计数（新类名）、阅读计数、未读点、`reply-to-tab`；楼层号、时间轴、复制链接 / 更多 / 书签 / 回复不藏。删误伤的 `.new-user` 与死选择器。按 `v2026.10.0` 源码核对，未在 VM 实测。 |
+| S18 系统行 | 保留插件事件行 `.cf-event`；核心 small-action 在 shop_pm 套同一字号 / 色 / 间距，隐藏图标与头像，不改 DOM。 |
+| P2 | 「已编辑」保留（删两条隐藏选择器）；用户头衔藏（`.names .user-title`）。 |
+
+截图：`screenshots/S16-{desktop,narrow1024,mobile}-*.png`（亮 / 暗，含 open / empty / error）。

@@ -125,3 +125,46 @@
 
 S12（Discourse 默认亮/暗状态色 AA + 白名单保留）在 tip `8f9bd00` 上：**亮全过；暗在补上 `data-theme` 桥后全过**；**未桥接时暗色观感错误（S13）**，需 cf-frontend 补挂点后再 spot-check。
 
+---
+
+## Spot-check · `6e1733f`（S9/S10 双 h1 / parts 跳级）· 2026-10-30 Asia/Shanghai
+
+审计：cf-audit（只读）· 对象：`docs/design/round-2/` @ **`6e1733f`**（`cf/design-round2`，worktree `~/Projects/cf-design-round2-wt`）  
+背景：feicode SSH:2222 拒连 / HTTPS 502，远端未推上；负责人改口 **直接看本地 tip**，不必等 origin。
+
+### 确认
+
+| 项 | 结果 |
+|---|---|
+| `git rev-parse HEAD` | `6e1733f242cd96a9ff4a2c49321e386f25e8f681`（`design: S9/S10 清商家双 h1 与 parts 标题跳级`） |
+| 分支 | `cf/design-round2` · ahead origin 1（推送仍阻） |
+| 方法 | `git archive` → `~/.cf-audit-bundle.tgz` → CopyToBox → `/workspace/cf-audit-tmp/a2` 只读跑 |
+
+### selfcheck
+
+round-2 `selfcheck.sh`：**全过**（含 S8 / 新 screen / tokens 字节一致）。点击区第 11 条在 box 无 Mac Chrome 路径，跳过实测（与既往一致）。
+
+### axe · heading-order（本轮重点）
+
+- 工具：puppeteer-core@23 + axe-core@4.10.2 + `/usr/bin/google-chrome`
+- 19 屏 × mobile/desktop × light/dark = **76** 状态
+- 汇总：**violations 空表**；`heading-order` **0**；serious/critical **0**
+- 相对 `79a7f6b` 遗留的 moderate heading-order ×14：**已清零**
+
+激活屏可见标题树（sr-only 屏名仍为唯一 h1）：
+
+| 屏 | 树（要点） | 判定 |
+|---|---|---|
+| merchant-* / merchant-qr / inbox-unread | `h1[sr]` → inbox `h2` → PM 标题 **`h2`** → 侧栏 `h3`… | **S9 已关**（不再双 h1） |
+| parts / parts2 / parts3 | `h1[sr]` → 区块 **`h2`**（parts2 侧栏再 `h3`） | **S10 已关**（不再 h1→h3） |
+| aftersale-page | `h1` → `h2`×3（售后进度 / 关联订单 / 怎么退款） | S8 仍稳 |
+
+### 残余
+
+- axe moderate / serious / critical：**无**（本 tip 静态预览）
+- 未关项仍有效：S11 hover 已在 fe `8f9bd00` 关；**S13** 暗色 `data-theme` 挂点仍待前端（见上一节 VM 实测）
+- 本 tip 远端未推：服务恢复后由负责人代推 `6e1733f`；审计结论以本地 tip 为准
+
+### 方法补充
+
+- 未改业务稿；仅追加本小节到 `docs/design-audit/round-2/FIXES.md`（分支 `cf/audit-round2`）。

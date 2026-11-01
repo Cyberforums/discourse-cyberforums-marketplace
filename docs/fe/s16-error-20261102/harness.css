@@ -1,0 +1,1116 @@
+@charset "UTF-8";
+/*
+ * Cyberforums 商务界面 · 方向 A（货架 IM）—— 帖子正文卡片 + PM commerce 侧栏。
+ * 依据 cf-design round-1 定稿（a2592d5）：docs/design/round-1/{README.md, base.css, direction-A.css}。
+ * 规则：颜色 / 字号 / 间距 / 圆角只引用 common/cf-tokens.css 里的 var(--cf-*)；
+ *       只选 class 或 data-mc-*，不用序号伪类等结构选择器；无渐变、无色条、无阴影（focus 环除外）。
+ * 方向 A 已拍板，所以 direction-A.css 里 [data-direction="A"] 的覆盖直接并进来，不再挂 data-direction。
+ * 作用域：.cooked / .d-editor-preview（帖子正文与预览）和 .cf-side（侧栏），
+ *         多一层作用域是为了压过 Discourse 的 .cooked p / .cooked a 默认样式。
+ */
+.cooked .cf-card,
+.cooked .cf-event,
+.d-editor-preview .cf-card,
+.d-editor-preview .cf-event,
+.cf-side .cf-card,
+.cf-side .cf-event {
+  font-family: var(--cf-font-family-ui);
+  color: var(--cf-color-text-primary);
+}
+.cooked .cf-card p,
+.cooked .cf-event,
+.cooked .cf-side__title,
+.cooked .cf-side__facts,
+.cooked .cf-side__v,
+.cooked .cf-side__empty,
+.cooked .cf-order-list,
+.cooked .cf-order-list p,
+.d-editor-preview .cf-card p,
+.d-editor-preview .cf-event,
+.d-editor-preview .cf-side__title,
+.d-editor-preview .cf-side__facts,
+.d-editor-preview .cf-side__v,
+.d-editor-preview .cf-side__empty,
+.d-editor-preview .cf-order-list,
+.d-editor-preview .cf-order-list p,
+.cf-side .cf-card p,
+.cf-side .cf-event,
+.cf-side .cf-side__title,
+.cf-side .cf-side__facts,
+.cf-side .cf-side__v,
+.cf-side .cf-side__empty,
+.cf-side .cf-order-list,
+.cf-side .cf-order-list p {
+  margin: 0;
+}
+.cooked,
+.d-editor-preview,
+.cf-side {
+  /* ---------- 链接 / 按钮（全站无实心蓝按钮） ---------- */
+}
+.cooked .cf-link,
+.d-editor-preview .cf-link,
+.cf-side .cf-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cf-hit-min);
+  color: var(--cf-color-text-link);
+  text-decoration: none;
+  font-size: var(--cf-font-size-body-sm);
+}
+.cooked .cf-link:hover,
+.d-editor-preview .cf-link:hover,
+.cf-side .cf-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.cooked .cf-textbtn,
+.d-editor-preview .cf-textbtn,
+.cf-side .cf-textbtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cf-hit-min);
+  font: inherit;
+  font-size: var(--cf-font-size-body-sm);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cf-color-text-secondary);
+  cursor: pointer;
+  text-decoration: none;
+}
+.cooked .cf-textbtn--link,
+.d-editor-preview .cf-textbtn--link,
+.cf-side .cf-textbtn--link {
+  color: var(--cf-color-text-link);
+}
+.cooked .cf-textbtn:hover,
+.d-editor-preview .cf-textbtn:hover,
+.cf-side .cf-textbtn:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.cooked .cf-btn,
+.d-editor-preview .cf-btn,
+.cf-side .cf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: var(--cf-size-control-h-sm);
+  min-height: var(--cf-hit-min);
+  padding: 0 var(--cf-space-5);
+  font: inherit;
+  font-size: var(--cf-font-size-body-sm);
+  font-weight: var(--cf-font-weight-medium);
+  border-radius: var(--cf-radius-sm);
+  border: var(--cf-border-width-hairline) solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
+}
+.cooked .cf-btn--outline,
+.d-editor-preview .cf-btn--outline,
+.cf-side .cf-btn--outline {
+  background: transparent;
+  color: var(--cf-color-text-primary);
+  border-color: var(--cf-color-border-input);
+}
+.cooked .cf-btn--outline:hover,
+.d-editor-preview .cf-btn--outline:hover,
+.cf-side .cf-btn--outline:hover {
+  background: var(--cf-color-bg-hover);
+}
+.cooked .cf-btn:focus-visible,
+.cooked .cf-link:focus-visible,
+.cooked .cf-textbtn:focus-visible,
+.d-editor-preview .cf-btn:focus-visible,
+.d-editor-preview .cf-link:focus-visible,
+.d-editor-preview .cf-textbtn:focus-visible,
+.cf-side .cf-btn:focus-visible,
+.cf-side .cf-link:focus-visible,
+.cf-side .cf-textbtn:focus-visible {
+  outline: none;
+  box-shadow: var(--cf-shadow-focus);
+}
+.cooked,
+.d-editor-preview,
+.cf-side {
+  /* ---------- 状态：方向 A 浅底深字小标签（五档） ---------- */
+}
+.cooked .cf-status,
+.d-editor-preview .cf-status,
+.cf-side .cf-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-2);
+  padding: 0 var(--cf-space-3);
+  border-radius: var(--cf-radius-xs);
+  font-size: var(--cf-font-size-caption);
+  line-height: var(--cf-line-height-snug);
+  white-space: nowrap;
+  background: var(--cf-color-neutral-bg);
+  color: var(--cf-color-neutral-fg);
+}
+.cooked .cf-status__dot,
+.d-editor-preview .cf-status__dot,
+.cf-side .cf-status__dot {
+  display: none;
+}
+.cooked .cf-status[data-mc-tone=info],
+.d-editor-preview .cf-status[data-mc-tone=info],
+.cf-side .cf-status[data-mc-tone=info] {
+  background: var(--cf-color-info-bg);
+  color: var(--cf-color-info-fg);
+}
+.cooked .cf-status[data-mc-tone=success],
+.d-editor-preview .cf-status[data-mc-tone=success],
+.cf-side .cf-status[data-mc-tone=success] {
+  background: var(--cf-color-success-bg);
+  color: var(--cf-color-success-fg);
+}
+.cooked .cf-status[data-mc-tone=warning],
+.d-editor-preview .cf-status[data-mc-tone=warning],
+.cf-side .cf-status[data-mc-tone=warning] {
+  background: var(--cf-color-warning-bg);
+  color: var(--cf-color-warning-fg);
+}
+.cooked .cf-status[data-mc-tone=danger],
+.d-editor-preview .cf-status[data-mc-tone=danger],
+.cf-side .cf-status[data-mc-tone=danger] {
+  background: var(--cf-color-danger-bg);
+  color: var(--cf-color-danger-fg);
+}
+.cooked,
+.d-editor-preview,
+.cf-side {
+  /* ---------- 缩略图 ---------- */
+}
+.cooked .cf-thumb,
+.d-editor-preview .cf-thumb,
+.cf-side .cf-thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  overflow: hidden;
+  background: var(--cf-color-bg-muted);
+  color: var(--cf-color-text-tertiary);
+  border-radius: var(--cf-radius-sm);
+  border: var(--cf-border-width-hairline) solid var(--cf-color-border-default);
+}
+.cooked .cf-thumb--sm,
+.d-editor-preview .cf-thumb--sm,
+.cf-side .cf-thumb--sm {
+  width: var(--cf-size-thumb-sm);
+  height: var(--cf-size-thumb-sm);
+}
+.cooked .cf-thumb--md,
+.d-editor-preview .cf-thumb--md,
+.cf-side .cf-thumb--md {
+  width: var(--cf-size-thumb-md);
+  height: var(--cf-size-thumb-md);
+}
+.cooked .cf-thumb--missing,
+.d-editor-preview .cf-thumb--missing,
+.cf-side .cf-thumb--missing {
+  font-size: var(--cf-font-size-body-sm);
+  color: var(--cf-color-text-tertiary);
+  border-color: transparent;
+}
+.cooked,
+.d-editor-preview,
+.cf-side {
+  /* 规范空缺：预览里缩略图是 svg 占位，BFF 输出的是 <img>；这里只让图片填满框，不加任何视觉 */
+}
+.cooked .cf-thumb img,
+.d-editor-preview .cf-thumb img,
+.cf-side .cf-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cooked,
+.d-editor-preview,
+.cf-side {
+  /* ---------- 卡片三段：head / body / actions（方向 A：白底细边、无阴影） ---------- */
+}
+.cooked .cf-card,
+.d-editor-preview .cf-card,
+.cf-side .cf-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-4);
+  max-width: var(--cf-size-card-max);
+  padding: var(--cf-space-5);
+  background: var(--cf-color-card-bg);
+  border: var(--cf-border-width-hairline) solid var(--cf-color-card-border);
+  border-radius: var(--cf-radius-lg);
+}
+.cooked .cf-card__head,
+.d-editor-preview .cf-card__head,
+.cf-side .cf-card__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--cf-space-3);
+  font-size: var(--cf-font-size-caption);
+  color: var(--cf-color-text-secondary);
+}
+.cooked .cf-card__label,
+.d-editor-preview .cf-card__label,
+.cf-side .cf-card__label {
+  color: var(--cf-color-text-secondary);
+}
+.cooked .cf-card__meta,
+.d-editor-preview .cf-card__meta,
+.cf-side .cf-card__meta {
+  margin-left: auto;
+  color: var(--cf-color-text-tertiary);
+  white-space: nowrap;
+}
+.cooked .cf-card__body,
+.d-editor-preview .cf-card__body,
+.cf-side .cf-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-4);
+  min-width: 0;
+}
+.cooked .cf-card__actions,
+.d-editor-preview .cf-card__actions,
+.cf-side .cf-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--cf-space-5);
+  padding-top: var(--cf-space-4);
+  border-top: var(--cf-border-width-hairline) solid var(--cf-color-border-default);
+}
+.cooked .cf-card__error,
+.cooked .cf-card__hint,
+.d-editor-preview .cf-card__error,
+.d-editor-preview .cf-card__hint,
+.cf-side .cf-card__error,
+.cf-side .cf-card__hint {
+  font-size: var(--cf-font-size-body-sm);
+  color: var(--cf-color-text-secondary);
+}
+.cooked .cf-card__hint,
+.d-editor-preview .cf-card__hint,
+.cf-side .cf-card__hint {
+  font-size: var(--cf-font-size-caption);
+}
+.cooked,
+.d-editor-preview,
+.cf-side {
+  /* 询商卡 */
+}
+.cooked .cf-inquiry-card__product,
+.d-editor-preview .cf-inquiry-card__product,
+.cf-side .cf-inquiry-card__product {
+  display: flex;
+  gap: var(--cf-space-5);
+  align-items: flex-start;
+}
+.cooked .cf-inquiry-card__info,
+.d-editor-preview .cf-inquiry-card__info,
+.cf-side .cf-inquiry-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+  min-width: 0;
+  flex: 1;
+}
+.cooked .cf-inquiry-card__title,
+.d-editor-preview .cf-inquiry-card__title,
+.cf-side .cf-inquiry-card__title {
+  margin: 0;
+  font-size: var(--cf-font-size-body);
+  font-weight: var(--cf-font-weight-medium);
+  line-height: var(--cf-line-height-snug);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cooked .cf-inquiry-card__spec,
+.cooked .cf-inquiry-card__sku,
+.d-editor-preview .cf-inquiry-card__spec,
+.d-editor-preview .cf-inquiry-card__sku,
+.cf-side .cf-inquiry-card__spec,
+.cf-side .cf-inquiry-card__sku {
+  font-size: var(--cf-font-size-caption);
+  color: var(--cf-color-text-secondary);
+}
+.cooked .cf-inquiry-card__facts,
+.d-editor-preview .cf-inquiry-card__facts,
+.cf-side .cf-inquiry-card__facts {
+  display: flex;
+  align-items: baseline;
+  gap: var(--cf-space-4);
+  flex-wrap: wrap;
+}
+.cooked .cf-inquiry-card__price,
+.d-editor-preview .cf-inquiry-card__price,
+.cf-side .cf-inquiry-card__price {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--cf-font-weight-semibold);
+  font-size: var(--cf-font-size-title-sm);
+}
+.cooked .cf-inquiry-card__note,
+.d-editor-preview .cf-inquiry-card__note,
+.cf-side .cf-inquiry-card__note {
+  font-size: var(--cf-font-size-body-sm);
+  line-height: var(--cf-line-height-normal);
+  color: var(--cf-color-text-secondary);
+}
+.cooked,
+.d-editor-preview,
+.cf-side {
+  /* 订单卡 */
+}
+.cooked .cf-order-card__no,
+.d-editor-preview .cf-order-card__no,
+.cf-side .cf-order-card__no {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--cf-font-weight-semibold);
+  color: var(--cf-color-text-primary);
+  font-size: var(--cf-font-size-body-sm);
+}
+.cooked .cf-order-card__main,
+.d-editor-preview .cf-order-card__main,
+.cf-side .cf-order-card__main {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-4);
+}
+.cooked .cf-order-card__info,
+.d-editor-preview .cf-order-card__info,
+.cf-side .cf-order-card__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cf-space-2);
+}
+.cooked .cf-order-card__title,
+.d-editor-preview .cf-order-card__title,
+.cf-side .cf-order-card__title {
+  font-size: var(--cf-font-size-body-sm);
+  line-height: var(--cf-line-height-snug);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cooked .cf-order-card__title--fallback,
+.d-editor-preview .cf-order-card__title--fallback,
+.cf-side .cf-order-card__title--fallback {
+  color: var(--cf-color-text-secondary);
+}
+.cooked .cf-order-card__more,
+.d-editor-preview .cf-order-card__more,
+.cf-side .cf-order-card__more {
+  font-size: var(--cf-font-size-caption);
+  color: var(--cf-color-text-secondary);
+}
+.cooked .cf-order-card__state,
+.d-editor-preview .cf-order-card__state,
+.cf-side .cf-order-card__state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--cf-space-2);
+  flex: none;
+}
+.cooked .cf-order-card__amount,
+.d-editor-preview .cf-order-card__amount,
+.cf-side .cf-order-card__amount {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--cf-font-size-body-lg);
+  font-weight: var(--cf-font-weight-semibold);
+}
+.cooked .cf-order-card__amount-k,
+.d-editor-preview .cf-order-card__amount-k,
+.cf-side .cf-order-card__amount-k {
+  font-size: var(--cf-font-size-caption);
+  font-weight: var(--cf-font-weight-regular);
+  color: var(--cf-color-text-secondary);
+  margin-right: var(--cf-space-2);
+}
+.cooked,
+.d-editor-preview,
+.cf-side {
+  /* ---------- 系统事件：居中一行浅灰小字（不是卡片） ---------- */
+}
+.cooked .cf-event,
+.d-editor-preview .cf-event,
+.cf-side .cf-event {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--cf-space-2);
+  text-align: center;
+  font-size: var(--cf-font-size-caption);
+  line-height: var(--cf-line-height-snug);
+  color: var(--cf-color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.cooked .cf-event__sep,
+.d-editor-preview .cf-event__sep,
+.cf-side .cf-event__sep {
+  color: var(--cf-color-text-tertiary);
+}
+.cooked,
+.d-editor-preview,
+.cf-side {
+  /* ---------- 订单行（侧栏历史订单，compact） ---------- */
+}
+.cooked .cf-order-list,
+.d-editor-preview .cf-order-list,
+.cf-side .cf-order-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--cf-space-4);
+}
+.cooked .cf-order-list__msg,
+.d-editor-preview .cf-order-list__msg,
+.cf-side .cf-order-list__msg {
+  display: grid;
+  gap: var(--cf-space-3);
+  justify-items: start;
+  padding: var(--cf-space-4);
+  font-size: var(--cf-font-size-body-sm);
+  color: var(--cf-color-text-secondary);
+}
+.cooked .cf-order-row,
+.d-editor-preview .cf-order-row,
+.cf-side .cf-order-row {
+  display: grid;
+  gap: var(--cf-space-4);
+  padding: var(--cf-space-5);
+  background: var(--cf-color-card-bg);
+  border: var(--cf-border-width-hairline) solid var(--cf-color-card-border);
+  border-radius: var(--cf-radius-lg);
+}
+.cooked .cf-order-row__head,
+.d-editor-preview .cf-order-row__head,
+.cf-side .cf-order-row__head {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+  font-size: var(--cf-font-size-caption);
+  color: var(--cf-color-text-secondary);
+}
+.cooked .cf-order-row__no,
+.d-editor-preview .cf-order-row__no,
+.cf-side .cf-order-row__no {
+  font-size: var(--cf-font-size-body-sm);
+  font-weight: var(--cf-font-weight-semibold);
+  color: var(--cf-color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.cooked .cf-order-row__date,
+.d-editor-preview .cf-order-row__date,
+.cf-side .cf-order-row__date {
+  color: var(--cf-color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.cooked .cf-order-row__status,
+.d-editor-preview .cf-order-row__status,
+.cf-side .cf-order-row__status {
+  margin-left: auto;
+  display: inline-flex;
+}
+.cooked .cf-order-row__body,
+.d-editor-preview .cf-order-row__body,
+.cf-side .cf-order-row__body {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-4);
+}
+.cooked .cf-order-row__info,
+.d-editor-preview .cf-order-row__info,
+.cf-side .cf-order-row__info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: var(--cf-space-1);
+}
+.cooked .cf-order-row__title,
+.d-editor-preview .cf-order-row__title,
+.cf-side .cf-order-row__title {
+  font-size: var(--cf-font-size-body-sm);
+  line-height: var(--cf-line-height-snug);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cooked .cf-order-row__title--fallback,
+.d-editor-preview .cf-order-row__title--fallback,
+.cf-side .cf-order-row__title--fallback {
+  color: var(--cf-color-text-secondary);
+}
+.cooked .cf-order-row__count,
+.d-editor-preview .cf-order-row__count,
+.cf-side .cf-order-row__count {
+  font-size: var(--cf-font-size-caption);
+  color: var(--cf-color-text-secondary);
+}
+.cooked .cf-order-row__amount,
+.d-editor-preview .cf-order-row__amount,
+.cf-side .cf-order-row__amount {
+  font-size: var(--cf-font-size-body);
+  font-weight: var(--cf-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cooked .cf-order-row--compact,
+.d-editor-preview .cf-order-row--compact,
+.cf-side .cf-order-row--compact {
+  gap: var(--cf-space-3);
+  padding: var(--cf-space-4);
+  border-radius: var(--cf-radius-md);
+}
+
+/* ---------- PM commerce 侧栏：当前态 + 事件时间线 ---------- */
+/* S16：宽度由 .container.posts 网格给（grid-area: side），不再用 --cf-size-sidebar */
+.cf-side {
+  grid-area: side;
+  font-family: var(--cf-font-family-ui);
+  color: var(--cf-color-text-primary);
+  width: auto;
+  min-width: 0;
+  align-self: start;
+  margin: 0 0 var(--cf-space-6);
+  background: var(--cf-color-bg-subtle);
+  border: var(--cf-border-width-hairline) solid var(--cf-color-border-default);
+  border-radius: var(--cf-radius-lg);
+}
+
+.cf-side__section {
+  display: grid;
+  gap: var(--cf-space-4);
+  padding: var(--cf-space-5);
+  border-bottom: var(--cf-border-width-hairline) solid var(--cf-color-border-default);
+}
+
+.cf-side__title {
+  font-size: var(--cf-font-size-caption);
+  font-weight: var(--cf-font-weight-semibold);
+  color: var(--cf-color-text-secondary);
+  letter-spacing: var(--cf-letter-spacing-wide);
+}
+
+.cf-side__facts {
+  display: grid;
+  gap: var(--cf-space-3);
+}
+
+.cf-side__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--cf-space-4);
+}
+
+.cf-side__k {
+  font-size: var(--cf-font-size-caption);
+  color: var(--cf-color-text-secondary);
+}
+
+.cf-side__v {
+  font-size: var(--cf-font-size-body-sm);
+  display: inline-flex;
+  align-items: center;
+}
+
+.cf-side__mono,
+.cf-side__time {
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-side__empty {
+  font-size: var(--cf-font-size-body-sm);
+  color: var(--cf-color-text-secondary);
+}
+
+.cf-side__empty--error {
+  color: var(--cf-color-danger-fg);
+}
+
+.cf-side__timeline {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--cf-font-size-caption);
+}
+
+.cf-side__timeline th {
+  text-align: left;
+  font-weight: var(--cf-font-weight-regular);
+  color: var(--cf-color-text-secondary);
+  padding: 0 var(--cf-space-3) var(--cf-space-2) 0;
+}
+
+.cf-side__timeline td {
+  padding: var(--cf-space-3) var(--cf-space-3) var(--cf-space-3) 0;
+  border-top: var(--cf-border-width-hairline) solid var(--cf-color-border-default);
+  vertical-align: top;
+}
+
+.cf-side__time {
+  color: var(--cf-color-text-tertiary);
+  white-space: nowrap;
+}
+
+.cf-side__na {
+  color: var(--cf-color-text-tertiary);
+}
+
+.cf-side__hash {
+  font-family: var(--cf-font-family-mono);
+  font-size: var(--cf-font-size-caption);
+  color: var(--cf-color-text-secondary);
+}
+
+/*
+ * ---------- 旧版 0.3.x 系统卡兜底（已 cook 进库的 div[data-mc-event] 帖子）----------
+ * 按 README「现有硬编码颜色 → 新 token」迁移：色条、锯齿 clip-path、投影、小于 12 的字号全部删除，
+ * 颜色和字号换成 token；结构选择器改由 decorate 回填的 class 承担。
+ */
+.cooked .mc-sys-card {
+  max-width: var(--cf-size-card-max);
+  margin: var(--cf-space-3) 0 var(--cf-space-5);
+  padding: var(--cf-space-5);
+  font-family: var(--cf-font-family-ui);
+  font-size: var(--cf-font-size-body-sm);
+  line-height: var(--cf-line-height-snug);
+  color: var(--cf-color-text-primary);
+  background: var(--cf-color-card-bg);
+  border: var(--cf-border-width-hairline) solid var(--cf-color-card-border);
+  border-radius: var(--cf-radius-lg);
+}
+
+.cooked .mc-sys-card__head {
+  margin: 0 0 var(--cf-space-4);
+  font-size: var(--cf-font-size-caption);
+  font-weight: var(--cf-font-weight-semibold);
+  color: var(--cf-color-text-secondary);
+}
+
+.cooked .mc-sys-card__body {
+  display: grid;
+  gap: var(--cf-space-2);
+}
+
+.cooked .mc-sys-card__row {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  gap: var(--cf-space-4);
+  align-items: baseline;
+}
+
+.cooked .mc-sys-card__k,
+.cooked .mc-sys-card__sub,
+.cooked .mc-sys-card__facts,
+.cooked .mc-sys-card__foot,
+.cooked .mc-sys-card__code {
+  font-size: var(--cf-font-size-caption);
+  color: var(--cf-color-text-secondary);
+}
+
+.cooked .mc-sys-card__v,
+.cooked .mc-sys-card__salute,
+.cooked .mc-sys-card__prose {
+  color: var(--cf-color-text-primary);
+  word-break: break-word;
+}
+
+.cooked .mc-sys-card__salute,
+.cooked .mc-sys-card__prose,
+.cooked .mc-sys-card__sub {
+  margin: 0 0 var(--cf-space-3);
+}
+
+.cooked .mc-sys-card__code {
+  margin-left: var(--cf-space-3);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cooked .mc-sys-card__media {
+  margin: 0 0 var(--cf-space-4);
+}
+
+.cooked .mc-sys-card__img {
+  display: block;
+  width: var(--cf-size-thumb-md);
+  height: var(--cf-size-thumb-md);
+  object-fit: cover;
+  border-radius: var(--cf-radius-sm);
+  background: var(--cf-color-bg-muted);
+}
+
+.cooked .mc-sys-card__actions {
+  margin-top: var(--cf-space-4);
+}
+
+.cooked .mc-sys-card__btn {
+  color: var(--cf-color-text-link);
+  font-size: var(--cf-font-size-body-sm);
+  text-decoration: none;
+}
+
+.cooked .mc-sys-card__btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cooked .mc-sys-card__foot {
+  margin: var(--cf-space-4) 0 0;
+}
+
+.cooked .mc-inquire-body {
+  margin: var(--cf-space-5) 0 0;
+  line-height: var(--cf-line-height-normal);
+}
+
+/* 旧徽章：五档 token，直角小标签（README：不是胶囊） */
+.mc-badge {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 0 var(--cf-space-3);
+  border-radius: var(--cf-radius-xs);
+  font-size: var(--cf-font-size-caption);
+  line-height: var(--cf-line-height-snug);
+  background: var(--cf-color-neutral-bg);
+  color: var(--cf-color-neutral-fg);
+}
+
+.mc-badge--pending,
+.mc-badge--hold {
+  background: var(--cf-color-warning-bg);
+  color: var(--cf-color-warning-fg);
+}
+
+.mc-badge--processing {
+  background: var(--cf-color-info-bg);
+  color: var(--cf-color-info-fg);
+}
+
+.mc-badge--done {
+  background: var(--cf-color-success-bg);
+  color: var(--cf-color-success-fg);
+}
+
+.mc-badge--fail {
+  background: var(--cf-color-danger-bg);
+  color: var(--cf-color-danger-fg);
+}
+
+.mc-badge--cancel,
+.mc-badge--refund,
+.mc-badge--draft,
+.mc-badge--muted {
+  background: var(--cf-color-neutral-bg);
+  color: var(--cf-color-neutral-fg);
+}
+
+/* ---------- S16 侧栏摘要条：≥68rem 右栏；<68rem 折叠成正文上方摘要条（默认收起）。照 design 9275572 s15-s18-shop-pm.css ---------- */
+.cf-side__bar {
+  display: none;
+  position: relative;
+}
+
+.cf-side__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--cf-space-4);
+  flex: 1;
+  min-width: 0;
+  min-height: var(--cf-hit-touch);
+  padding: 0 var(--cf-space-5);
+  font: inherit;
+  font-size: var(--cf-font-size-body-sm);
+  color: var(--cf-color-text-primary);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.cf-side__bar-label {
+  font-weight: var(--cf-font-weight-semibold);
+  white-space: nowrap;
+}
+
+.cf-side__bar-sum {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cf-space-3);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--cf-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-side__chev {
+  flex: none;
+  width: var(--cf-size-icon);
+  height: var(--cf-size-icon);
+  margin-left: auto;
+  color: var(--cf-color-text-secondary);
+  transition: transform var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
+}
+
+.cf-side__toggle[aria-expanded=true] .cf-side__chev {
+  transform: rotate(180deg);
+}
+
+/* ---------- S16 失败态（审计 9eb4bc6 P2-1~4 / 0.4.5）：摘要条不是按钮；常驻播报区；重试点区 ≥44×44 ---------- */
+.cf-side__live {
+  margin: 0;
+  font-size: var(--cf-font-size-body-sm);
+  line-height: var(--cf-line-height-snug);
+  color: var(--cf-color-text-secondary);
+}
+
+.cf-side__live[data-mc-tone=danger] {
+  color: var(--cf-color-danger-fg);
+}
+
+/* 非失败态：播报区只给读屏（「订单信息已更新。」不占版面） */
+.cf-side:not([data-mc-state=error]) .cf-side__live {
+  position: absolute;
+  width: var(--cf-border-width-hairline);
+  height: var(--cf-border-width-hairline);
+  margin: calc(-1 * var(--cf-border-width-hairline));
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 失败态才出现的标题 / 重试；成功态才出现的 toggle */
+.cf-side:not([data-mc-state=error]) .cf-side__bar-title,
+.cf-side:not([data-mc-state=error]) .cf-side__notice-title,
+.cf-side:not([data-mc-state=error]) .cf-side__retry,
+.cf-side[data-mc-state=error] .cf-side__toggle {
+  display: none;
+}
+
+.cf-side__notice {
+  position: relative;
+}
+
+/* 侧栏失败节：标题 + 状态 + 重试；非失败态只剩隐藏的播报区，不占位 */
+.cf-side:not([data-mc-state=error]) .cf-side__notice {
+  padding: 0;
+  border: 0;
+}
+
+.cf-side__bar-title {
+  flex: none;
+  font-size: var(--cf-font-size-body-sm);
+  font-weight: var(--cf-font-weight-semibold);
+  color: var(--cf-color-text-primary);
+  white-space: nowrap;
+}
+
+/* 重试：视觉仍是文字按钮，点区用 min-*-size 撑到 --cf-hit-touch（44，WCAG 2.5.5） */
+.cf-side .cf-side__retry {
+  flex: none;
+  justify-self: start;
+  min-block-size: var(--cf-hit-touch);
+  min-inline-size: var(--cf-hit-touch);
+  padding: 0;
+}
+
+.cf-side__bar .cf-side__retry {
+  margin-left: auto;
+  padding: 0 var(--cf-space-5);
+}
+
+.cf-side__toggle:focus-visible,
+.cf-side .cf-side__retry:focus-visible {
+  outline: none;
+  box-shadow: var(--cf-shadow-focus);
+}
+
+/* ≥68rem：右栏，侧栏在上，核心时间轴（含楼层位置）在侧栏下方继续 sticky */
+/* 网格只在侧栏真挂上时改（:has）。规范另写了 html.mc-commerce-pm，但 VM 实测接口 404 不挂侧栏时会空出 20rem 右栏，故去掉 */
+@media (width >= 68rem) {
+  html:has(#cyberforums-mc-commerce-aside) .container.posts {
+    grid-template-areas: "posts side" "posts timeline";
+    grid-template-columns: minmax(0, 1fr) var(--cf-size-commerce-side);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--cf-space-6);
+  }
+  html:has(#cyberforums-mc-commerce-aside) .topic-navigation {
+    margin-left: 0;
+  }
+}
+/* 57.8125rem（核心 925px 时间轴阈值）–68rem：摘要条横跨正文列上方，时间轴照旧在右 */
+@media (57.8125rem <= width < 68rem) {
+  html:has(#cyberforums-mc-commerce-aside) .container.posts {
+    grid-template-areas: "side timeline" "posts timeline";
+    grid-template-rows: auto 1fr;
+  }
+}
+/* <57.8125rem（含手机）：摘要条在正文上方一行，正文紧随其后 */
+@media (width < 57.8125rem) {
+  html:has(#cyberforums-mc-commerce-aside) .container.posts {
+    grid-template-areas: "side" "posts";
+  }
+}
+@media (width < 68rem) {
+  .cf-side {
+    margin: 0 0 var(--cf-space-5);
+  }
+  .cf-side__bar {
+    display: flex;
+    align-items: center;
+  }
+  /* 失败态摘要条：普通容器「订单信息　订单信息读取失败。　重试」，无箭头、不可展开 */
+  .cf-side[data-mc-state=error] .cf-side__bar {
+    gap: var(--cf-space-4);
+    padding-left: var(--cf-space-5);
+  }
+  .cf-side__bar .cf-side__live {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .cf-side[data-mc-expanded=true] .cf-side__bar {
+    border-bottom: var(--cf-border-width-hairline) solid var(--cf-color-border-default);
+  }
+  .cf-side[data-mc-expanded=false] .cf-side__body {
+    display: none;
+  }
+  /* 读取失败：条上已有标题、状态和重试，侧栏正文区不展开（其中的播报区随之不播，避免双播） */
+  .cf-side[data-mc-state=error] .cf-side__body {
+    display: none;
+  }
+}
+/*
+ * ---------- 店铺 PM 精简（S17 + P2 + S18，design 9275572；作用域沿用 S14 三条）----------
+ * S17：只藏话题统计、点赞按钮/计数、阅读计数、未读点、「回复给」标签、reactions。
+ *      楼层号 / 发帖时间 / 时间轴 / 复制链接 / 更多 / 书签 / 回复 / N 条回复 / 参与者 / 其他消息 保留。
+ *      已删旧选择器：.post-info.edits ×2（P2 保留「已编辑」）、.topic-meta-data .new-user（会藏新用户名）、
+ *      .topic-meta-data .poster / .topic-map__contents .map / button.widget-button.like（2026.10 命中 0）、
+ *      .post-controls .actions .like / .btn-toggle-reaction（由 .post-action-menu__like 取代）、
+ *      .topic-meta-data .user-title / span.user-title（收成 .names .user-title）。
+ */
+html.mc-commerce-pm .topic-map__contents,
+html.mc-commerce-pm .post-action-menu__double-button,
+html.mc-commerce-pm .post-action-menu__like,
+html.mc-commerce-pm .post-action-menu__like-count,
+html.mc-commerce-pm .double-button:has(.post-action-menu__read),
+html.mc-commerce-pm .who-read,
+html.mc-commerce-pm .post-infos .read-state,
+html.mc-commerce-pm .topic-meta-data .reply-to-tab,
+html.mc-commerce-pm .discourse-reactions-actions,
+body.archetype-private_message:has([data-mc-event]) .topic-map__contents,
+body.archetype-private_message:has([data-mc-event]) .post-action-menu__double-button,
+body.archetype-private_message:has([data-mc-event]) .post-action-menu__like,
+body.archetype-private_message:has([data-mc-event]) .post-action-menu__like-count,
+body.archetype-private_message:has([data-mc-event]) .double-button:has(.post-action-menu__read),
+body.archetype-private_message:has([data-mc-event]) .who-read,
+body.archetype-private_message:has([data-mc-event]) .post-infos .read-state,
+body.archetype-private_message:has([data-mc-event]) .topic-meta-data .reply-to-tab,
+body.archetype-private_message:has([data-mc-event]) .discourse-reactions-actions,
+body.archetype-private_message:has([data-mc-card]) .topic-map__contents,
+body.archetype-private_message:has([data-mc-card]) .post-action-menu__double-button,
+body.archetype-private_message:has([data-mc-card]) .post-action-menu__like,
+body.archetype-private_message:has([data-mc-card]) .post-action-menu__like-count,
+body.archetype-private_message:has([data-mc-card]) .double-button:has(.post-action-menu__read),
+body.archetype-private_message:has([data-mc-card]) .who-read,
+body.archetype-private_message:has([data-mc-card]) .post-infos .read-state,
+body.archetype-private_message:has([data-mc-card]) .topic-meta-data .reply-to-tab,
+body.archetype-private_message:has([data-mc-card]) .discourse-reactions-actions {
+  display: none !important;
+}
+html.mc-commerce-pm,
+body.archetype-private_message:has([data-mc-event]),
+body.archetype-private_message:has([data-mc-card]) {
+  /* P2：「已编辑」保留；用户头衔藏掉（身份由商家 / 买家徽章表示） */
+}
+html.mc-commerce-pm .names .user-title,
+body.archetype-private_message:has([data-mc-event]) .names .user-title,
+body.archetype-private_message:has([data-mc-card]) .names .user-title {
+  display: none !important;
+}
+html.mc-commerce-pm,
+body.archetype-private_message:has([data-mc-event]),
+body.archetype-private_message:has([data-mc-card]) {
+  /* S18：核心 small-action 套插件事件行（.cf-event）的字号 / 色 / 间距 / 图标，不动 DOM */
+}
+html.mc-commerce-pm .small-action,
+body.archetype-private_message:has([data-mc-event]) .small-action,
+body.archetype-private_message:has([data-mc-card]) .small-action {
+  margin: 0 0 var(--cf-space-4);
+  border: 0;
+  background: transparent;
+}
+html.mc-commerce-pm .small-action .topic-avatar,
+html.mc-commerce-pm .small-action-contents .avatar,
+body.archetype-private_message:has([data-mc-event]) .small-action .topic-avatar,
+body.archetype-private_message:has([data-mc-event]) .small-action-contents .avatar,
+body.archetype-private_message:has([data-mc-card]) .small-action .topic-avatar,
+body.archetype-private_message:has([data-mc-card]) .small-action-contents .avatar {
+  display: none;
+}
+html.mc-commerce-pm .small-action-desc,
+body.archetype-private_message:has([data-mc-event]) .small-action-desc,
+body.archetype-private_message:has([data-mc-card]) .small-action-desc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  width: auto;
+  margin: 0;
+  padding: var(--cf-space-3) 0;
+  border: 0;
+  background: transparent;
+}
+html.mc-commerce-pm .small-action-contents,
+body.archetype-private_message:has([data-mc-event]) .small-action-contents,
+body.archetype-private_message:has([data-mc-card]) .small-action-contents {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--cf-space-2);
+  text-align: center;
+  font-family: var(--cf-font-family-ui);
+  font-size: var(--cf-font-size-caption);
+  line-height: var(--cf-line-height-snug);
+  color: var(--cf-color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+html.mc-commerce-pm .small-action-contents p,
+body.archetype-private_message:has([data-mc-event]) .small-action-contents p,
+body.archetype-private_message:has([data-mc-card]) .small-action-contents p {
+  margin: 0;
+}
+html.mc-commerce-pm .small-action-contents a,
+body.archetype-private_message:has([data-mc-event]) .small-action-contents a,
+body.archetype-private_message:has([data-mc-card]) .small-action-contents a {
+  color: var(--cf-color-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+html.mc-commerce-pm .small-action-custom-message,
+body.archetype-private_message:has([data-mc-event]) .small-action-custom-message,
+body.archetype-private_message:has([data-mc-card]) .small-action-custom-message {
+  font-size: var(--cf-font-size-body-sm);
+  color: var(--cf-color-text-secondary);
+}

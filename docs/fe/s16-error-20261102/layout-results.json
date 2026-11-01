@@ -1,0 +1,339 @@
+{
+ "desktop-error": {
+  "state": "error",
+  "label": "订单信息",
+  "toggle": {
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "display": "none",
+   "shadow": "none",
+   "clip": "none",
+   "color": "rgb(26, 25, 23)"
+  },
+  "barTitle": {
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "display": "inline",
+   "shadow": "none",
+   "clip": "none",
+   "color": "rgb(26, 25, 23)"
+  },
+  "noticeTitle": {
+   "w": 294,
+   "h": 17,
+   "vis": true,
+   "display": "block",
+   "shadow": "none",
+   "clip": "none",
+   "color": "rgb(85, 80, 74)"
+  },
+  "retries": [
+   {
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "inline-flex",
+    "shadow": "none",
+    "clip": "none",
+    "color": "rgb(43, 88, 196)"
+   },
+   {
+    "w": 44,
+    "h": 44,
+    "vis": true,
+    "display": "flex",
+    "shadow": "none",
+    "clip": "none",
+    "color": "rgb(43, 88, 196)"
+   }
+  ],
+  "lives": [
+   {
+    "part": "bar-status",
+    "text": "订单信息读取失败。",
+    "tone": "danger",
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "block",
+    "shadow": "none",
+    "clip": "none",
+    "color": "rgb(168, 38, 29)"
+   },
+   {
+    "part": "side-status",
+    "text": "订单信息读取失败。",
+    "tone": "danger",
+    "w": 294,
+    "h": 19,
+    "vis": true,
+    "display": "block",
+    "shadow": "none",
+    "clip": "none",
+    "color": "rgb(168, 38, 29)"
+   }
+  ],
+  "barDisplay": "none",
+  "bodyDisplay": "block",
+  "visibleRetryCount": 1,
+  "retryMin": 44,
+  "retryFocus": {
+   "cls": "cf-textbtn cf-textbtn--link cf-side__retry",
+   "shadow": "rgb(43, 88, 196) 0px 0px 0px 2px",
+   "outline": "rgb(43, 88, 196) none 3px"
+  }
+ },
+ "mobile-error": {
+  "state": "error",
+  "label": "订单信息",
+  "toggle": {
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "display": "none",
+   "shadow": "none",
+   "clip": "none",
+   "color": "rgb(26, 25, 23)"
+  },
+  "barTitle": {
+   "w": 52,
+   "h": 18,
+   "vis": true,
+   "display": "block",
+   "shadow": "none",
+   "clip": "none",
+   "color": "rgb(26, 25, 23)"
+  },
+  "noticeTitle": {
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "display": "block",
+   "shadow": "none",
+   "clip": "none",
+   "color": "rgb(85, 80, 74)"
+  },
+  "retries": [
+   {
+    "w": 50,
+    "h": 44,
+    "vis": true,
+    "display": "flex",
+    "shadow": "none",
+    "clip": "none",
+    "color": "rgb(43, 88, 196)"
+   },
+   {
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "flex",
+    "shadow": "none",
+    "clip": "none",
+    "color": "rgb(43, 88, 196)"
+   }
+  ],
+  "lives": [
+   {
+    "part": "bar-status",
+    "text": "订单信息读取失败。",
+    "tone": "danger",
+    "w": 188,
+    "h": 19,
+    "vis": true,
+    "display": "block",
+    "shadow": "none",
+    "clip": "none",
+    "color": "rgb(168, 38, 29)"
+   },
+   {
+    "part": "side-status",
+    "text": "订单信息读取失败。",
+    "tone": "danger",
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "block",
+    "shadow": "none",
+    "clip": "none",
+    "color": "rgb(168, 38, 29)"
+   }
+  ],
+  "barDisplay": "flex",
+  "bodyDisplay": "none",
+  "visibleRetryCount": 1,
+  "retryMin": 44,
+  "retryFocus": {
+   "cls": "cf-textbtn cf-textbtn--link cf-side__retry",
+   "shadow": "rgb(43, 88, 196) 0px 0px 0px 2px",
+   "outline": "rgb(43, 88, 196) none 3px"
+  }
+ },
+ "desktop-success-clip": {
+  "state": null,
+  "label": "订单当前态",
+  "toggle": {
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "display": "flex",
+   "shadow": "none",
+   "clip": "none",
+   "color": "rgb(26, 25, 23)"
+  },
+  "barTitle": {
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "display": "none",
+   "shadow": "none",
+   "clip": "none",
+   "color": "rgb(26, 25, 23)"
+  },
+  "noticeTitle": {
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "display": "none",
+   "shadow": "none",
+   "clip": "none",
+   "color": "rgb(85, 80, 74)"
+  },
+  "retries": [
+   {
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "none",
+    "shadow": "none",
+    "clip": "none",
+    "color": "rgb(43, 88, 196)"
+   },
+   {
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "none",
+    "shadow": "none",
+    "clip": "none",
+    "color": "rgb(43, 88, 196)"
+   }
+  ],
+  "lives": [
+   {
+    "part": "bar-status",
+    "text": "订单信息已更新。",
+    "tone": null,
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "block",
+    "shadow": "none",
+    "clip": "inset(50%)",
+    "color": "rgb(85, 80, 74)"
+   },
+   {
+    "part": "side-status",
+    "text": "订单信息已更新。",
+    "tone": null,
+    "w": 1,
+    "h": 1,
+    "vis": true,
+    "display": "block",
+    "shadow": "none",
+    "clip": "inset(50%)",
+    "color": "rgb(85, 80, 74)"
+   }
+  ],
+  "barDisplay": "none",
+  "bodyDisplay": "block",
+  "visibleRetryCount": 0,
+  "visibleLiveCount": 0
+ },
+ "mobile-none-toggle-focus": {
+  "state": "none",
+  "label": "订单当前态",
+  "toggle": {
+   "w": 318,
+   "h": 44,
+   "vis": true,
+   "display": "flex",
+   "shadow": "rgb(43, 88, 196) 0px 0px 0px 2px",
+   "clip": "none",
+   "color": "rgb(26, 25, 23)"
+  },
+  "barTitle": {
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "display": "none",
+   "shadow": "none",
+   "clip": "none",
+   "color": "rgb(26, 25, 23)"
+  },
+  "noticeTitle": {
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "display": "none",
+   "shadow": "none",
+   "clip": "none",
+   "color": "rgb(85, 80, 74)"
+  },
+  "retries": [
+   {
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "none",
+    "shadow": "none",
+    "clip": "none",
+    "color": "rgb(43, 88, 196)"
+   },
+   {
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "none",
+    "shadow": "none",
+    "clip": "none",
+    "color": "rgb(43, 88, 196)"
+   }
+  ],
+  "lives": [
+   {
+    "part": "bar-status",
+    "text": "订单信息读取失败。",
+    "tone": "danger",
+    "w": 1,
+    "h": 1,
+    "vis": true,
+    "display": "block",
+    "shadow": "none",
+    "clip": "inset(50%)",
+    "color": "rgb(168, 38, 29)"
+   },
+   {
+    "part": "side-status",
+    "text": "订单信息读取失败。",
+    "tone": "danger",
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "block",
+    "shadow": "none",
+    "clip": "inset(50%)",
+    "color": "rgb(168, 38, 29)"
+   }
+  ],
+  "barDisplay": "flex",
+  "bodyDisplay": "none",
+  "toggleFocus": {
+   "cls": "cf-side__toggle",
+   "shadow": "rgb(43, 88, 196) 0px 0px 0px 2px",
+   "expanded": "false"
+  }
+ }
+}

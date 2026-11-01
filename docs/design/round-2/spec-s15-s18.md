@@ -3,7 +3,7 @@
 依据：审计 FIXES **`0c3b5be`**（`cf/audit-round2`，`docs/design-audit/round-2/FIXES.md`「登录态店铺 PM · `43a2ba5`」一节 + VM 附录）；插件现状 fe **`43a2ba5`**（0.4.3）。
 Discourse 类名：按 **GitHub tag `v2026.10.0`（`05445c3`，`lib/version.rb` = 2026.10.0）** 源码只读核对。审计 VM 核心是 `a4a98d5a`，本稿没有逐文件对照，差异归「待真登录复核」。
 参考实现：[`s15-s18-shop-pm.css`](s15-s18-shop-pm.css)（只引用 `--cf-*` token，前端照搬进插件 SCSS）。预览：[`s16-shop-pm.html`](s16-shop-pm.html)，截图 `screenshots/S16-*.png`。
-S16「失败态（读屏与文案）」一节依据复审 FIXES **`9eb4bc6`**（`cf/audit-round2`，复审 `d3c1aa4` 的 P2 第 1–4 条）。
+S16「失败态（读屏与文案）」一节依据复审 FIXES **`9eb4bc6`**（`cf/audit-round2`，复审 `d3c1aa4` 的 P2 第 1–4 条）。0.4.5 实现 `96f9e2a`+`d1056c6` 已复审通过，见 [`REVIEW-0.4.5.md`](REVIEW-0.4.5.md)。
 tokens：**本轮不改 `tokens.json`**，已有 token 够用；`tokens.css` 和插件 `cf-tokens.css` 不变。
 
 作用域沿用 S14：`html.mc-commerce-pm`（插件 JS 按正文里有 `[data-mc-event]` / `[data-mc-card]` 设）；S16 侧栏网格**只**用 `html:has(#cyberforums-mc-commerce-aside)`（见 S16「网格生效条件」）。
@@ -125,8 +125,8 @@ tokens：**本轮不改 `tokens.json`**，已有 token 够用；`tokens.css` 和
 **1. 结构（失败时摘要条不再是按钮）**
 
 - 摘要条（<68rem）：普通容器，依次是标题文字 `span.cf-side__bar-title`「订单信息」、状态文字（即常驻播报区 `p.cf-side__live`）、单独的 `<button type="button" class="cf-textbtn cf-textbtn--link cf-side__retry">重试</button>`。
-- 失败态**不渲染 / 不显示** `.cf-side__toggle`：不用 `disabled`，也不用 `aria-expanded`、`aria-controls`。展开 / 收起**只在成功态（含空态）**存在。
-- 侧栏（≥68rem）：常驻节 `.cf-side__notice` 里依次是 `h2.cf-side__title`「订单信息」、状态文字（常驻播报区）、「重试」按钮。`.cf-side__content` 为空。
+- 失败态**不显示** `.cf-side__toggle`：不用 `disabled`。展开 / 收起**只在成功态（含空态）**存在。节点**常驻**，失败时 CSS `display:none`（0.4.5 裁定：窄屏重试成功要把焦点交回 toggle，节点须在 DOM；「不渲染」与「不显示」取后者）。失败态 toggle 即使还在 DOM 也不响应点击。
+- 侧栏（≥68rem）：常驻节 `.cf-side__notice` 里依次是 `h2.cf-side__title`「订单信息」、状态文字（常驻播报区）、「重试」按钮。`.cf-side__content` 为空。失败节标题是 **h2**（旧 `renderError` 的 h3 已改）。
 - 显隐只靠 `data-mc-state="error"` 切换（见 `s15-s18-shop-pm.css`），JS 不另行增删这些节点。
 
 **2. 播报（常驻 live region）**
@@ -173,8 +173,8 @@ tokens：**本轮不改 `tokens.json`**，已有 token 够用；`tokens.css` 和
 
 **5. 交接**
 
-- 第 1、2、4 条和第 3 条（点区）由 **cf-frontend** 在本规范定好后一起改（`renderError()`、`mountPanel`、重试处理、SCSS），**这轮不动插件代码**。
-- 审计 P2 第 5 条（长 PM 被 cloak 时可能判不出 shop_pm，502 失败态不挂）、第 6 条（前端缺暗色展开态、手机普通 PM 对照、焦点环截图）**只记录，不处理**。
+- 第 1、2、4 条和第 3 条（点区）已由 **cf-frontend** 在 `cf/fe-batch1` **0.4.5**（`96f9e2a`+`d1056c6`）落地；设计复审见 [`REVIEW-0.4.5.md`](REVIEW-0.4.5.md)。不合 main、不部署 hk。
+- 审计 P2 第 5 条（长 PM 被 cloak 时可能判不出 shop_pm，502 失败态不挂）、第 6 条（前端缺暗色展开态、手机普通 PM 对照、焦点环截图）**只记录，不处理**。0.4.5 补了失败态焦点环和暗色失败截图；暗色展开 / 手机普通 PM 仍缺。
 - 预览：`s16-shop-pm.html?state=error`（点「重试」仍失败）、`?state=error&retry=ok`（重试成功）；截图 `S16-desktop-error-light.png`、`S16-mobile-error-dark.png` 已按本节重拍。
 
 ---

@@ -1,0 +1,240 @@
+{
+ "desktop-error": {
+  "state": "error",
+  "label": "订单信息",
+  "toggle": {
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "display": "none",
+   "shadow": "none",
+   "clip": "none"
+  },
+  "toggleDisabled": false,
+  "disabledCount": 0,
+  "barTitle": {
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "display": "inline",
+   "shadow": "none",
+   "clip": "none"
+  },
+  "noticeTitle": {
+   "w": 294,
+   "h": 17,
+   "vis": true,
+   "display": "block",
+   "shadow": "none",
+   "clip": "none"
+  },
+  "retries": [
+   {
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "inline-flex",
+    "shadow": "none",
+    "clip": "none"
+   },
+   {
+    "w": 44,
+    "h": 44,
+    "vis": true,
+    "display": "flex",
+    "shadow": "none",
+    "clip": "none"
+   }
+  ],
+  "lives": [
+   {
+    "part": "bar-status",
+    "text": "订单信息读取失败。",
+    "tone": "danger",
+    "role": "status",
+    "live": "polite",
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "block",
+    "shadow": "none",
+    "clip": "none"
+   },
+   {
+    "part": "side-status",
+    "text": "订单信息读取失败。",
+    "tone": "danger",
+    "role": "status",
+    "live": "polite",
+    "w": 294,
+    "h": 19,
+    "vis": true,
+    "display": "block",
+    "shadow": "none",
+    "clip": "none"
+   }
+  ],
+  "barDisplay": "none",
+  "bodyDisplay": "block",
+  "visibleRetryCount": 1,
+  "retryMin": 44,
+  "visibleLiveParts": [
+   "side-status"
+  ],
+  "retryFocus": {
+   "cls": "cf-textbtn cf-textbtn--link cf-side__retry",
+   "shadow": "rgb(43, 88, 196) 0px 0px 0px 2px"
+  }
+ },
+ "mobile-error": {
+  "state": "error",
+  "label": "订单信息",
+  "toggle": {
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "display": "none",
+   "shadow": "none",
+   "clip": "none"
+  },
+  "toggleDisabled": false,
+  "disabledCount": 0,
+  "barTitle": {
+   "w": 52,
+   "h": 18,
+   "vis": true,
+   "display": "block",
+   "shadow": "none",
+   "clip": "none"
+  },
+  "noticeTitle": {
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "display": "block",
+   "shadow": "none",
+   "clip": "none"
+  },
+  "retries": [
+   {
+    "w": 50,
+    "h": 44,
+    "vis": true,
+    "display": "flex",
+    "shadow": "none",
+    "clip": "none"
+   },
+   {
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "flex",
+    "shadow": "none",
+    "clip": "none"
+   }
+  ],
+  "lives": [
+   {
+    "part": "bar-status",
+    "text": "订单信息读取失败。",
+    "tone": "danger",
+    "role": "status",
+    "live": "polite",
+    "w": 188,
+    "h": 19,
+    "vis": true,
+    "display": "block",
+    "shadow": "none",
+    "clip": "none"
+   },
+   {
+    "part": "side-status",
+    "text": "订单信息读取失败。",
+    "tone": "danger",
+    "role": "status",
+    "live": "polite",
+    "w": 0,
+    "h": 0,
+    "vis": false,
+    "display": "block",
+    "shadow": "none",
+    "clip": "none"
+   }
+  ],
+  "barDisplay": "flex",
+  "bodyDisplay": "none",
+  "visibleRetryCount": 1,
+  "retryMin": 44,
+  "visibleLiveParts": [
+   "bar-status"
+  ],
+  "retryFocus": {
+   "cls": "cf-textbtn cf-textbtn--link cf-side__retry",
+   "shadow": "rgb(43, 88, 196) 0px 0px 0px 2px"
+  }
+ },
+ "desktop-retry-success": {
+  "sameAside": true,
+  "sameLives": true,
+  "liveCount": 2,
+  "liveText": [
+   "订单信息已更新。",
+   "订单信息已更新。"
+  ],
+  "state": null,
+  "label": "订单当前态",
+  "disabledCount": 0,
+  "lock": false,
+  "links": [
+   "查看订单详情"
+  ],
+  "focus": {
+   "tag": "H2",
+   "cls": "cf-side__title",
+   "tabindex": "-1",
+   "expanded": null,
+   "text": "当前订单",
+   "isContentH2": true,
+   "isToggle": false
+  },
+  "contentH2": {
+   "text": "当前订单",
+   "tabindex": "-1"
+  },
+  "fetch_n": 1
+ },
+ "mobile-retry-success": {
+  "sameAside": true,
+  "sameLives": true,
+  "liveCount": 2,
+  "liveText": [
+   "订单信息已更新。",
+   "订单信息已更新。"
+  ],
+  "state": null,
+  "label": "订单当前态",
+  "disabledCount": 0,
+  "lock": false,
+  "links": [
+   "查看订单详情"
+  ],
+  "focus": {
+   "tag": "BUTTON",
+   "cls": "cf-side__toggle",
+   "tabindex": null,
+   "expanded": "false",
+   "text": "订单当前态#10077 处理中 ¥399.00",
+   "isContentH2": false,
+   "isToggle": true
+  },
+  "contentH2": {
+   "text": "当前订单",
+   "tabindex": null
+  },
+  "fetch_n": 1
+ },
+ "retry-lock": {
+  "fetch_n": 1,
+  "lock": false
+ }
+}

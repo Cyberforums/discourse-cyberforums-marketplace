@@ -577,3 +577,58 @@ S18 核心 small-action、「已编辑」、头衔、新用户名、「回复给
 - axe 余项都不是插件的：`aria-hidden-focus`（small-action 的 `p[aria-hidden]`，核心）、`color-contrast`（核心时间轴日期、楼层时间 `#919191`，本人帖里的核心链接）、`target-size`（核心）、`region` / 手机 `button-name`（夹具页头）、暗色 `link-in-text-block`（核心正文链接）。插件节点命中 **0**。
 - 夹具没法证明的：真实 hk 的 post_menu 和 reactions 版本、真实长 PM 的 cloak、真实订单数据、用户自选配色。WCAG Light / Dark、Dracula、Solarized 这轮**没有重跑**（S15 只换了 tertiary 映射，暗档值沿用上轮抽算）。
 - 过程记录：第一次跑夹具时，tar 带进来的 macOS `._*` 文件被当成配色表加载，Discourse 变量全空（焦点环一度显示为 none）。删掉后重跑，本节数字都来自重跑结果。
+
+---
+
+## 0.4.5 复查 96f9e2a+d1056c6 · S16 P2 1–4 · 2026-11-02 Asia/Shanghai
+
+审计：cf-audit（只读；**没动 VM**，没有开 bin/dev、没有登录、没有改设置；不写 hk、不部署、不合 main）  
+规范基线：**`cf/design-round2` `c2f87a8`** `docs/design/round-2/spec-s15-s18.md`「失败态（读屏与文案）」。design HEAD `6703705` 只在文案表加了卡/列表失败句，以及「商家后台可以写 Woo」；侧栏失败结构、播报、点区、买家链接与 `c2f87a8` 相同。  
+对象：`cf/fe-batch1` **`96f9e2a`**（`cyberforums-commerce-pm-sidebar.js` / `.scss` / `plugin.rb` **0.4.5**）+ **`d1056c6`**（前端 `docs/fe/s16-error-20261102/`）。上轮 0.4.4 复审 **`9eb4bc6`**（90/100，P2×6）。
+
+### 结论：94/100，通过。P2-1～4 关闭；两处焦点断点过；买家链接「查看订单详情」过。无 P0、无 P1
+
+| 项 | 0.4.4 | 本轮 | 说明 |
+|---|---|---|---|
+| 信息层级 | 18/20 | 19/20 | 桌面/手机失败文案已统一为「订单信息 / 订单信息读取失败。」。扣 1：本轮无 Discourse VM，楼层标题层级未重测 |
+| 对比度 | 20/20 | 20/20 | 未改 token；失败 danger 字与重试链沿用 0.4.4 |
+| 无障碍 | 17/20 | 19/20 | P2-1/2/3 夹具关闭（无 disabled、两个常驻 live、重试 ≥44）。扣 1：无 VM axe |
+| 质感对标 | 22/25 | 22/25 | 失败态仍是文字按钮，无实心大钮。上轮遗留（卡套卡、letter-spacing）未动 |
+| 移动 | 13/15 | 14/15 | 手机重试 50×44（min 44）。扣 1：P2-6 暗色展开 / 手机普通 PM 仍缺（规范写只记录） |
+
+相对 0.4.4 的 +4 来自 P2-1～4 与买家链接，不是新功能。
+
+### 必核（HANDOFF §6 / §12）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| P2-1 失败态不再是 disabled 按钮套 status | **关**。toggle 常驻、失败时 `display:none`，无 `disabled`。status 在两个 `.cf-side__live` 上 | 桌面/手机 `toggle.vis=false`，`disabledCount=0`；HTML 有 `.cf-side__toggle` 无 ` disabled` |
+| P2-2 重试不重建 aside / live | **关**。`sameAside=true` `sameLives=true`；只改 `textContent` 和 `.cf-side__content` | 桌面/手机重试成功夹具 |
+| P2-3 重试点区 ≥44×44 | **关**。桌面可见重试 **44×44**，手机 **50×44**；CSS `min-block-size/min-inline-size: var(--cf-hit-touch)` | `measure.json` `desktop-error` / `mobile-error` |
+| P2-4 文案统一 | **关**。两处 live 都是「订单信息读取失败。」；`aria-label`「订单信息」；无「读取 Woo 订单失败」 | 源码 + 夹具 live 文本 |
+| 两处焦点断点 | **过**。重试成功后：1440 焦点在内容第一个 `h2.cf-side__title`（「当前订单」，`tabindex=-1`）；390 焦点在 `.cf-side__toggle`（`aria-expanded=false`） | `desktop-retry-success` / `mobile-retry-success` |
+| 「查看订单详情」 | **过**。买家成功态链接文案即此；商家仍「在 Woo 后台查看」；买家 DOM 无 Woo | `renderAside` 契约 + 重试成功后 `links=["查看订单详情"]` |
+
+同一时刻只有一个 live 可见：桌面 `side-status`，手机 `bar-status`。重试焦点环 `0px 0px 0px 2px rgb(43, 88, 196)`。`retryLock`：进行中连点两次，`fetch_n=1`。
+
+### 修改项
+
+**P0**：无。  
+**P1**：无。  
+**P2**（不阻塞；本轮按规范 **不处理** 5、6）：
+
+1. ~~失败态摘要条 disabled 按钮套 status~~ **已关（0.4.5）**。
+2. ~~重试整块换 aside、桌面不播报~~ **已关（0.4.5）**。
+3. ~~条上「重试」50×24~~ **已关（0.4.5）**。桌面 44×44，手机 50×44。
+4. ~~失败措辞两处不一致 / 买家「在 Woo 查看」~~ **已关（0.4.5）**。
+5. **长 PM 被 cloak 时可能判不出 shop_pm**（0.4.4 原文）：`:has` 管网格；若正文卡片不在 DOM 且 `html.mc-commerce-pm` 丢失，502 失败态不挂。规范写只记录。本轮无 VM 长串，**仍记录**。
+6. **前端证据缺口**：0.4.5 补了失败态焦点环和暗色失败截图（`d1056c6`）；本审补了重试成功两处焦点截图。仍缺暗色展开态、手机普通 PM 对照。规范写只记录。
+- 上轮遗留（不变）：历史订单卡里套卡；侧栏小标题 letter-spacing。
+
+### 证据与局限
+
+- **前端证据**（只读）：`cf/fe-batch1` `96f9e2a` 三文件 + `d1056c6` `docs/fe/s16-error-20261102/`。审计本机重跑 `check.mjs` 全 PASS、`layout.py` `fails=[]`。
+- **审计夹具**：`docs/design-audit/round-2/s16-045-20261102/`（`recheck.mjs` / `recheck.py` / `measure.json` / 6 张 png）。JS 去掉 `apiInitializer` 后在 Chromium 里真实走 `bindPanel` → `load({retry:true})` → `upsertPanel` → `focusAfterRetrySuccess`；`fetch` 在页内打桩（`file://` 拦不到 Playwright route）。工具：Node 23.11、sass、pipx playwright 1.64、Chromium。
+- **没测**：Discourse VM 真 PM、hk 现网 0.4.5（尚未部署）、cloak 长串、axe 重跑、用户自选配色。
+- 过程：第一次用 Playwright `page.route` 拦 `fetch`，`file://` 夹具匹配不到，live 停在「正在重新读取订单信息…」。改成页内 `window.fetch` stub 后重跑，本节数字都来自这一次。
+

@@ -706,6 +706,7 @@
 /* ---------- S16 侧栏摘要条：≥68rem 右栏；<68rem 折叠成正文上方摘要条（默认收起）。照 design 9275572 s15-s18-shop-pm.css ---------- */
 .cf-side__bar {
   display: none;
+  position: relative;
 }
 
 .cf-side__toggle {
@@ -742,10 +743,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.cf-side__bar-sum--error {
-  color: var(--cf-color-danger-fg);
-}
-
 .cf-side__chev {
   flex: none;
   width: var(--cf-size-icon);
@@ -759,19 +756,69 @@
   transform: rotate(180deg);
 }
 
-/* 多一层 .cf-side：压过上方 .cf-side .cf-textbtn 的 padding: 0 */
+/* ---------- S16 失败态（审计 9eb4bc6 P2-1~4 / 0.4.5）：摘要条不是按钮；常驻播报区；重试点区 ≥44×44 ---------- */
+
+.cf-side__live {
+  margin: 0;
+  font-size: var(--cf-font-size-body-sm);
+  line-height: var(--cf-line-height-snug);
+  color: var(--cf-color-text-secondary);
+}
+
+.cf-side__live[data-mc-tone="danger"] {
+  color: var(--cf-color-danger-fg);
+}
+
+/* 非失败态：播报区只给读屏（「订单信息已更新。」不占版面） */
+.cf-side:not([data-mc-state="error"]) .cf-side__live {
+  position: absolute;
+  width: var(--cf-border-width-hairline);
+  height: var(--cf-border-width-hairline);
+  margin: calc(-1 * var(--cf-border-width-hairline));
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 失败态才出现的标题 / 重试；成功态才出现的 toggle */
+.cf-side:not([data-mc-state="error"]) .cf-side__bar-title,
+.cf-side:not([data-mc-state="error"]) .cf-side__notice-title,
+.cf-side:not([data-mc-state="error"]) .cf-side__retry,
+.cf-side[data-mc-state="error"] .cf-side__toggle {
+  display: none;
+}
+
+.cf-side__notice {
+  position: relative;
+}
+
+/* 侧栏失败节：标题 + 状态 + 重试；非失败态只剩隐藏的播报区，不占位 */
+.cf-side:not([data-mc-state="error"]) .cf-side__notice {
+  padding: 0;
+  border: 0;
+}
+
+.cf-side__bar-title {
+  flex: none;
+  font-size: var(--cf-font-size-body-sm);
+  font-weight: var(--cf-font-weight-semibold);
+  color: var(--cf-color-text-primary);
+  white-space: nowrap;
+}
+
+/* 重试：视觉仍是文字按钮，点区用 min-*-size 撑到 --cf-hit-touch（44，WCAG 2.5.5） */
 .cf-side .cf-side__retry {
   flex: none;
+  justify-self: start;
+  min-block-size: var(--cf-hit-touch);
+  min-inline-size: var(--cf-hit-touch);
+  padding: 0;
+}
+
+.cf-side__bar .cf-side__retry {
+  margin-left: auto;
   padding: 0 var(--cf-space-5);
-}
-
-/* 读取失败态：条上不显示展开箭头；重试只在读取失败态出现 */
-.cf-side[data-mc-state="error"] .cf-side__chev {
-  display: none;
-}
-
-.cf-side:not([data-mc-state="error"]) .cf-side__retry {
-  display: none;
 }
 
 .cf-side__toggle:focus-visible,
@@ -820,6 +867,20 @@
     align-items: center;
   }
 
+  /* 失败态摘要条：普通容器「订单信息　订单信息读取失败。　重试」，无箭头、不可展开 */
+  .cf-side[data-mc-state="error"] .cf-side__bar {
+    gap: var(--cf-space-4);
+    padding-left: var(--cf-space-5);
+  }
+
+  .cf-side__bar .cf-side__live {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
   .cf-side[data-mc-expanded="true"] .cf-side__bar {
     border-bottom: var(--cf-border-width-hairline) solid var(--cf-color-border-default);
   }
@@ -828,7 +889,7 @@
     display: none;
   }
 
-  /* 读取失败：条上已有文字和重试，正文区不再展开 */
+  /* 读取失败：条上已有标题、状态和重试，侧栏正文区不展开（其中的播报区随之不播，避免双播） */
   .cf-side[data-mc-state="error"] .cf-side__body {
     display: none;
   }

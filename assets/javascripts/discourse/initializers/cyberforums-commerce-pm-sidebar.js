@@ -11,9 +11,13 @@ import { apiInitializer } from "discourse/lib/api";
  * 事件时间线：从本页帖子正文里的系统卡读（data-mc-card=inquiry|order、p[data-mc-event]），
  *   「事件」与「订单状态」分两列；时间取所在帖子的发帖时间。
  * 状态：无订单 data-mc-state="none"，读取失败 data-mc-state="error" + 重试。
- * S16（design 9275572）：挂成 .container.posts 第一个子元素（网格项 side）；
+ * S16（design 9275572 / 0.4.4）：挂成 .container.posts 第一个子元素（网格项 side）；
  *   ≥68rem 右栏，<68rem 正文上方摘要条（默认收起，toggle 带 aria-expanded / aria-controls）。
  *   读取失败态只在已确认的 shop_pm 串（html.mc-commerce-pm 或正文有系统卡）挂，普通 PM 不挂。
+ * 0.4.5（spec c2f87a8 / 6703705 失败态节，审计 9eb4bc6 P2-1~4）：
+ *   外壳常驻（toggle / 标题 / 两个 .cf-side__live / 重试），显隐只靠 data-mc-state + CSS；
+ *   重试不重建 aside，只改 .cf-side__content、摘要文字和播报区 textContent；
+ *   买家订单链接「查看订单详情」；失败文案统一「订单信息读取失败。」。
  * 只用 class / data-mc-*，颜色字号全在 SCSS 里引用 token。
  */
 
@@ -24,8 +28,19 @@ const CHEV =
   '<svg class="cf-side__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" ' +
   'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
 
+const MSG = {
+  title: "订单信息",
+  fail: "订单信息读取失败。",
+  retrying: "正在重新读取订单信息…",
+  updated: "订单信息已更新。",
+  retry: "重试",
+  viewOrder: "查看订单详情",
+  viewAdmin: "在 Woo 后台查看",
+};
+
 // 当前页的话题 id：异步回调回来时页面可能已切走
 let currentTopicId = null;
+let retryLock = false;
 
 const STATUS = {
   pending: ["待付款", "warning"],
@@ -187,26 +202,40 @@ function orderRow(o) {
   );
 }
 
-// 侧栏外壳：摘要条（<68rem 才显示）+ 正文区
-function shell({ state, label, summary, body }) {
-  const err = state === "error";
-  const st = state ? ` data-mc-state="${state}"` : "";
-  const sumCls = err ? "cf-side__bar-sum cf-side__bar-sum--error" : "cf-side__bar-sum";
-  const sumRole = err ? ' role="status"' : "";
+function liveP(part, text, tone) {
+  const t = tone ? ` data-mc-tone="${esc(tone)}"` : "";
   return (
-    `<aside class="cf-side" id="${PANEL_ID}" data-mc-part="side"${st} data-mc-expanded="false" aria-label="${esc(label)}">` +
-    '<div class="cf-side__bar">' +
-    `<button class="cf-side__toggle" type="button" aria-expanded="false" aria-controls="${BODY_ID}"${err ? " disabled" : ""}>` +
-    `<span class="cf-side__bar-label">${esc(label)}</span>` +
-    `<span class="${sumCls}" data-mc-part="side-summary"${sumRole}>${summary}</span>` +
-    (err ? "" : CHEV) +
-    "</button>" +
-    (err ? '<button class="cf-textbtn cf-textbtn--link cf-side__retry" type="button" data-mc-action="retry">重试</button>' : "") +
-    `</div><div class="cf-side__body" id="${BODY_ID}">${body}</div></aside>`
+    `<p class="cf-side__live" data-mc-part="${part}" role="status" aria-live="polite" aria-atomic="true"${t}>` +
+    `${esc(text || "")}</p>`
   );
 }
 
-export function renderAside(ctx, timeline) {
+// 侧栏外壳：摘要条（<68rem 才显示）+ 正文区。失败态节点常驻，显隐靠 CSS。
+function shell({ state = "", label, summary = "", body = "", live = "", liveTone = "" }) {
+  const st = state ? ` data-mc-state="${esc(state)}"` : "";
+  return (
+    `<aside class="cf-side" id="${PANEL_ID}" data-mc-part="side"${st} data-mc-expanded="false" aria-label="${esc(label)}">` +
+    '<div class="cf-side__bar">' +
+    `<button class="cf-side__toggle" type="button" aria-expanded="false" aria-controls="${BODY_ID}">` +
+    `<span class="cf-side__bar-label">${esc(label)}</span>` +
+    `<span class="cf-side__bar-sum" data-mc-part="side-summary">${summary}</span>` +
+    CHEV +
+    "</button>" +
+    `<span class="cf-side__bar-title">${esc(MSG.title)}</span>` +
+    liveP("bar-status", live, liveTone) +
+    `<button class="cf-textbtn cf-textbtn--link cf-side__retry" type="button" data-mc-action="retry">${esc(MSG.retry)}</button>` +
+    `</div><div class="cf-side__body" id="${BODY_ID}">` +
+    '<div class="cf-side__section cf-side__notice" data-mc-part="side-notice">' +
+    `<h2 class="cf-side__title cf-side__notice-title">${esc(MSG.title)}</h2>` +
+    liveP("side-status", live, liveTone) +
+    `<button class="cf-textbtn cf-textbtn--link cf-side__retry" type="button" data-mc-action="retry">${esc(MSG.retry)}</button>` +
+    "</div>" +
+    `<div class="cf-side__content" data-mc-part="side-content">${body}</div>` +
+    "</div></aside>"
+  );
+}
+
+function successParts(ctx, timeline) {
   const merchant = ctx.role === "merchant";
   const orders = Array.isArray(ctx.orders) ? ctx.orders : [];
   // 当前订单：本会话关联订单里最后一单（orders[] 按关联先后排列）
@@ -242,12 +271,12 @@ export function renderAside(ctx, timeline) {
     if (merchant) {
       const admin = publicUrl(cur.admin_url || links.woo_order_admin);
       if (admin) {
-        curExtra = `<a class="cf-link" data-mc-action="view" href="${esc(admin)}" target="_blank" rel="noopener">在 Woo 后台查看</a>`;
+        curExtra = `<a class="cf-link" data-mc-action="view" href="${esc(admin)}" target="_blank" rel="noopener">${esc(MSG.viewAdmin)}</a>`;
       }
     } else {
       const view = publicUrl(cur.view_url);
       if (view) {
-        curExtra = `<a class="cf-link" data-mc-action="view" href="${esc(view)}" target="_blank" rel="noopener">在 Woo 查看</a>`;
+        curExtra = `<a class="cf-link" data-mc-action="view" href="${esc(view)}" target="_blank" rel="noopener">${esc(MSG.viewOrder)}</a>`;
       }
     }
   } else {
@@ -287,57 +316,113 @@ export function renderAside(ctx, timeline) {
       `#${esc(cur.number || cur.id)} ${statusTag(cur.status, cur.status_label)}` +
       (amt ? ` ${esc(amt)}` : "");
   }
-  return shell({ state: cur ? "" : "none", label, summary, body: sections.join("") });
+  return { state: cur ? "" : "none", label, summary, body: sections.join("") };
+}
+
+function errorParts() {
+  return {
+    state: "error",
+    label: MSG.title,
+    summary: "",
+    body: "",
+    live: MSG.fail,
+    liveTone: "danger",
+  };
+}
+
+export function renderAside(ctx, timeline) {
+  return shell(successParts(ctx, timeline));
 }
 
 export function renderError() {
-  // 角色未知：aria-label / 条标签用「订单信息」；节标题 h2（S14/S16）
-  return shell({
-    state: "error",
-    label: "订单信息",
-    summary: "读取失败",
-    body: section(
-      "side-current",
-      "当前订单",
-      '<p class="cf-side__empty cf-side__empty--error">读取 Woo 订单失败。</p>' +
-        '<button class="cf-textbtn cf-textbtn--link" type="button" data-mc-action="retry">重试</button>'
-    ),
-  });
-}
-
-function isVisible(el) {
-  return !!(el && el.getClientRects().length);
+  return shell(errorParts());
 }
 
 function setExpanded(node, open) {
   const toggle = node.querySelector(".cf-side__toggle");
-  if (!toggle || toggle.disabled) {
+  if (!toggle) {
     return;
   }
   node.setAttribute("data-mc-expanded", open ? "true" : "false");
   toggle.setAttribute("aria-expanded", open ? "true" : "false");
 }
 
-function bindPanel(node, topicId) {
-  const toggle = node.querySelector(".cf-side__toggle");
-  if (toggle) {
-    toggle.addEventListener("click", () =>
-      setExpanded(node, toggle.getAttribute("aria-expanded") !== "true")
-    );
-  }
-  node.querySelectorAll('[data-mc-action="retry"]').forEach((btn) => {
-    btn.addEventListener("click", () => load(topicId, { refocus: true }));
+function setLive(node, text, tone) {
+  node.querySelectorAll(".cf-side__live").forEach((el) => {
+    el.textContent = text || "";
+    if (tone) {
+      el.setAttribute("data-mc-tone", tone);
+    } else {
+      el.removeAttribute("data-mc-tone");
+    }
   });
 }
 
-// 重试后焦点留在面板里（重试按钮或摘要条），不跳到页首
-function refocus(node) {
-  const cands = node.querySelectorAll('[data-mc-action="retry"], .cf-side__toggle');
-  for (const el of cands) {
-    if (isVisible(el) && !el.disabled) {
-      el.focus();
-      return;
+function applyParts(node, parts) {
+  if (parts.state) {
+    node.setAttribute("data-mc-state", parts.state);
+  } else {
+    node.removeAttribute("data-mc-state");
+  }
+  node.setAttribute("aria-label", parts.label);
+  const barLabel = node.querySelector(".cf-side__bar-label");
+  if (barLabel) {
+    barLabel.textContent = parts.label;
+  }
+  const barSum = node.querySelector('[data-mc-part="side-summary"]');
+  if (barSum && parts.summary !== undefined) {
+    barSum.innerHTML = parts.summary;
+  }
+  const content = node.querySelector('[data-mc-part="side-content"]');
+  if (content && parts.body !== undefined) {
+    content.innerHTML = parts.body;
+  }
+  if (parts.live !== undefined) {
+    setLive(node, parts.live, parts.liveTone || "");
+  }
+}
+
+function bindPanel(node) {
+  if (node.getAttribute("data-mc-bound") === "1") {
+    return;
+  }
+  node.setAttribute("data-mc-bound", "1");
+  const toggle = node.querySelector(".cf-side__toggle");
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      if (node.getAttribute("data-mc-state") === "error") {
+        return;
+      }
+      setExpanded(node, toggle.getAttribute("aria-expanded") !== "true");
+    });
+  }
+  node.querySelectorAll('[data-mc-action="retry"]').forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (currentTopicId == null) {
+        return;
+      }
+      load(currentTopicId, { retry: true });
+    });
+  });
+}
+
+function isNarrow() {
+  return window.matchMedia("(width < 68rem)").matches;
+}
+
+function focusAfterRetrySuccess(node) {
+  if (isNarrow()) {
+    setExpanded(node, false);
+    const toggle = node.querySelector(".cf-side__toggle");
+    if (toggle) {
+      toggle.focus();
     }
+    return;
+  }
+  const h2 = node.querySelector(".cf-side__content h2.cf-side__title");
+  if (h2) {
+    h2.setAttribute("tabindex", "-1");
+    h2.focus();
   }
 }
 
@@ -348,21 +433,7 @@ function isShopPm() {
   );
 }
 
-function mountPanel(html, topicId = null) {
-  const old = document.getElementById(PANEL_ID);
-  // 同一话题内重画（接口回来后按正文刷新时间线）保留展开态；换话题 / 进页一律默认收起
-  const keepOpen =
-    !!old &&
-    topicId !== null &&
-    old.getAttribute("data-mc-topic") === String(topicId) &&
-    old.getAttribute("data-mc-expanded") === "true";
-  const hadFocus = !!old && old.contains(document.activeElement);
-  if (old) {
-    old.remove();
-  }
-  if (!html) {
-    return null;
-  }
+function insertHtml(html, topicId) {
   const wrap = document.createElement("div");
   wrap.innerHTML = html;
   const node = wrap.firstElementChild;
@@ -372,7 +443,6 @@ function mountPanel(html, topicId = null) {
   if (topicId !== null) {
     node.setAttribute("data-mc-topic", String(topicId));
   }
-  // S16：.container.posts 第一个子元素（网格项 side）；找不到时退回原挂点
   const grid = document.querySelector(".container.posts");
   const above = document.querySelector(".topic-above-posts");
   const title = document.querySelector("#topic-title, .title-wrapper");
@@ -388,12 +458,42 @@ function mountPanel(html, topicId = null) {
   } else {
     return null;
   }
-  bindPanel(node, topicId);
-  if (keepOpen) {
-    setExpanded(node, true);
+  return node;
+}
+
+function unmountPanel() {
+  const old = document.getElementById(PANEL_ID);
+  if (old) {
+    old.remove();
   }
-  if (hadFocus) {
-    refocus(node);
+}
+
+function upsertPanel(parts, topicId, opts = {}) {
+  const old = document.getElementById(PANEL_ID);
+  const same =
+    !!old &&
+    topicId !== null &&
+    old.getAttribute("data-mc-topic") === String(topicId);
+  const wasError = !!(old && old.getAttribute("data-mc-state") === "error");
+  let node;
+  if (same) {
+    applyParts(old, parts);
+    node = old;
+  } else {
+    if (old) {
+      old.remove();
+    }
+    node = insertHtml(shell(parts), topicId);
+    if (!node) {
+      return null;
+    }
+    bindPanel(node);
+  }
+  if (parts.state === "error") {
+    setExpanded(node, false);
+  }
+  if (opts.retry && wasError && parts.state !== "error") {
+    focusAfterRetrySuccess(node);
   }
   return node;
 }
@@ -404,17 +504,14 @@ function mountError(topicId, opts, tries = 0) {
     return;
   }
   if (isShopPm()) {
-    const node = mountPanel(renderError(), topicId);
-    if (node && opts.refocus) {
-      refocus(node);
-    }
+    upsertPanel(errorParts(), topicId, opts);
     return;
   }
   if (tries < 10) {
     window.setTimeout(() => mountError(topicId, opts, tries + 1), 150);
     return;
   }
-  mountPanel("");
+  unmountPanel();
 }
 
 function siteSettingsEnabled(api) {
@@ -438,6 +535,16 @@ function siteSettingsEnabled(api) {
 }
 
 function load(topicId, opts = {}) {
+  if (opts.retry) {
+    if (retryLock) {
+      return;
+    }
+    retryLock = true;
+    const node = document.getElementById(PANEL_ID);
+    if (node) {
+      setLive(node, MSG.retrying);
+    }
+  }
   fetch(`/marketplace/topics/${topicId}/commerce-context.json`, {
     credentials: "same-origin",
     headers: { Accept: "application/json" },
@@ -453,26 +560,31 @@ function load(topicId, opts = {}) {
         return;
       }
       if (ctx && ctx.notCommerce) {
-        mountPanel("");
+        unmountPanel();
         return;
       }
       if (!ctx || !ctx.ok) {
         mountError(topicId, opts);
         return;
       }
-      const node = mountPanel(renderAside(ctx, collectTimeline()), topicId);
-      if (node && opts.refocus) {
-        refocus(node);
+      const parts = successParts(ctx, collectTimeline());
+      if (opts.retry) {
+        parts.live = MSG.updated;
       }
-      // 帖子流可能晚于接口返回，下一帧再按正文刷新一次时间线
+      upsertPanel(parts, topicId, opts);
       window.requestAnimationFrame(() => {
         if (topicId === currentTopicId && document.getElementById(PANEL_ID)) {
-          mountPanel(renderAside(ctx, collectTimeline()), topicId);
+          upsertPanel(successParts(ctx, collectTimeline()), topicId);
         }
       });
     })
     .catch(() => {
       mountError(topicId, opts);
+    })
+    .finally(() => {
+      if (opts.retry) {
+        retryLock = false;
+      }
     });
 }
 
@@ -481,14 +593,14 @@ export default apiInitializer("1.8.0", (api) => {
     try {
       if (!siteSettingsEnabled(api)) {
         currentTopicId = null;
-        mountPanel("");
+        unmountPanel();
         return;
       }
       const topicCtrl = api.container.lookup("controller:topic");
       const topic = topicCtrl && topicCtrl.model;
       if (!topic || !topic.get("isPrivateMessage")) {
         currentTopicId = null;
-        mountPanel("");
+        unmountPanel();
         return;
       }
       const topicId = topic.get("id");
@@ -500,7 +612,7 @@ export default apiInitializer("1.8.0", (api) => {
     } catch {
       // 侧栏出错不弹 admin 横幅
       try {
-        mountPanel("");
+        unmountPanel();
       } catch {
         /* ignore */
       }

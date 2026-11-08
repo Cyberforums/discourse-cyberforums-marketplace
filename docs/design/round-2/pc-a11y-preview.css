@@ -1,0 +1,31 @@
+/* 评论挂件 AA 色值对照预览（spec-pc-a11y-colors.md），只为对照，不进挂件。
+   每块用 .pv--{light|dark}-{old|new} 设 --pc-* 回退值；组件样式只引用 var(--pc-*)，结构取自 product-comments a65a367 widget.css 的简化版。 */
+.pv--light-old { --pc-ink: #1a1917; --pc-muted: #7a756f; --pc-faint: #b0aaa3; --pc-line: #eeebe7; --pc-paper: #fff; --pc-tile: #faf9f7; --pc-field: #fff; --pc-focus: #d6cfc6; --pc-mark: #356aea; --pv-input-line: var(--pc-line); --pv-btn: var(--pc-mark); --pv-title: #000; }
+.pv--light-new { --pc-ink: #1a1917; --pc-muted: #625e59; --pc-faint: #6e6a65; --pc-line: #eeebe7; --pc-paper: #fff; --pc-tile: #faf9f7; --pc-field: #fff; --pc-focus: #356aea; --pc-mark: #356aea; --pv-input-line: color-mix(in srgb, var(--pc-ink) 50%, var(--pc-field)); --pv-btn: var(--pc-mark); --pv-title: var(--pc-ink); }
+.pv--dark-old { --pc-ink: #ece6dc; --pc-muted: #9c948a; --pc-faint: #6e6861; --pc-line: #322c28; --pc-paper: #1a1714; --pc-tile: #241f1b; --pc-field: #241f1b; --pc-focus: #5a4e44; --pc-mark: #6b8ef5; --pv-input-line: var(--pc-line); --pv-btn: var(--pc-mark); --pv-title: #000; --pv-err: #9a3412; }
+.pv--dark-new { --pc-ink: #ece6dc; --pc-muted: #ada59b; --pc-faint: #969088; --pc-line: #322c28; --pc-paper: #1a1714; --pc-tile: #241f1b; --pc-field: #241f1b; --pc-focus: #6b8ef5; --pc-mark: #6b8ef5; --pv-input-line: color-mix(in srgb, var(--pc-ink) 50%, var(--pc-field)); --pv-btn: color-mix(in srgb, var(--pc-mark) 78%, #000); --pv-title: var(--pc-ink); --pv-err: #fb923c; }
+
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; font: 15px/1.6 "PingFang SC", "Hiragino Sans GB", sans-serif; background: #e9e6e1; color: #1a1917; }
+h1 { margin: 0 0 12px; font-size: 18px; }
+.pv-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pv-cap { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.pv { color: var(--pc-ink); background: var(--pc-paper); border: 1px solid var(--pc-line); border-radius: 8px; overflow: hidden; }
+.pv-head { display: flex; flex-direction: column; padding: 12px 14px; background: var(--pc-tile); border-bottom: 1px solid var(--pc-line); }
+.pv-head strong { color: var(--pv-title); font-weight: 400; font-size: 16px; }
+.pv-head span { color: var(--pc-muted); font-size: 12px; }
+.pv-body { padding: 12px 14px; display: grid; gap: 10px; }
+.pv-sub { margin: 0; color: var(--pc-muted); font-size: 12.5px; }
+.pv-session { margin: 0; padding: 8px 10px; background: var(--pc-tile); border: 1px solid var(--pc-line); border-radius: 6px; color: var(--pc-muted); font-size: 13px; }
+.pv-empty { margin: 0; padding: 12px; border-radius: 8px; background: color-mix(in srgb, var(--pc-tile) 80%, var(--pc-line)); color: var(--pc-muted); text-align: center; font-size: 13px; }
+.pv label { display: grid; gap: 4px; color: var(--pc-muted); font-size: 12.5px; }
+.pv input, .pv textarea { width: 100%; padding: 8px 11px; border: 1px solid var(--pv-input-line); border-radius: 5px; background: var(--pc-field); color: var(--pc-ink); font: inherit; font-size: 14px; }
+.pv input::placeholder, .pv textarea::placeholder { color: var(--pc-faint); opacity: 1; }
+.pv--light-old .pv-focus, .pv--dark-old .pv-focus { outline: none; border-color: color-mix(in srgb, var(--pc-mark) 45%, var(--pc-line)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pc-mark) 12%, transparent); }
+.pv--light-new .pv-focus, .pv--dark-new .pv-focus { border-color: var(--pc-focus); outline: 2px solid var(--pc-focus); outline-offset: 2px; }
+.pv-count { color: var(--pc-faint); font-size: 11.5px; text-align: right; }
+.pv-actions { display: flex; align-items: center; gap: 12px; }
+.pv-btn { padding: 8px 22px; border: 0; border-radius: 5px; background: var(--pv-btn); color: #fff; font: inherit; font-size: 14px; }
+.pv-hint { margin: 0; color: var(--pc-faint); font-size: 11.5px; line-height: 1.4; }
+.pv-status { margin: 0; color: var(--pc-mark); font-size: 13.5px; }
+.pv-status--err { color: var(--pv-err, #9a3412); }

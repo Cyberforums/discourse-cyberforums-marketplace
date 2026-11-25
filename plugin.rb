@@ -2,7 +2,7 @@
 
 # name: discourse-cyberforums-marketplace
 # about: Cyberforums 商城：以文派集市（WooCommerce + MarketKing）为准镜像店铺组（签名 webhook 接收）、店铺资料字段、给聊天中转服务的只读店铺清单、评论访客账号接口、每店超时提醒与会话闲置定时任务
-# version: 0.4.5
+# version: 0.4.6
 # authors: 白泽 (wenpai)
 # url: https://feicode.com/FeiCode/discourse-cyberforums-marketplace
 # required_version: 3.4.0
@@ -45,6 +45,10 @@ after_initialize do
 
   on(:post_created) do |post, _opts, _user|
     CyberforumsMarketplace::ShopThreads.on_post_created(post)
+  end
+
+  on(:user_removed_from_group) do |user, group|
+    CyberforumsMarketplace::ShopGroup.on_user_removed_from_group(user, group)
   end
 
   # Shop metadata: visible to staff and to the shop's own members only.

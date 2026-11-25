@@ -12,6 +12,7 @@ import { pathToFileURL } from "node:url";
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const ROOT = path.resolve(HERE, "../../..");
 const JS = path.join(ROOT, "assets/javascripts/discourse/initializers/cyberforums-commerce-pm-sidebar.js");
+const DECORATE_JS = path.join(ROOT, "assets/javascripts/discourse/initializers/cyberforums-mc-sys-card-decorate.js");
 const SCSS = path.join(ROOT, "assets/stylesheets/cyberforums-commerce-pm-sidebar.scss");
 const PLUGIN = path.join(ROOT, "plugin.rb");
 const TOKENS = path.join(ROOT, "assets/stylesheets/common/cf-tokens.css");
@@ -27,11 +28,12 @@ function ok(cond, msg) {
 }
 
 const jsSrc = fs.readFileSync(JS, "utf8");
+const decorateSrc = fs.readFileSync(DECORATE_JS, "utf8");
 const scssSrc = fs.readFileSync(SCSS, "utf8");
 const pluginSrc = fs.readFileSync(PLUGIN, "utf8");
 
-ok(/version:\s*0\.4\.5/.test(pluginSrc), "plugin.rb version 0.4.5");
-ok(!/version:\s*0\.4\.4/.test(pluginSrc), "plugin.rb 不再是 0.4.4");
+ok(/version:\s*0\.4\.6/.test(pluginSrc), "plugin.rb version 0.4.6");
+ok(!/version:\s*0\.4\.5/.test(pluginSrc), "plugin.rb 不再是 0.4.5");
 ok(jsSrc.includes("查看订单详情"), "买家链接「查看订单详情」");
 ok(jsSrc.includes("在 Woo 后台查看"), "商家后台链接保留「在 Woo 后台查看」");
 ok(!/在 Woo 查看</.test(jsSrc) && !/在 Woo 查看`/.test(jsSrc), "买家文案不再写「在 Woo 查看」");
@@ -126,6 +128,33 @@ ok(merchant.includes('aria-label="客户与订单"'), "商家 aria-label");
 const emptyBuyer = mod.renderAside({ ok: true, role: "buyer", orders: [] }, []);
 ok(emptyBuyer.includes('data-mc-state="none"'), "买家空态 none");
 
+// P2-5（0.4.6）：commerce-context 200 主动补挂 html.mc-commerce-pm，防止长 PM cloak 丢状态
+{
+  const attrs = new Map();
+  const classes = new Set();
+  const fakeDoc = {
+    documentElement: {
+      classList: {
+        add: (c) => classes.add(c),
+        remove: (c) => classes.delete(c),
+        contains: (c) => classes.has(c),
+      },
+      setAttribute: (k, v) => attrs.set(k, String(v)),
+      getAttribute: (k) => (attrs.has(k) ? attrs.get(k) : null),
+      hasAttribute: (k) => attrs.has(k),
+      removeAttribute: (k) => attrs.delete(k),
+    },
+    querySelector: () => null,
+  };
+  mod.markCommercePm(2595, fakeDoc);
+  ok(classes.has("mc-commerce-pm") && attrs.get("data-mc-commerce-topic") === "2595", "P2-5 markCommercePm 补挂 html.mc-commerce-pm 与 topic 标记");
+  mod.clearCommercePm(9999, { doc: fakeDoc });
+  ok(classes.has("mc-commerce-pm") && attrs.get("data-mc-commerce-topic") === "2595", "P2-5 clearCommercePm 不误清其他话题标记");
+  mod.clearCommercePm(2595, { doc: fakeDoc });
+  ok(!classes.has("mc-commerce-pm") && !attrs.has("data-mc-commerce-topic"), "P2-5 clearCommercePm 清理当前商单标记");
+  ok(decorateSrc.includes("data-mc-commerce-topic"), "P2-5 decorate 尊重已确认商单话题标记");
+}
+
 execFileSync("ruby", ["-c", PLUGIN], { stdio: "pipe" });
 ok(true, "ruby -c plugin.rb");
 
@@ -156,5 +185,5 @@ if (failed) {
   console.error(`\n${failed} failed`);
   process.exit(1);
 }
-console.log("\nOK 0.4.5 contract");
+console.log("\nOK 0.4.6 contract");
 console.log("harness", harnessPath);

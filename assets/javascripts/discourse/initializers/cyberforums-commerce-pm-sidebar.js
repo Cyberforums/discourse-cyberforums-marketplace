@@ -23,6 +23,7 @@ import { apiInitializer } from "discourse/lib/api";
 
 const PANEL_ID = "cyberforums-mc-commerce-aside";
 const BODY_ID = "cf-side-body";
+const COMMERCE_TOPIC_ATTR = "data-mc-commerce-topic";
 const COMMERCE_SELECTOR = ".cooked [data-mc-event], .cooked [data-mc-card]";
 const CHEV =
   '<svg class="cf-side__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" ' +
@@ -426,9 +427,37 @@ function focusAfterRetrySuccess(node) {
   }
 }
 
-function isShopPm() {
+// P2-5（0.4.6）：commerce-context 200 时主动补挂 html.mc-commerce-pm 并记录当前商单话题 id，
+// 防止长 PM 滚动虚拟化（cloak）把首帖移出 DOM 后样式与侧栏状态丢失。
+export function markCommercePm(topicId, doc = document) {
+  const html = doc && doc.documentElement;
+  if (!html) {
+    return;
+  }
+  html.classList.add("mc-commerce-pm");
+  if (topicId != null) {
+    html.setAttribute(COMMERCE_TOPIC_ATTR, String(topicId));
+  }
+}
+
+export function clearCommercePm(topicId = null, { force = false, doc = document } = {}) {
+  const html = doc && doc.documentElement;
+  if (!html) {
+    return;
+  }
+  if (topicId == null || html.getAttribute(COMMERCE_TOPIC_ATTR) === String(topicId)) {
+    html.removeAttribute(COMMERCE_TOPIC_ATTR);
+  }
+  if (force || (!html.hasAttribute(COMMERCE_TOPIC_ATTR) && !doc.querySelector(COMMERCE_SELECTOR))) {
+    html.classList.remove("mc-commerce-pm");
+  }
+}
+
+function isShopPm(topicId = currentTopicId) {
+  const html = document.documentElement;
   return (
-    document.documentElement.classList.contains("mc-commerce-pm") ||
+    (topicId != null && html.getAttribute(COMMERCE_TOPIC_ATTR) === String(topicId)) ||
+    html.classList.contains("mc-commerce-pm") ||
     !!document.querySelector(COMMERCE_SELECTOR)
   );
 }
@@ -503,7 +532,7 @@ function mountError(topicId, opts, tries = 0) {
   if (topicId !== currentTopicId) {
     return;
   }
-  if (isShopPm()) {
+  if (isShopPm(topicId)) {
     upsertPanel(errorParts(), topicId, opts);
     return;
   }
@@ -560,6 +589,7 @@ function load(topicId, opts = {}) {
         return;
       }
       if (ctx && ctx.notCommerce) {
+        clearCommercePm(topicId);
         unmountPanel();
         return;
       }
@@ -567,6 +597,7 @@ function load(topicId, opts = {}) {
         mountError(topicId, opts);
         return;
       }
+      markCommercePm(topicId);
       const parts = successParts(ctx, collectTimeline());
       if (opts.retry) {
         parts.live = MSG.updated;
@@ -574,6 +605,7 @@ function load(topicId, opts = {}) {
       upsertPanel(parts, topicId, opts);
       window.requestAnimationFrame(() => {
         if (topicId === currentTopicId && document.getElementById(PANEL_ID)) {
+          markCommercePm(topicId);
           upsertPanel(successParts(ctx, collectTimeline()), topicId);
         }
       });
@@ -593,6 +625,7 @@ export default apiInitializer("1.8.0", (api) => {
     try {
       if (!siteSettingsEnabled(api)) {
         currentTopicId = null;
+        clearCommercePm();
         unmountPanel();
         return;
       }
@@ -600,12 +633,22 @@ export default apiInitializer("1.8.0", (api) => {
       const topic = topicCtrl && topicCtrl.model;
       if (!topic || !topic.get("isPrivateMessage")) {
         currentTopicId = null;
+        clearCommercePm(null, { force: true });
         unmountPanel();
         return;
       }
       const topicId = topic.get("id");
       if (!topicId) {
         return;
+      }
+      const html = document.documentElement;
+      const confirmedTopic = html.getAttribute(COMMERCE_TOPIC_ATTR);
+      if (confirmedTopic === String(topicId)) {
+        html.classList.add("mc-commerce-pm");
+      } else if (confirmedTopic) {
+        clearCommercePm(null, { force: true });
+      } else {
+        clearCommercePm();
       }
       currentTopicId = topicId;
       load(topicId);

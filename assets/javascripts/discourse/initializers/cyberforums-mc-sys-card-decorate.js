@@ -307,12 +307,28 @@ export function decorateMcCooked(element) {
   decorateLegacySysCards(element);
 }
 
+const COMMERCE_TOPIC_ATTR = "data-mc-commerce-topic";
 const COMMERCE_SELECTOR =
   ".cooked [data-mc-event], .cooked [data-mc-card], .d-editor-preview [data-mc-event], .d-editor-preview [data-mc-card]";
 
+function currentPmTopicId(api) {
+  try {
+    const topicCtrl = api.container.lookup("controller:topic");
+    const topic = topicCtrl && topicCtrl.model;
+    if (topic && topic.get("isPrivateMessage")) {
+      return topic.get("id");
+    }
+  } catch {
+    /* ignore */
+  }
+  return null;
+}
+
 function syncCommercePmFlag() {
-  const has = !!document.querySelector(COMMERCE_SELECTOR);
-  document.documentElement.classList.toggle("mc-commerce-pm", has);
+  const html = document.documentElement;
+  const confirmed = html.hasAttribute(COMMERCE_TOPIC_ATTR);
+  const has = confirmed || !!document.querySelector(COMMERCE_SELECTOR);
+  html.classList.toggle("mc-commerce-pm", has);
 }
 
 export default apiInitializer("1.8.0", (api) => {
@@ -328,8 +344,18 @@ export default apiInitializer("1.8.0", (api) => {
   );
 
   api.onPageChange(() => {
-    // 先清掉；帖子流渲染时 decorateCookedElement 会重新设上
-    document.documentElement.classList.remove("mc-commerce-pm");
+    const html = document.documentElement;
+    const topicId = currentPmTopicId(api);
+    const confirmedTopic = html.getAttribute(COMMERCE_TOPIC_ATTR);
+    if (!topicId || (confirmedTopic && confirmedTopic !== String(topicId))) {
+      html.removeAttribute(COMMERCE_TOPIC_ATTR);
+      html.classList.remove("mc-commerce-pm");
+    } else if (confirmedTopic === String(topicId)) {
+      html.classList.add("mc-commerce-pm");
+    } else {
+      // 未经 commerce-context 确认的新话题：先清掉，帖子流或侧栏接口回来后会设上
+      html.classList.remove("mc-commerce-pm");
+    }
     window.requestAnimationFrame(syncCommercePmFlag);
   });
 });

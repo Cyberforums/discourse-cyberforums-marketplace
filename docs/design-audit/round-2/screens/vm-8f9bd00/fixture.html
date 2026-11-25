@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VM AA fixture · 8f9bd00</title>
+<!-- Discourse default color schemes pulled from wenpai VM 2026-10-30 -->
+<link id="scheme" rel="stylesheet" href="d-light.css" />
+<link rel="stylesheet" href="plugin-cf.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: var(--secondary); color: var(--primary); font-family: system-ui, sans-serif; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+  .meta { font-size: 12px; opacity: 0.75; margin-bottom: 16px; }
+  .cooked { background: transparent; }
+  h1 { font-size: 18px; margin: 0 0 12px; }
+  .grid { display: grid; gap: 16px; }
+  .cf-demo-card {
+    max-width: var(--cf-size-card-max);
+    padding: var(--cf-space-5);
+    background: var(--cf-color-card-bg);
+    border: 1px solid var(--cf-color-card-border);
+    border-radius: var(--cf-radius-lg);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-font-family-ui);
+    font-size: var(--cf-font-size-body-sm);
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .label { font-size: 12px; color: var(--cf-color-text-secondary); min-width: 4.5rem; }
+</style>
+</head>
+<body>
+<main class="wrap" id="main">
+  <p class="meta" id="meta">scheme=<span id="scheme-name">light-default</span> · tip=8f9bd00 · plugin 0.4.0</p>
+  <h1>商务卡状态色 AA 夹具（Discourse 配色 + 插件 CSS）</h1>
+
+  <div class="cooked grid">
+    <!-- 旧卡：双 class（白名单 decorate 后形态） -->
+    <div class="mc-sys-card mc-sys-card--status" data-mc-card="status" data-mc-event="status_changed" role="article">
+      <div class="mc-sys-card__head">系统事件 · 订单状态</div>
+      <div class="mc-sys-card__body">
+        <div class="mc-sys-card__row"><span class="mc-sys-card__k">订单</span><span class="mc-sys-card__v">#10482</span></div>
+        <div class="mc-sys-card__row"><span class="mc-sys-card__k">状态</span>
+          <span class="row">
+            <span class="mc-badge mc-badge--pending">待付款</span>
+            <span class="mc-badge mc-badge--hold">挂起</span>
+            <span class="mc-badge mc-badge--processing">处理中</span>
+            <span class="mc-badge mc-badge--done">已完成</span>
+            <span class="mc-badge mc-badge--fail">失败</span>
+            <span class="mc-badge mc-badge--cancel">已取消</span>
+            <span class="mc-badge mc-badge--refund">退款</span>
+            <span class="mc-badge mc-badge--draft">草稿</span>
+            <span class="mc-badge mc-badge--muted">其它</span>
+          </span>
+        </div>
+      </div>
+      <div class="mc-sys-card__actions">
+        <a class="mc-sys-card__btn" id="old-btn" href="#pay">查看订单</a>
+      </div>
+      <p class="mc-sys-card__foot">旧卡双 class · mc-sys-card--status</p>
+    </div>
+
+    <div class="mc-sys-card mc-sys-card--paid" data-mc-card="paid" data-mc-event="order_paid" role="article">
+      <div class="mc-sys-card__head">付款成功</div>
+      <div class="mc-sys-card__body">
+        <p class="mc-sys-card__prose">买家已付款，等待商家发货。</p>
+        <div class="mc-sys-card__row"><span class="mc-sys-card__k">金额</span><span class="mc-sys-card__v">¥128.00</span></div>
+      </div>
+      <div class="mc-sys-card__actions"><a class="mc-sys-card__btn" href="#o">订单详情</a></div>
+    </div>
+
+    <div class="mc-sys-card mc-sys-card--inquire" data-mc-card="inquire" data-mc-event="inquire" role="article">
+      <div class="mc-sys-card__head">询商</div>
+      <div class="mc-sys-card__media"><div class="mc-sys-card__img" role="img" aria-label="商品图" style="background:var(--cf-color-bg-muted)"></div></div>
+      <div class="mc-sys-card__body">
+        <p class="mc-sys-card__salute">你好，想咨询这款插件的授权范围。</p>
+        <div class="mc-sys-card__row"><span class="mc-sys-card__k">商品</span><span class="mc-sys-card__v">示例插件 Pro</span></div>
+      </div>
+    </div>
+
+    <!-- 新 cf-* 状态 -->
+    <div class="cf-demo-card" data-mc-card="order" role="article">
+      <div class="label">新 cf-status 五档（订单卡）</div>
+      <div class="row">
+        <span class="cf-status" data-mc-tone="warning">待付款</span>
+        <span class="cf-status" data-mc-tone="info">处理中</span>
+        <span class="cf-status" data-mc-tone="success">已完成</span>
+        <span class="cf-status" data-mc-tone="danger">失败</span>
+        <span class="cf-status">中性</span>
+      </div>
+      <p class="mc-sys-card__prose" style="margin-top:12px">事件与 Woo status 分两列；侧栏只显示当前态。</p>
+      <a class="cf-link" href="#x">查看更多</a>
+    </div>
+
+    <p data-mc-event="status_changed" role="status" class="mc-sys-card__foot">系统事件行 · role=status</p>
+  </div>
+</main>
+<script>
+  // query: ?theme=light|dark|dark-gap
+  // light: Discourse light-default, no data-theme
+  // dark: Discourse Dark + data-theme=dark (设计暗色 token）
+  // dark-gap: Discourse Dark, NO data-theme（真实站目前挂点缺口）
+  const q = new URLSearchParams(location.search);
+  const theme = q.get('theme') || 'light';
+  const link = document.getElementById('scheme');
+  const html = document.documentElement;
+  if (theme === 'light') {
+    link.href = 'd-light.css';
+    html.removeAttribute('data-theme');
+    document.getElementById('scheme-name').textContent = 'light-default (Discourse) + cf :root';
+  } else if (theme === 'dark') {
+    link.href = 'd-dark.css';
+    html.setAttribute('data-theme', 'dark');
+    document.getElementById('scheme-name').textContent = 'Dark#13 (Discourse) + data-theme=dark';
+  } else if (theme === 'dark-gap') {
+    link.href = 'd-dark.css';
+    html.removeAttribute('data-theme');
+    document.getElementById('scheme-name').textContent = 'Dark#13 (Discourse) WITHOUT data-theme (gap)';
+  }
+</script>
+</body>
+</html>

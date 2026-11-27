@@ -601,9 +601,31 @@
 
 .cf-side__title {
   font-size: var(--cf-font-size-caption);
-  font-weight: var(--cf-font-weight-semibold);
+  font-weight: var(--cf-font-weight-regular);
   color: var(--cf-color-text-secondary);
-  letter-spacing: var(--cf-letter-spacing-wide);
+  letter-spacing: var(--cf-letter-spacing-normal);
+}
+
+/* 0.4.7：消除侧栏历史订单卡套卡（去掉内层卡片边框、底色、圆角与重复左右内边距，改为轻量分隔行） */
+.cf-side .cf-order-list {
+  gap: var(--cf-space-0);
+}
+
+.cf-side .cf-order-list__msg {
+  padding: var(--cf-space-0);
+}
+
+.cf-side .cf-order-row,
+.cf-side .cf-order-row.cf-order-row--compact {
+  gap: var(--cf-space-2);
+  padding: var(--cf-space-4) var(--cf-space-0);
+  background: transparent;
+  border: 0;
+  border-radius: var(--cf-radius-none);
+}
+
+.cf-side .cf-order-row + .cf-order-row {
+  border-top: var(--cf-border-width-hairline) solid var(--cf-color-border-default);
 }
 
 .cf-side__facts {

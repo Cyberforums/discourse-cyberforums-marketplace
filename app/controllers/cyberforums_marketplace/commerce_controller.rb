@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+require "json"
+require "net/http"
+require "openssl"
+require "uri"
+
 module ::CyberforumsMarketplace
   # C4: Discourse-native PM sidebar. Viewer must already see the PM; then proxy
   # to marketplace-chat with flush token (server-side only).
@@ -46,6 +51,10 @@ module ::CyberforumsMarketplace
       render json: JSON.parse(res.body)
     rescue JSON::ParserError
       render json: { ok: false, code: "upstream_bad_json" }, status: 502
+    rescue Net::OpenTimeout, Net::ReadTimeout, Timeout::Error
+      render json: { ok: false, code: "upstream_timeout" }, status: 504
+    rescue SocketError, IOError, SystemCallError, OpenSSL::SSL::SSLError, Net::ProtocolError
+      render json: { ok: false, code: "upstream_unreachable" }, status: 502
     end
   end
 end

@@ -40,7 +40,7 @@ NEW = {
 FIELD_LINE_P = 50          # 输入框边框：color-mix(in srgb, var(--pc-ink) 50%, var(--pc-field))
 BTN_DARK_P, BTN_DARK_HOVER_P = 78, 66   # 暗色发表按钮底：color-mix(in srgb, var(--pc-mark) 78%, #000)；悬停 66%
 LIGHT_BTN_HOVER_P = 88     # 亮色悬停沿用现值 color-mix(mark 88%, #000)
-STATUS_DARK = dict(err="#fb923c", warn="#fbbf24", over="#fbbf24")   # 暗色下 .pc-status[data-kind=err] / .pc-count-warn（现值 #9a3412 / #92400e 只有 2.2–2.5；负责人 10-30 已定，纳入 --check）
+STATUS_DARK = dict(err="#fb923c", warn="#fbbf24", over="#f2958b")   # 暗色下 .pc-status[data-kind=err] / .pc-count-warn / .pc-count-over（over 使用与 --cf-color-danger-fg-dark 一致的高对比暗色红，清晰区分于琥珀黄 warn）
 
 def bgs(t):
     return {

@@ -14,7 +14,10 @@ const ROOT = path.resolve(HERE, "../../..");
 const JS = path.join(ROOT, "assets/javascripts/discourse/initializers/cyberforums-commerce-pm-sidebar.js");
 const DECORATE_JS = path.join(ROOT, "assets/javascripts/discourse/initializers/cyberforums-mc-sys-card-decorate.js");
 const SCSS = path.join(ROOT, "assets/stylesheets/cyberforums-commerce-pm-sidebar.scss");
+const BRIDGE_SCSS = path.join(ROOT, "assets/stylesheets/common/cf-discourse-color-bridge.scss");
 const PLUGIN = path.join(ROOT, "plugin.rb");
+const COMMERCE_CTRL = path.join(ROOT, "app/controllers/cyberforums_marketplace/commerce_controller.rb");
+const COMMERCE_SPEC = path.join(ROOT, "spec/requests/commerce_controller_spec.rb");
 const TOKENS = path.join(ROOT, "assets/stylesheets/common/cf-tokens.css");
 
 let failed = 0;
@@ -30,10 +33,11 @@ function ok(cond, msg) {
 const jsSrc = fs.readFileSync(JS, "utf8");
 const decorateSrc = fs.readFileSync(DECORATE_JS, "utf8");
 const scssSrc = fs.readFileSync(SCSS, "utf8");
+const bridgeSrc = fs.readFileSync(BRIDGE_SCSS, "utf8");
 const pluginSrc = fs.readFileSync(PLUGIN, "utf8");
 
-ok(/version:\s*0\.4\.6/.test(pluginSrc), "plugin.rb version 0.4.6");
-ok(!/version:\s*0\.4\.5/.test(pluginSrc), "plugin.rb 不再是 0.4.5");
+ok(/version:\s*0\.4\.7/.test(pluginSrc), "plugin.rb version 0.4.7");
+ok(!/version:\s*0\.4\.6/.test(pluginSrc), "plugin.rb 不再是 0.4.6");
 ok(jsSrc.includes("查看订单详情"), "买家链接「查看订单详情」");
 ok(jsSrc.includes("在 Woo 后台查看"), "商家后台链接保留「在 Woo 后台查看」");
 ok(!/在 Woo 查看</.test(jsSrc) && !/在 Woo 查看`/.test(jsSrc), "买家文案不再写「在 Woo 查看」");
@@ -51,6 +55,19 @@ ok(scssSrc.includes("min-block-size: var(--cf-hit-touch)"), "重试点区 --cf-h
 ok(scssSrc.includes('.cf-side[data-mc-state="error"] .cf-side__toggle'), "失败态 CSS 藏 toggle");
 ok(scssSrc.includes("clip-path: inset(50%)"), "非失败态 live clip");
 ok(!scssSrc.includes("cf-side__bar-sum--error"), "SCSS 去掉 bar-sum--error");
+ok(
+  /\.cf-side__title\s*\{[^}]*font-weight:\s*var\(--cf-font-weight-regular\)/.test(scssSrc) &&
+    /\.cf-side__title\s*\{[^}]*letter-spacing:\s*var\(--cf-letter-spacing-normal\)/.test(scssSrc),
+  "0.4.7 侧栏小标题使用 400 字重与 normal 字距"
+);
+ok(!scssSrc.includes("--cf-letter-spacing-wide"), "0.4.7 侧栏样式不再使用 wide 字距标签腔");
+ok(
+  scssSrc.includes(".cf-side .cf-order-row.cf-order-row--compact") &&
+    scssSrc.includes(".cf-side .cf-order-row + .cf-order-row"),
+  "0.4.7 侧栏历史订单消除卡套卡，改为轻量分隔行"
+);
+ok(!/gradient/i.test(scssSrc), "侧栏样式无渐变");
+ok(bridgeSrc.includes("light-dark("), "配色桥保留 light-dark(...)");
 
 const stub = jsSrc.replace(
   'import { apiInitializer } from "discourse/lib/api";',
@@ -157,6 +174,10 @@ ok(emptyBuyer.includes('data-mc-state="none"'), "买家空态 none");
 
 execFileSync("ruby", ["-c", PLUGIN], { stdio: "pipe" });
 ok(true, "ruby -c plugin.rb");
+execFileSync("ruby", ["-c", COMMERCE_CTRL], { stdio: "pipe" });
+ok(true, "ruby -c commerce_controller.rb");
+execFileSync("ruby", ["-c", COMMERCE_SPEC], { stdio: "pipe" });
+ok(true, "ruby -c commerce_controller_spec.rb");
 
 const compiled = path.join(HERE, "harness.css");
 execFileSync("sass", ["--no-source-map", SCSS, compiled], { stdio: "pipe" });
@@ -185,5 +206,5 @@ if (failed) {
   console.error(`\n${failed} failed`);
   process.exit(1);
 }
-console.log("\nOK 0.4.6 contract");
+console.log("\nOK 0.4.7 contract");
 console.log("harness", harnessPath);

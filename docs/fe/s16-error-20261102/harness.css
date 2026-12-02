@@ -4,7 +4,7 @@
  * 依据 cf-design round-1 定稿（a2592d5）：docs/design/round-1/{README.md, base.css, direction-A.css}。
  * 规则：颜色 / 字号 / 间距 / 圆角只引用 common/cf-tokens.css 里的 var(--cf-*)；
  *       只选 class 或 data-mc-*，不用序号伪类等结构选择器；无渐变、无色条、无阴影（focus 环除外）。
- * 方向 A 已拍板，所以 direction-A.css 里 [data-direction="A"] 的覆盖直接并进来，不再挂 data-direction。
+ * 方向 A 已定案，所以 direction-A.css 里 [data-direction="A"] 的覆盖直接并进来，不再挂 data-direction。
  * 作用域：.cooked / .d-editor-preview（帖子正文与预览）和 .cf-side（侧栏），
  *         多一层作用域是为了压过 Discourse 的 .cooked p / .cooked a 默认样式。
  */

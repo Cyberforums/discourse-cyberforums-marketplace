@@ -1,7 +1,7 @@
 # 设计审计 round-1 · 方向 A 第一批（① 咨询商品 ② 订单售后）
 
 审计：cf-audit（只读，未改稿）· 2026-10-30 · 对象：`docs/design/round-1/`（未提交版本，00:34 截图）
-基线：round-0 现网 64/100
+基线：round-0 线上 64/100
 
 ## 结论：86/100，及格（≥85），带 4 条必改后才可进前端
 
@@ -46,7 +46,7 @@ round-0 的 7 条全部清掉：毛玻璃悬浮钮、大圆角大阴影、系统
 ## 方法
 
 - 截图：直接审 cf-design 交付的 6 张 PNG。
-- axe-core 4.10.2 + Chrome headless，对 `direction-A.html?screen=inquiry|aftersales|parts` × 亮/暗 跑（在审计机副本上只读运行，结果不落盘）。
+- axe-core 4.10.2 + Chrome headless，对 `direction-A.html?screen=inquiry|aftersales|parts` × 亮/暗 跑（在审计机副本上只读运行，结果不存盘）。
 - 对比度按 tokens.css 计算。
 
 ---

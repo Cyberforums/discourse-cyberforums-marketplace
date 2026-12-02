@@ -1,10 +1,10 @@
 # Cyberforums 商务界面 · 设计 round-2（cf-design）
 
-> **用户已拍板方案 A（10-30）**；本稿为 round-2（在 round-1 定稿上增量）。
+> **用户已确认方案 A（10-30）**；本稿为 round-2（在 round-1 定稿上增量）。
 > round-1 目录保留不动，作为历史定稿。
 > 状态：方向 A（货架 IM）**第二批**：① 咨询商品、② 订单售后（按负责人 10-30 定稿修订）、③ 售前留资、④ 商家三栏（Discourse PM，含询商 / 订单 / 售后三种私信版式），以及子页面「我的订单 / 订单详情 / 售后」。全部为**示例数据**。
 > 这些是本地设计稿：没有提交，没有 `git add`，也没有切分支；插件里那 3 个未提交文件没有碰。
-> 字段按 `~/grokbot-memory/teams/cyberforums/API-CONTRACT-cf-woo-r1.md`（负责人 10-30 00:35 拍板）对齐。
+> 字段按 `~/grokbot-memory/teams/cyberforums/API-CONTRACT-cf-woo-r1.md`（负责人 10-30 00:35 确认）对齐。
 
 ## round-2 变更（2026-10-30）
 
@@ -157,7 +157,7 @@ round-2 新增：`merchant-qr` `offline-notice` `inbox-unread`。
 | R2 餐厅客单 | 衬线店名 + 点划线（当时最推荐） | 没选 |
 | R3 短笺 | 用完整句子，左侧压线 | 被选中，和 R1 组合 |
 | R4 展签 / R5 价签纸 | 博物馆标签 / 价格做主视觉 | 没选 |
-| **R1+R3（现网）** | 锯齿 clip-path、居中店名、衬线斜体问候、等宽 11.5px、投影 | 用户说「就是你说的类型」，之后上线。审计基线 64/100 |
+| **R1+R3（线上）** | 锯齿 clip-path、居中店名、衬线斜体问候、等宽 11.5px、投影 | 用户说「就是你说的类型」，之后上线。审计基线 64/100 |
 
 结论：用户反感的是「模板味」，也就是渐变、色条、实心蓝和胶囊徽章；他想要的是「像实物一样克制、读起来舒服」。A 方向从第二点出发，又不照搬小票的锯齿和投影。
 
@@ -222,7 +222,7 @@ round-2 新增：`merchant-qr` `offline-notice` `inbox-unread`。
 
 ## 组件 → class / data 钩子（给 cf-frontend）
 
-钩子前缀统一为 `data-mc-*`（上一批的旧前缀已全部改名；token 前缀 `--cf-*` 不变）。CSS 只选 class，HTML 同时带 `data-mc-*`：Discourse cooked 会剥掉 class，decorate JS 按 `data-mc-*` 回填（现网 `data-mc-event` 已是先例）。禁用 nth-child 等结构选择器。
+钩子前缀统一为 `data-mc-*`（上一批的旧前缀已全部改名；token 前缀 `--cf-*` 不变）。CSS 只选 class，HTML 同时带 `data-mc-*`：Discourse cooked 会剥掉 class，decorate JS 按 `data-mc-*` 回填（线上 `data-mc-event` 已是先例）。禁用 nth-child 等结构选择器。
 
 ### 渲染位置（帖子正文 cooked vs JS 外壳）
 
@@ -314,7 +314,7 @@ round-2 新增：`merchant-qr` `offline-notice` `inbox-unread`。
 
 ## 每个组件需要的数据字段（对齐 cf-woo 契约 r1）
 
-标记：**有** = 现网已有；**契约已定** = 负责人 10-30 00:35 拍板，可选字段；**待确认** = 需要对应成员回复。
+标记：**有** = 线上已有；**契约已定** = 负责人 10-30 00:35 确认，可选字段；**待确认** = 需要对应成员回复。
 
 | 组件 | 字段 | 状态 |
 |---|---|---|

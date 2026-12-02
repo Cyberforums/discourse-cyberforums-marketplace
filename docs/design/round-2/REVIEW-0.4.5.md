@@ -5,7 +5,7 @@
 实现：`cf/fe-batch1` **`96f9e2a`**（`cyberforums-commerce-pm-sidebar.js` / `.scss` / `plugin.rb` **0.4.5**）+ **`d1056c6`**（`docs/fe/s16-error-20261102/`）。  
 审计：`cf/audit-045` **`8a11320`** 94/100。上轮 0.4.4 复审 `9eb4bc6` 90/100，P2×6。
 
-## 结论：通过。P2-1～4 与买家链接按 `c2f87a8` 落地；审计 94/100 采纳。无新 P0/P1。
+## 结论：通过。P2-1～4 与买家链接按 `c2f87a8` 完成；审计 94/100 采纳。无新 P0/P1。
 
 | 项 | 裁定 |
 |---|---|
@@ -65,7 +65,7 @@
 | 审计 | `cf/audit-045` `8a11320` `docs/design-audit/round-2/FIXES.md` §0.4.5 + `s16-045-20261102/measure.json` |
 | 本机契约 | `node docs/fe/s16-error-20261102/check.mjs` → 48 PASS（2026-11-02） |
 
-没测：Discourse VM 真 PM、hk 现网 0.4.5（未部署）、cloak 长串、axe 重跑。上 hk 仍等本页回复框之后，由负责人部署。
+没测：Discourse VM 真 PM、hk 线上 0.4.5（未部署）、cloak 长串、axe 重跑。上 hk 仍等本页回复框之后，由负责人部署。
 
 ## 给负责人
 

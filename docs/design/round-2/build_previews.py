@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """生成 direction-A.html（round-1 第二批）。
 组件 DOM、class 与 data-mc-* 钩子是给 cf-frontend 的唯一标记契约；B / C 以后只换 direction-*.css。
-字段按 ~/grokbot-memory/teams/cyberforums/API-CONTRACT-cf-woo-r1.md（负责人 10-30 00:35 拍板）对齐。
+字段按 ~/grokbot-memory/teams/cyberforums/API-CONTRACT-cf-woo-r1.md（负责人 10-30 00:35 确认）对齐。
 用法：python3 build_previews.py
 """
 import itertools

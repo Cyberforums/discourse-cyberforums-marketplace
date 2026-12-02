@@ -18,7 +18,7 @@
 
 | # | 元素 / 选择器 | 登录态真实表现（推导） | 夹具 / 规范预期 | 影响 | 建议修法（只改本插件、只引 token） | 优先级 | 需真登录确认 |
 |---|---|---|---|---|---|---|---|
-| 1 | 侧栏双挂：插件 `#PANEL_ID` + hk 主题组件 id=45 `mc-commerce-pm-sidebar-hotfix`（reconcile §38） | 侧栏只在登录态 PM 出（匿名 404），hotfix 仍 enabled → 两套 initializer 同 id 互删/双请求，竞态下闪烁或出旧样式 | 只有插件一套 | 视觉闪烁 / 可能旧硬编码色 | 不改插件；负责人走 D 清理（禁用 id=45）。插件侧可选：mount 前 `data-mc-owner="plugin"` 判重（待拍板） | **P0** | 是 |
+| 1 | 侧栏双挂：插件 `#PANEL_ID` + hk 主题组件 id=45 `mc-commerce-pm-sidebar-hotfix`（reconcile §38） | 侧栏只在登录态 PM 出（匿名 404），hotfix 仍 enabled → 两套 initializer 同 id 互删/双请求，竞态下闪烁或出旧样式 | 只有插件一套 | 视觉闪烁 / 可能旧硬编码色 | 不改插件；负责人走 D 清理（禁用 id=45）。插件侧可选：mount 前 `data-mc-owner="plugin"` 判重（待确认） | **P0** | 是 |
 | 2 | 精简皮肤隐藏表 `.post-controls .actions .share` | 2026.10 默认 `post_menu = read\|like\|copyLink\|flag\|edit\|bookmark\|delete\|admin\|reply`，**无 share**；`post-action-menu__copy-link` 未在隐藏表 → 每楼仍有「复制链接」 | 规范：只留回复 | 噪音 | 隐藏表加 `.post-action-menu__copy-link`；`.share` 保留兼容 | P1 | 是（看 hk 实际 post_menu 设置） |
 | 3 | `.post-controls .actions .show-more-actions` 被隐藏 | 编辑/删除/书签/举报/admin 都收在 show-more 里 → 商家/买家**无法编辑自己帖、无法举报**，staff 无 admin 菜单 | 规范只说藏点赞/楼层噪音 | 功能回归 | 不藏 show-more；改为只藏其中的 `.post-action-menu__bookmark`/`__flag`（若设计要藏）。需 cf-design 定 | P1 | 是 |
 | 4 | 点赞：`.post-controls .actions .like` / `.post-action-menu__like` | 已赞时 class 是 `has-like` 不是 `like`，靠 `__like` 兜住；但 `post-action-menu__like-count`（double-button）与 `post-action-menu__read`（已读计数）未藏 | 无点赞痕迹 | 噪音（小） | 加 `.post-action-menu__like-count`；`__read` 是否留（IM「已读」有价值）交设计定 | P2 | 是 |
@@ -31,14 +31,14 @@
 | 11 | 用户偏好配色（登录用户可选 亮/暗/自动、自定义 scheme） | bridge 跟 `--scheme-type` + `light-dark()`；自动模式两份 color_definitions 带 media，理论 OK；但自定义 scheme 的 `--secondary` 若非 #fff/#222，状态色 light-dark 固定值对 card-bg 的 AA 未测 | 夹具只测 light-default / Dark#13 | AA | 登录后各 scheme 跑一轮 axe；必要时状态 bg 改 `color-mix` 基于 `--secondary`（需设计/token 出值） | P1 | 是 |
 | 12 | bridge 内 `light-dark(#hex, #hex)` | 色值是从 cf-tokens 抄的硬编码，tokens 改了 bridge 不跟 | 规范：一律引 token；tokens 唯一来源 | 维护 / 漂移 | 让 cf-design 的 `build_tokens.py` 产出 `--cf-color-*-light/-dark` 对，bridge 改 `light-dark(var(..-light), var(..-dark))` | P2 | 否 |
 | 13 | 商家侧栏访客显示 `display_name \|\| "访客"` | 访客显示原名或「访客」 | 规范：「访客 · 哈希前 6 位」 | 信息层级 / 一致性 | 用 BFF 返回的短哈希拼；需 cf-woo 确认字段 | P2 | 是（商家账号） |
-| 14 | composer（登录态独有）：`.d-editor-preview` 内卡片 | 卡样式进预览 OK；但 composer 本体、`.reply-to` 头、草稿保存提示仍是 Discourse 默认，和 IM 皮落差大 | 规范 `.cf-pm__composer` | 视觉 | 本轮不动；等 PM 整页 IM 化方案拍板 | P2 | 是 |
+| 14 | composer（登录态独有）：`.d-editor-preview` 内卡片 | 卡样式进预览 OK；但 composer 本体、`.reply-to` 头、草稿保存提示仍是 Discourse 默认，和 IM 皮落差大 | 规范 `.cf-pm__composer` | 视觉 | 本轮不动；等 PM 整页 IM 化方案确认 | P2 | 是 |
 | 15 | `.more-topics__container`（PM 底部「其他消息」） | 登录态 PM 底部列出用户其它私信 | IM 皮无此块 | 噪音 | 设计定是否藏 | P2 | 是 |
 
 ## 2. 需真登录才能确认
 
 #1 #2 #3 #4 #5 #6 #7 #8 #9 #11 #13 #14 #15（共 13 条）。前提二选一，都需用户批：
 - a) VM 本地：同步 0.4.2 到 `~/discourse-dev/plugins-src` + 重编样式 + 用 dev 测试账号造 1 买家 1 商家 shop_pm（写**本地**库）；
-- b) 现网 meta 由用户本人登录看 `/t/2593`，审计按清单截四套。
+- b) 线上 meta 由用户本人登录看 `/t/2593`，审计按清单截四套。
 
 ## 3. 未做
 

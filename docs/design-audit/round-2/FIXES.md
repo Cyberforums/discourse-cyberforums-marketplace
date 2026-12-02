@@ -103,7 +103,7 @@
 | 场景 | 观感 | 徽章 AA | axe |
 |---|---|---|---|
 | `dark`：Dark#13 + 人为加 `data-theme=dark` | 暗卡 + 暗状态色（设计意图） | 全 PASS | link-in-text-block×1（夹具链靠近正文，非生产必现） |
-| `dark-gap`：Dark#13 **不加** `data-theme`（更接近现网 Discourse 暗色） | **白卡/亮色徽章浮在深灰页上** | 徽章字色仍 PASS（仍是亮 token） | **color-contrast×1** + link-in-text-block×1 |
+| `dark-gap`：Dark#13 **不加** `data-theme`（更接近线上 Discourse 暗色） | **白卡/亮色徽章浮在深灰页上** | 徽章字色仍 PASS（仍是亮 token） | **color-contrast×1** + link-in-text-block×1 |
 
 **建议（亮/暗各自取值，不改 Discourse 配色表）：**
 
@@ -293,8 +293,8 @@ axe 残余仅夹具 `link-in-text-block`×1（非生产必现；与既往一致�
 ### 判定
 
 - **S13b（亮色徽章 + 亮链 AA）：已关**
-- S13 白卡（此前已关）+ S13b 一并收口；挂件 `data-theme` 路径未回归
-- 现网仍未部署（feicode 拒）；结论以本地 tip 为准
+- S13 白卡（此前已关）+ S13b 一并收尾；挂件 `data-theme` 路径未回归
+- 线上仍未部署（feicode 拒）；结论以本地 tip 为准
 - tip 对外请报 **`829987b`**（0.4.2）；design README **`945b68a`** 一并进代推
 
 ### 方法补充
@@ -303,20 +303,20 @@ axe 残余仅夹具 `link-in-text-block`×1（非生产必现；与既往一致�
 
 ---
 
-## Spot-check · S13b **现网** · digest `6f8dac12` · tip `829987b` · 2026-10-30 Asia/Shanghai
+## Spot-check · S13b **线上** · digest `6f8dac12` · tip `829987b` · 2026-10-30 Asia/Shanghai
 
-审计：cf-audit（只读）· 现网 `meta.cyberforums.com` 热拷后 stylesheet 重编  
+审计：cf-audit（只读）· 线上 `meta.cyberforums.com` 热拷后 stylesheet 重编  
 对照：本地 tip **`829987b`** / README **`945b68a`** / 前次夹具 `vm-s13b-829987b`（FIXES `4801d4f`）  
-背景：feicode 仍拒推；负责人热拷 hk + 强制重编；PM `/t/2593` 匿名 404 正常，本组用夹具+现网 CSS，不做登录。
+背景：feicode 仍拒推；负责人热拷 hk + 强制重编；PM `/t/2593` 匿名 404 正常，本组用夹具+线上 CSS，不做登录。
 
-### 现网证据
+### 线上证据
 
 | 项 | 结果 |
 |---|---|
 | 首页 CSS digest | **`discourse-cyberforums-marketplace_6f8dac12bc1d585b2708845a052f36349c79d4b6.css`**（已非旧 `2aeb940…`） |
 | hk 插件源 | `plugin.rb` **0.4.2**；bridge md5 **`188f4e93…`** = 本地 `829987b` |
 | 编译 CSS 特征 | `color-scheme: var(--scheme-type, light)`；`--cf-color-text-link: light-dark(#2b58c4, #93b0f5)`；**无**把链接绑 `--tertiary` |
-| 方法 | 现网 digest CSS + 既有 Dark#13 `color_definitions` 夹具（`d-dark.css` tertiary `#099dd7`）；puppeteer-core@23 + axe-core@4.10.2；**不加** `data-theme` 的 dark-gap |
+| 方法 | 线上 digest CSS + 既有 Dark#13 `color_definitions` 夹具（`d-dark.css` tertiary `#099dd7`）；puppeteer-core@23 + axe-core@4.10.2；**不加** `data-theme` 的 dark-gap |
 
 ### 观感与 AA（desktop；与本地 `829987b` 对齐）
 
@@ -331,15 +331,15 @@ axe 残余仅夹具 `link-in-text-block`×1（与既往本地一致，非 color-
 
 ### 与本地结论
 
-| 对照 | 现网 digest `6f8dac12` |
+| 对照 | 线上 digest `6f8dac12` |
 |---|---|
 | 本地 tip `829987b` S13b 已关 | **对齐**（卡底/暗档徽章/亮链 AA 数字一致） |
 | README `945b68a`（跟 scheme / light-dark / tokens 不动） | **对齐** |
-| 差距 | 无功能差距；仅交付通道：现网已热拷生效，git 远端 tip 仍待 feicode 代推 |
+| 差距 | 无功能差距；仅交付通道：线上已热拷生效，git 远端 tip 仍待 feicode 代推 |
 
 ### 判定
 
-- **S13b 现网：已关**（Dark#13 无 data-theme：卡底暗 + 徽章暗档 AA≥6.68 + 亮链 AA 6.37）
+- **S13b 线上：已关**（Dark#13 无 data-theme：卡底暗 + 徽章暗档 AA≥6.68 + 亮链 AA 6.37）
 - 登录态 PM 视觉未做（群内不可登录；匿名 PM 404 正常）——若需，1:1 另开
 - forum-embed B / 其它线不在本小节
 
@@ -425,7 +425,7 @@ bridge 把 `--cf-color-text-tertiary` 绑到 Discourse `--primary-medium`。在 
 ### 判定
 
 - **S14 抽查：通过**（三条全部落实；tokens 与 `3a54b94` 字节一致；AA 与 `829987b` 持平，heading-order 归零）。
-- **可否部署：可以**。相对现网 `829987b` 没有回归，只改善。部署仍由负责人决定。
+- **可否部署：可以**。相对线上 `829987b` 没有回归，只改善。部署仍由负责人决定。
 - 部署后需真登录复核：S14 ①（hk 实际 post_menu / hidden items）、#5 #6 #7 #9 #11 #15，以及 S15（亮色 tertiary AA，P1，建议下一批修）。
 
 ### 必须真登录才能确认的项
@@ -629,6 +629,6 @@ S18 核心 small-action、「已编辑」、头衔、新用户名、「回复给
 
 - **前端证据**（只读）：`cf/fe-batch1` `96f9e2a` 三文件 + `d1056c6` `docs/fe/s16-error-20261102/`。审计本机重跑 `check.mjs` 全 PASS、`layout.py` `fails=[]`。
 - **审计夹具**：`docs/design-audit/round-2/s16-045-20261102/`（`recheck.mjs` / `recheck.py` / `measure.json` / 6 张 png）。JS 去掉 `apiInitializer` 后在 Chromium 里真实走 `bindPanel` → `load({retry:true})` → `upsertPanel` → `focusAfterRetrySuccess`；`fetch` 在页内打桩（`file://` 拦不到 Playwright route）。工具：Node 23.11、sass、pipx playwright 1.64、Chromium。
-- **没测**：Discourse VM 真 PM、hk 现网 0.4.5（尚未部署）、cloak 长串、axe 重跑、用户自选配色。
+- **没测**：Discourse VM 真 PM、hk 线上 0.4.5（尚未部署）、cloak 长串、axe 重跑、用户自选配色。
 - 过程：第一次用 Playwright `page.route` 拦 `fetch`，`file://` 夹具匹配不到，live 停在「正在重新读取订单信息…」。改成页内 `window.fetch` stub 后重跑，本节数字都来自这一次。
 

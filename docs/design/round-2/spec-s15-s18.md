@@ -173,7 +173,7 @@ tokens：**本轮不改 `tokens.json`**，已有 token 够用；`tokens.css` 和
 
 **5. 交接**
 
-- 第 1、2、4 条和第 3 条（点区）已由 **cf-frontend** 在 `cf/fe-batch1` **0.4.5**（`96f9e2a`+`d1056c6`）落地；设计复审见 [`REVIEW-0.4.5.md`](REVIEW-0.4.5.md)。不合 main、不部署 hk。
+- 第 1、2、4 条和第 3 条（点区）已由 **cf-frontend** 在 `cf/fe-batch1` **0.4.5**（`96f9e2a`+`d1056c6`）完成；设计复审见 [`REVIEW-0.4.5.md`](REVIEW-0.4.5.md)。不合 main、不部署 hk。
 - 审计 P2 第 5 条（长 PM 被 cloak 时可能判不出 shop_pm，502 失败态不挂）、第 6 条（前端缺暗色展开态、手机普通 PM 对照、焦点环截图）**只记录，不处理**。0.4.5 补了失败态焦点环和暗色失败截图；暗色展开 / 手机普通 PM 仍缺。
 - 预览：`s16-shop-pm.html?state=error`（点「重试」仍失败）、`?state=error&retry=ok`（重试成功）；截图 `S16-desktop-error-light.png`、`S16-mobile-error-dark.png` 已按本节重拍。
 

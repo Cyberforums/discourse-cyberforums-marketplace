@@ -340,7 +340,7 @@ axe 残余仅夹具 `link-in-text-block`×1（与既往本地一致，非 color-
 ### 判定
 
 - **S13b 线上：已关**（Dark#13 无 data-theme：卡底暗 + 徽章暗档 AA≥6.68 + 亮链 AA 6.37）
-- 登录态 PM 视觉未做（群内不可登录；匿名 PM 404 正常）——若需，1:1 另开
+- 登录态 PM 视觉未做（群内不可登录；匿名 PM 404 正常），若需，1:1 另开
 - forum-embed B / 其它线不在本小节
 
 ### 方法补充
@@ -351,7 +351,7 @@ axe 残余仅夹具 `link-in-text-block`×1（与既往本地一致，非 color-
 
 ## Spot-check · 登录态店铺 PM（S14）· tip `43a2ba5`（0.4.3）· 对照 `829987b`（0.4.2）· 2026-10-30 Asia/Shanghai
 
-审计：cf-audit（只读审计，不改业务代码、不写 hk、不部署）  
+审计：cf-audit（只读审计，仅记录核查结果，不触及业务代码与线上环境）  
 **夹具推导，非真登录。** 版本标注：**插件 CSS/JS 取自 `43a2ba5`**（对照组取自 `829987b`，均 `git archive`）；**DOM 结构取自 VM 核心 `a4a98d5a`（2026.10.0）模板只读推导**；核心 CSS 与配色取自 VM 匿名 GET（`common_dfdb70e2`、`color_definitions` light-default / Dark#13 / WCAG Light / WCAG Dark / Dracula / Solarized Dark）。凡标「待复核」的条目可能受版本或夹具差异影响。
 
 ### 方法
@@ -400,14 +400,14 @@ bridge 把 `--cf-color-text-tertiary` 绑到 Discourse `--primary-medium`。在 
 
 | 前端 # | 复现结果（`43a2ba5`） | 级别 | 需真登录 |
 |---|---|---|---|
-| 2/3/4 | 已由 S14 解决：`copy-link`、`show-more` 保留，赞和赞计数都已隐藏；阅读计数 `__read` 仍显示，核心色 `#bdbdbd`，对比度 1.88（核心问题，交设计决定藏不藏） | — / P2 | 是（hk 实际的 post_menu） |
+| 2/3/4 | 已由 S14 解决：`copy-link`、`show-more` 保留，赞和赞计数都已隐藏；阅读计数 `__read` 仍显示，核心色 `#bdbdbd`，对比度 1.88（核心问题，交设计决定藏不藏） | 无 / P2 | 是（hk 实际的 post_menu） |
 | 5 | `.topic-map__contents .map` / `.topic-meta-data .poster` / `button.widget-button.like` / `.share` 在 2026.10 DOM 里**匹配 0 个**，是死选择器；浏览量/赞/用户统计 `.topic-map__stats` **仍可见** | P1 | 是 |
 | 6 | `reply-to-tab`、`read-state`、桌面 timeline「1 / 6」都可见 | P1 | 是 |
 | 7 | small-action 16px、左对齐、带头像图标；`.cf-event` 12px、居中、灰色。两套系统行**并存**，截图里能看出来 | P1 | 是 |
 | 9 | 侧栏挂在 `#topic-title` 后、帖子之前，左对齐 18rem（290px），**不在右栏**；1024 宽时也**没有折叠控件**（无 aria-expanded）；**移动端**侧栏占 y153–903，首屏 844 全被侧栏占满，第一帖在 y919 | P1 | 是（桌面+移动） |
-| 10 | 已由 S14 解决 | — | 否 |
+| 10 | 已由 S14 解决 | 无 | 否 |
 | 11 | 自选配色见上；暗色系配色下徽章仍用固定暗档底（如 warning `#2b2214`），放在 Solarized `#002b36` / Dracula `#2d303e` 卡上色调不搭，但 AA 通过 | P2 | 是 |
-| 12 | 已由 S14 解决 | — | 否 |
+| 12 | 已由 S14 解决 | 无 | 否 |
 | 15 | 底部「其他消息」`.more-topics__container` 可见 | P2 | 是 |
 | 1/8/13/14 | 夹具没法复现（hotfix 组件双挂、长 PM cloak、访客哈希、composer） | 待复核 | 是 |
 
@@ -582,7 +582,7 @@ S18 核心 small-action、「已编辑」、头衔、新用户名、「回复给
 
 ## 0.4.5 复查 96f9e2a+d1056c6 · S16 P2 1–4 · 2026-11-02 Asia/Shanghai
 
-审计：cf-audit（只读；**没动 VM**，没有开 bin/dev、没有登录、没有改设置；不写 hk、不部署、不合 main）  
+审计：cf-audit（只读；**没动 VM**，没有开 bin/dev、没有登录、没有改设置；范围限于只读核查，不触及线上环境）  
 规范基线：**`cf/design-round2` `c2f87a8`** `docs/design/round-2/spec-s15-s18.md`「失败态（读屏与文案）」。design HEAD `6703705` 只在文案表加了卡/列表失败句，以及「商家后台可以写 Woo」；侧栏失败结构、播报、点区、买家链接与 `c2f87a8` 相同。  
 对象：`cf/fe-batch1` **`96f9e2a`**（`cyberforums-commerce-pm-sidebar.js` / `.scss` / `plugin.rb` **0.4.5**）+ **`d1056c6`**（前端 `docs/fe/s16-error-20261102/`）。上轮 0.4.4 复审 **`9eb4bc6`**（90/100，P2×6）。
 

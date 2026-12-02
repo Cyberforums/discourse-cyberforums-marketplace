@@ -1146,7 +1146,7 @@ def page():
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>方向 A · 货架 IM — Cyberforums 商务界面 round-2</title>
+<title>方向 A · 货架 IM - Cyberforums 商务界面 round-2</title>
 <script>if (new URLSearchParams(location.search).get("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");</script>
 <link rel="stylesheet" href="tokens.css" />
 <link rel="stylesheet" href="preview.css" />

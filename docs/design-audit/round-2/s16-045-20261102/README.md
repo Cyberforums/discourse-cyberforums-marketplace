@@ -1,6 +1,6 @@
 # 0.4.5 S16 复查夹具（cf-audit · 2026-11-02）
 
-独立复查 `cf/fe-batch1` `96f9e2a`+`d1056c6`，对照 `cf/design-round2` `c2f87a8` 失败态节。不改插件、不连 Discourse、不部署。
+独立复查 `cf/fe-batch1` `96f9e2a`+`d1056c6`，对照 `cf/design-round2` `c2f87a8` 失败态节。仅做离线静态复查，不改动运行环境。
 
 ```bash
 FE_ROOT=~/Projects/cf-fe-batch1-wt node recheck.mjs

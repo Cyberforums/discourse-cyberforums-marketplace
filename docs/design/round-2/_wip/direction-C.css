@@ -53,7 +53,7 @@
 [data-direction="C"] .cf-order-card__total { padding-top: var(--cf-space-4); border-top: var(--cf-border-width-hairline) solid var(--cf-color-text-primary); }
 [data-direction="C"] .cf-order-card__actions { justify-content: center; padding-top: var(--cf-space-4); border-top: var(--cf-border-width-hairline) dashed var(--cf-c-rule); }
 
-/* 事件：回执存根——虚线框一行 */
+/* 事件：回执存根：虚线框一行 */
 [data-direction="C"] .cf-event {
   padding: var(--cf-space-4) var(--cf-space-5); background: var(--cf-c-paper);
   border: var(--cf-border-width-hairline) dashed var(--cf-c-rule); border-radius: var(--cf-radius-none);

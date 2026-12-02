@@ -1,6 +1,6 @@
 @charset "UTF-8";
 /*
- * Cyberforums 商务界面 · 方向 A（货架 IM）—— 帖子正文卡片 + PM commerce 侧栏。
+ * Cyberforums 商务界面 · 方向 A（货架 IM）：帖子正文卡片 + PM commerce 侧栏。
  * 依据 cf-design round-1 定稿（a2592d5）：docs/design/round-1/{README.md, base.css, direction-A.css}。
  * 规则：颜色 / 字号 / 间距 / 圆角只引用 common/cf-tokens.css 里的 var(--cf-*)；
  *       只选 class 或 data-mc-*，不用序号伪类等结构选择器；无渐变、无色条、无阴影（focus 环除外）。

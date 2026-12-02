@@ -340,7 +340,7 @@ round-2 新增：`merchant-qr` `offline-notice` `inbox-unread`。
 | 商家侧栏 · 历史订单 | `GET marketplace-chat/v1/vendor-orders?vendor_id=&buyer=&limit=5`，行结构同订单行；最近 5 单、**不含当前订单**（F5）、不含明文邮箱与地址（原右栏底部「vendor-orders · …」说明，F7 挪到这里） | 契约已定 |
 | | 订单链接 | **已定**：vendor-orders 只给商家用，链接字段是 `admin_url`（Woo 后台订单编辑页），这个接口没有 `view_url`。商家侧每屏只在右栏「当前状态」保留一处「在 Woo 后台查看」，其他位置都用订单号链接（S5）。买家侧订单链接来自买家自己的订单接口（`actions[].url`），与 vendor-orders 无关 |
 | 挂件头 | `shop.reply_hint` | **可选文本**，为空时整行隐藏（② 示例就是空的）；只有服务时效时显示「约 N 小时内回复」。`shop.online` **不做**：全项目不画在线状态，也没有绿点（selfcheck 第 13 条） |
-| 快捷问题 | 前端固定文案，不新增接口；「申请退款 / 查看订单」用 `actions[].url` / `view_url` | — |
+| 快捷问题 | 前端固定文案，不新增接口；「申请退款 / 查看订单」用 `actions[].url` / `view_url` | 无 |
 | 商品发布帖 · 商品卡 | 价格和库存实时读取 Woo（1 分钟缓存），不写进帖子（原卡片底部说明，F7 挪到这里）。cooked 只存占位链接 `<a data-mc-card="product" data-mc-product="{id}">`；JS 读 `GET marketplace-chat/v1/products/{id}`（公开只读，60s 缓存）取 `title` `image` `price` `variant_label` `stock_status` `url` | 契约已定；加载中 / 失败 / 已下架（404 → 保留普通链接）已画（parts3） |
 
 ## 现有硬编码颜色 → 新 token（迁移建议）

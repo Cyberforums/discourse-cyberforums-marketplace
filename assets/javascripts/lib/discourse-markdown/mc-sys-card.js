@@ -1,5 +1,5 @@
 /**
- * 帖子正文（cooked）白名单 —— 按 cf-design round-1 README「渲染位置」一节（a2592d5）。
+ * 帖子正文（cooked）白名单，按 cf-design round-1 README「渲染位置」一节（a2592d5）。
  *
  * - 只放行 9 个 data-mc-* 属性，取值与可挂的标签照 README 表格逐条列出；
  *   Discourse allowList 的条目是「标签[属性=值]」成对写的，不支持通配，所以这里展开成组合。

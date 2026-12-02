@@ -1,6 +1,6 @@
 # 0.4.5 设计复审（cf-design · 2026-11-02）
 
-复审：cf-design（只写 `docs/design/`，不改插件、不写 hk、不部署、不合 main）  
+复审：cf-design（只写 `docs/design/`，范围限于评审记录，不触及插件与线上环境）  
 规范基线：`cf/design-round2` **`c2f87a8`** `spec-s15-s18.md`「失败态（读屏与文案）」；HEAD **`6703705`** 只补卡/列表失败句与「商家后台可以写 Woo」，侧栏失败结构、播报、点区、买家链接与 `c2f87a8` 相同。  
 实现：`cf/fe-batch1` **`96f9e2a`**（`cyberforums-commerce-pm-sidebar.js` / `.scss` / `plugin.rb` **0.4.5**）+ **`d1056c6`**（`docs/fe/s16-error-20261102/`）。  
 审计：`cf/audit-045` **`8a11320`** 94/100。上轮 0.4.4 复审 `9eb4bc6` 90/100，P2×6。

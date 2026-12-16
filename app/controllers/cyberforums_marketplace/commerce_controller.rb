@@ -17,8 +17,9 @@ module ::CyberforumsMarketplace
       raise Discourse::NotFound unless SiteSetting.cyberforums_marketplace_pm_commerce_sidebar_enabled
 
       topic = Topic.find_by(id: params[:topic_id].to_i)
-      raise Discourse::NotFound if topic.nil? || !topic.private_message?
-      raise Discourse::InvalidAccess unless Guardian.new(current_user).can_see?(topic)
+      if topic.nil? || !topic.private_message? || !Guardian.new(current_user).can_see?(topic)
+        raise Discourse::NotFound
+      end
       # Shop-group PMs preferred; marketplace-chat often targets users first then
       # invites the shop group — still proxy. Unmapped PMs → BFF 404 → empty panel.
       # (Do not hard-require ShopThreads.shop_pm? here.)

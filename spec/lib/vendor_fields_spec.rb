@@ -70,4 +70,46 @@ RSpec.describe CyberforumsMarketplace::VendorFields do
     expect(editable).to include("mc_enabled", "mc_sla_hours")
     expect(editable).not_to include("mc_status", "mc_wp_store_id", "mc_source", "mc_owner_pending")
   end
+
+  describe ".ensure_admin_for_group_custom_fields!" do
+    fab!(:admin)
+    fab!(:moderator)
+
+    it "rejects non-admin group owners and moderators mutating mc_* custom fields" do
+      %w[mc_enabled mc_sla_hours mc_order_sla_hours mc_rate_limit mc_owner_review].each do |field|
+        params = { group: { custom_fields: { field => "true" } } }
+        expect do
+          described_class.ensure_admin_for_group_custom_fields!(
+            params: params,
+            guardian: Guardian.new(owner),
+          )
+        end.to raise_error(Discourse::InvalidAccess)
+
+        expect do
+          described_class.ensure_admin_for_group_custom_fields!(
+            params: params,
+            guardian: Guardian.new(moderator),
+          )
+        end.to raise_error(Discourse::InvalidAccess)
+      end
+    end
+
+    it "allows non-admin group owners to update unrelated group fields" do
+      expect do
+        described_class.ensure_admin_for_group_custom_fields!(
+          params: { group: { bio_raw: "Updated bio", custom_fields: { other_key: "1" } } },
+          guardian: Guardian.new(owner),
+        )
+      end.not_to raise_error
+    end
+
+    it "allows admins to update mc_* custom fields" do
+      expect do
+        described_class.ensure_admin_for_group_custom_fields!(
+          params: { group: { custom_fields: { mc_enabled: "true", mc_sla_hours: "12" } } },
+          guardian: Guardian.new(admin),
+        )
+      end.not_to raise_error
+    end
+  end
 end

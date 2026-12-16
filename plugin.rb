@@ -43,6 +43,22 @@ after_initialize do
     register_editable_group_custom_field(name.to_sym)
   end
 
+  # Guard GroupsController#update so non-admin group owners cannot mutate mc_* custom fields.
+  reloadable_patch do |_plugin|
+    ::GroupsController.class_eval do
+      before_action :ensure_admin_for_cyberforums_marketplace_fields, only: [:update]
+
+      private
+
+      def ensure_admin_for_cyberforums_marketplace_fields
+        CyberforumsMarketplace::VendorFields.ensure_admin_for_group_custom_fields!(
+          params: params,
+          guardian: guardian,
+        )
+      end
+    end
+  end
+
   on(:post_created) do |post, _opts, _user|
     CyberforumsMarketplace::ShopThreads.on_post_created(post)
   end

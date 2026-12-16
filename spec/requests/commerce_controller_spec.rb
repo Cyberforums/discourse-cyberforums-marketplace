@@ -93,14 +93,14 @@ RSpec.describe CyberforumsMarketplace::CommerceController do
       expect(response.body).not_to include(proxy_token)
     end
 
-    it "rejects logged-in outsiders who are neither PM participants nor shop members with 403" do
+    it "returns uniform 404 for logged-in outsiders who cannot see the PM without calling upstream BFF" do
       shop.add(agent)
       shop_pm = create_shop_pm(extra_users: [buyer])
 
       sign_in(outsider)
       get "/marketplace/topics/#{shop_pm.id}/commerce-context.json"
 
-      expect(response.status).to eq(403)
+      expect(response.status).to eq(404)
       expect(response.body).not_to include(proxy_token)
     end
 
@@ -180,7 +180,7 @@ RSpec.describe CyberforumsMarketplace::CommerceController do
       expect(response.body).not_to include(proxy_token)
     end
 
-    it "immediately returns 403 once a shop agent is removed from the shop group (user_removed_from_group)" do
+    it "immediately returns 404 once a shop agent is removed from the shop group (user_removed_from_group)" do
       shop.add(agent)
       shop_pm = create_shop_pm(creator: Discourse.system_user, extra_users: [buyer, agent])
 
@@ -215,7 +215,7 @@ RSpec.describe CyberforumsMarketplace::CommerceController do
       expect(TopicAllowedUser.exists?(topic_id: shop_pm.id, user_id: agent.id)).to eq(false)
 
       get "/marketplace/topics/#{shop_pm.id}/commerce-context.json"
-      expect(response.status).to eq(403)
+      expect(response.status).to eq(404)
       expect(response.body).not_to include(proxy_token)
       expect(context_stub).to have_been_requested.once
 

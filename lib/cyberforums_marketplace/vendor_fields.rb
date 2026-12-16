@@ -38,11 +38,58 @@ module ::CyberforumsMarketplace
       mc_owner_review
     ].freeze
 
+    ADMIN_ONLY_PREFIX = "mc_"
+
     STATUS_ACTIVE = "active"
     STATUS_DISABLED = "disabled"
 
     VENDOR_ID_RE = /\A[a-z0-9](?:[a-z0-9-]{0,13}[a-z0-9])?\z/
     DEFAULT_SLA_HOURS = 24
+
+    def self.protected_custom_field?(name)
+      key = name.to_s
+      TYPES.key?(key) || ADMIN_EDITABLE.include?(key) || key.start_with?(ADMIN_ONLY_PREFIX)
+    end
+
+    def self.extract_custom_field_keys(raw_fields)
+      hash =
+        if raw_fields.respond_to?(:to_unsafe_h)
+          raw_fields.to_unsafe_h
+        elsif raw_fields.is_a?(Hash)
+          raw_fields
+        end
+      return [] unless hash.is_a?(Hash)
+
+      hash.keys.map(&:to_s)
+    end
+
+    def self.ensure_admin_for_group_custom_fields!(params:, guardian:)
+      return if guardian&.is_admin?
+
+      raw_params =
+        if params.respond_to?(:to_unsafe_h)
+          params.to_unsafe_h
+        elsif params.is_a?(Hash)
+          params
+        else
+          {}
+        end
+
+      group_param = raw_params["group"] || raw_params[:group]
+      candidates = []
+      if group_param.is_a?(Hash)
+        candidates.concat(
+          extract_custom_field_keys(group_param["custom_fields"] || group_param[:custom_fields]),
+        )
+      end
+      candidates.concat(
+        extract_custom_field_keys(raw_params["custom_fields"] || raw_params[:custom_fields]),
+      )
+
+      if candidates.any? { |k| protected_custom_field?(k) }
+        raise Discourse::InvalidAccess
+      end
+    end
 
     def self.vendor_id_for(group)
       raw = group.custom_fields["mc_vendor_id"].to_s.strip
